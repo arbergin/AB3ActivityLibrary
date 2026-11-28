@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import ActivityDownloadButton from "@/components/ActivityDownloadButton";
+import AddToSessionButton from "@/components/AddToSessionButton";
 import AppHeader from "@/components/AppHeader";
 import ProtectedPage from "@/components/ProtectedPage";
 import {
@@ -1317,6 +1318,9 @@ export default function ActivityViewClient({
                     activity={activity}
                     onMessage={setDownloadMessage}
                   />
+                  {activitySource === "supabase" && (
+                    <AddToSessionButton activityId={activity.id} onMessage={setActionMessage} />
+                  )}
 
                   {showCreateCopy && (
                     <button

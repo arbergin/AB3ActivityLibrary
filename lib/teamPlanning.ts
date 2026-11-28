@@ -955,3 +955,40 @@ export async function permanentlyDeleteStandaloneSession(id: string): Promise<vo
   if (error) throw error;
   if (!data) throw new Error("Session was not deleted. It may have been restored or your permissions may have changed.");
 }
+
+/** Attach an existing library activity to an owned, active standalone session. */
+export async function addLibraryActivityToStandaloneSession(sessionId: string, activityId: string): Promise<void> {
+  const userId = await getCurrentUserId();
+  const { data: session, error: sessionError } = await supabase
+    .from("planning_teams")
+    .select("id")
+    .eq("id", sessionId)
+    .eq("user_id", userId)
+    .eq("kind", "session")
+    .eq("is_active", true)
+    .maybeSingle();
+  if (sessionError) throw sessionError;
+  if (!session) throw new Error("Session not found or you cannot edit it.");
+
+  const { data: activity, error: activityError } = await supabase
+    .from("activities").select("id").eq("id", activityId).maybeSingle();
+  if (activityError) throw activityError;
+  if (!activity) throw new Error("This activity is not available in the online library.");
+
+  const bundle = await getStandaloneSessionBundle(sessionId);
+  if (bundle.activityRows.some(row => row.activityId === activityId)) {
+    throw new Error("This activity is already in that session.");
+  }
+  const practice = bundle.practices[0] ?? await (async () => {
+    const week = bundle.weeks[0] ?? await createPlanningWeek(sessionId, "Session");
+    return createPlanningPractice(week.id, "Session");
+  })();
+  const slot = await createPlanningActivitySlot(practice.id);
+  try {
+    await assignActivityToPlanningRow(slot.id, activityId);
+  } catch (error) {
+    // Do not leave an empty slot in the destination session after a failed attachment.
+    await supabase.from("planning_practice_activities").delete().eq("id", slot.id);
+    throw error;
+  }
+}
