@@ -2254,7 +2254,7 @@ export default function ActivityCreator({
       const rect = boundary.getBoundingClientRect();
       const headerBottom = document.querySelector(".ab3-app-header")?.getBoundingClientRect().bottom ?? 72;
       const dockTop = Math.max(0, headerBottom, isControlBarPinned ? (controlBarRef.current?.getBoundingClientRect().bottom ?? 0) : 0) + 8;
-      const isDocked = rect.top < dockTop && rect.bottom > dockTop + 120;
+      const isDocked = rect.top < dockTop && rect.bottom > dockTop;
 
       setDockedPitchControls({
         isDocked,
@@ -2267,10 +2267,13 @@ export default function ActivityCreator({
     updateDockedPitchControls();
     window.addEventListener("scroll", updateDockedPitchControls, { passive: true, capture: true });
     window.addEventListener("resize", updateDockedPitchControls);
+    const observer = new ResizeObserver(updateDockedPitchControls);
+    if (pitchControlsBoundaryRef.current) observer.observe(pitchControlsBoundaryRef.current);
 
     return () => {
       window.removeEventListener("scroll", updateDockedPitchControls, true);
       window.removeEventListener("resize", updateDockedPitchControls);
+      observer.disconnect();
     };
   }, [isControlBarPinned, isPitchPoppedOut, pinnedControlBarHeight]);
 
@@ -4798,7 +4801,39 @@ export default function ActivityCreator({
     return guided.point;
   }
 
+  function handlePitchSelectionCapture(event: PointerEvent<HTMLDivElement>) {
+    if (!event.shiftKey || event.button !== 0 || isPlayingAnimation) return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest('[data-preview-exclude="true"]') && !target.closest('[data-pitch-line-id]') && !target.closest('[data-area-selection-overlay]')) return;
+    const objectId = target?.closest('[data-pitch-object-id]')?.getAttribute('data-pitch-object-id');
+    const lineId = target?.closest('[data-pitch-line-id]')?.getAttribute('data-pitch-line-id');
+    const hit = lineId ? lines.find(line => line.id === lineId) : getLineHit(getPitchPoint(event))?.line;
+    event.preventDefault();
+    event.stopPropagation();
+    setIsPanMode(false);
+    setIsZoomAreaMode(false);
+    setAreaMode(false);
+    setAreaBox(null);
+    areaGesture.current = null;
+    setDraggingObjectId(null);
+    setLineDragState(null);
+    setActiveLinePoints([]);
+    setShowShapeFillPicker(false);
+    if (objectId) {
+      if (selectedLineId && !selectedShapeIds.includes(selectedLineId)) setSelectedShapeIds(ids => [...ids, selectedLineId]);
+      setSelectedObjectIds(ids => ids.includes(objectId) ? ids.filter(id => id !== objectId) : [...ids, objectId]);
+    } else if (hit) {
+      setSelectedShapeIds(ids => {
+        const base = selectedLineId && !ids.includes(selectedLineId) ? [...ids, selectedLineId] : ids;
+        return base.includes(hit.id) ? base.filter(id => id !== hit.id) : [...base, hit.id];
+      });
+    }
+    setSelectedLineId(null);
+    setSelectedObjectId(null);
+  }
+
   function handlePitchPointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (event.shiftKey) return;
     if (isPanMode && !isZoomAreaMode) {
       if (event.button !== 0) return;
       event.preventDefault();
@@ -4819,26 +4854,6 @@ export default function ActivityCreator({
     }
     let point = getPitchPoint(event);
 
-    // Shift-click toggles any drawn item without clearing other selections.
-    if (event.shiftKey) {
-      const target = event.target instanceof Element ? event.target.closest("[data-pitch-line-id]") : null;
-      const renderedLine = lines.find(line => line.id === target?.getAttribute("data-pitch-line-id"));
-      const hit = renderedLine ? { line: renderedLine } : getLineHit(point);
-      if (hit) {
-        event.preventDefault();
-        event.stopPropagation();
-        setSelectedShapeIds((current) => {
-          const ids = current.length ? current : selectedLineId ? [selectedLineId] : [];
-          return ids.includes(hit.line.id) ? ids.filter(id => id !== hit.line.id) : [...ids, hit.line.id];
-        });
-        setSelectedLineId(null);
-        setSelectedObjectId(null);
-        setShowShapeFillPicker(false);
-        return;
-      }
-      // Do not clear an existing selection on a Shift-click in empty space.
-      return;
-    }
     const targetLineId = event.target instanceof Element ? event.target.closest("[data-pitch-line-id]")?.getAttribute("data-pitch-line-id") : null;
     const groupHit = targetLineId ? { line: { id: targetLineId } } : getLineHit(point);
     if (event.button === 0 && groupHit && selectedShapeIds.includes(groupHit.line.id) && beginGroupDrag(event)) return;
@@ -6357,6 +6372,7 @@ export default function ActivityCreator({
       >
         <button
           type="button"
+          data-pitch-object-id={object.id}
           onPointerDown={(event) => startDraggingObject(event, object.id)}
           onClick={(event) => {
             event.stopPropagation();
@@ -6431,7 +6447,8 @@ export default function ActivityCreator({
       <button
         key={object.id}
         type="button"
-        onPointerDown={(event) => startDraggingObject(event, object.id)}
+        data-pitch-object-id={object.id}
+          onPointerDown={(event) => startDraggingObject(event, object.id)}
         onClick={(event) => {
           event.stopPropagation();
         }}
@@ -6496,7 +6513,8 @@ export default function ActivityCreator({
       <button
         key={object.id}
         type="button"
-        onPointerDown={(event) => startDraggingObject(event, object.id)}
+        data-pitch-object-id={object.id}
+          onPointerDown={(event) => startDraggingObject(event, object.id)}
         onClick={(event) => {
           event.stopPropagation();
         }}
@@ -6548,7 +6566,8 @@ export default function ActivityCreator({
       <button
         key={object.id}
         type="button"
-        onPointerDown={(event) => startDraggingObject(event, object.id)}
+        data-pitch-object-id={object.id}
+          onPointerDown={(event) => startDraggingObject(event, object.id)}
         onClick={(event) => {
           event.stopPropagation();
         }}
@@ -6911,7 +6930,7 @@ export default function ActivityCreator({
       <section
         ref={controlBarRef}
         className={`rounded-xl bg-white p-2 shadow-sm md:p-3 ${
-          isControlBarPinned
+          (isControlBarPinned || !isToolbarOnLeft)
             ? "sticky top-[72px] z-[60] border border-slate-200 shadow-lg"
             : ""
         }`}
@@ -7578,7 +7597,7 @@ export default function ActivityCreator({
         className={
           isPitchPoppedOut
             ? "fixed z-[220] h-[calc(100vh-3rem)] w-[calc(100vw-3rem)] min-h-[520px] min-w-0 lg:min-w-[720px] resize overflow-auto rounded-2xl border border-slate-300 bg-white p-2 shadow-2xl"
-            : "overflow-hidden rounded-xl bg-white p-1 shadow-sm md:p-2"
+            : "overflow-visible rounded-xl bg-white p-1 shadow-sm md:p-2"
         }
         style={
           isPitchPoppedOut
@@ -7653,19 +7672,13 @@ export default function ActivityCreator({
           }`}
           onWheel={handleWheel}
         >
-          <div
-            className={`pointer-events-none z-[100] ${
-              "absolute inset-x-0"
-            }`}
-            style={
-              dockedPitchControls.isDocked
-                ? {
-                    top: `${Math.max(0, dockedPitchControls.top - (pitchControlsBoundaryRef.current?.getBoundingClientRect().top ?? dockedPitchControls.top))}px`,
-                    height: 0,
-                  }
-                : { top: 0, height: 0 }
-            }
-          >
+          {(() => {
+            const docked = dockedPitchControls.isDocked && !isPitchPoppedOut;
+            const controls = (
+              <div data-ab3-pitch-toolbar="shift-sticky-v3" className="pointer-events-none z-[100]" style={docked ? {
+                position: "fixed", left: dockedPitchControls.left, width: dockedPitchControls.width,
+                top: dockedPitchControls.top, height: 0,
+              } : { position: "absolute", left: 0, right: 0, top: 0, height: 0 }}>
             <div className="relative h-0 w-full">
               <div className="pointer-events-auto absolute left-2 top-2 flex flex-col gap-1 md:left-3 md:top-3 md:flex-row md:gap-2">
                 <button
@@ -7810,6 +7823,9 @@ export default function ActivityCreator({
               </div>
             </div>
           </div>
+            );
+            return docked && typeof document !== "undefined" ? createPortal(controls, document.body) : controls;
+          })()}
 
           <div
             className={`flex min-h-[420px] w-full justify-center overflow-visible ${
@@ -7822,6 +7838,7 @@ export default function ActivityCreator({
           >
             <div
               ref={pitchRef}
+              onPointerDownCapture={handlePitchSelectionCapture}
               onPointerDown={handlePitchPointerDown}
               onPointerMove={handlePitchPointerMove}
               onPointerUp={handlePitchPointerUp}
@@ -7992,7 +8009,7 @@ export default function ActivityCreator({
 
                 {displayedObjects.map((object) => renderObject(object))}
                 {areaMode && !isPlayingAnimation && <>
-                  <div data-preview-exclude="true" className="absolute inset-0 z-[76] cursor-crosshair touch-none" onPointerDown={areaDown} onPointerMove={areaMove} onPointerUp={areaUp} onPointerCancel={()=>{areaGesture.current=null;}} onClick={e=>e.stopPropagation()}/>
+                  <div data-preview-exclude="true" data-area-selection-overlay="true" className="absolute inset-0 z-[76] cursor-crosshair touch-none" onPointerDown={areaDown} onPointerMove={areaMove} onPointerUp={areaUp} onPointerCancel={()=>{areaGesture.current=null;}} onClick={e=>e.stopPropagation()}/>
                   {areaBox && (()=>{const b=areaBounds(areaBox);return <><div data-preview-exclude="true" className="pointer-events-none absolute z-[77] border-2 border-dashed border-sky-500 bg-sky-400/15" style={{left:`${b.left}%`,top:`${b.top}%`,width:`${b.right-b.left}%`,height:`${b.bottom-b.top}%`}}/>{selectedObjectIds.length+selectedShapeIds.length>0&&<div data-preview-exclude="true" className="absolute z-[78] flex gap-2 rounded border bg-white p-1 shadow" style={{left:`${clamp(b.left,0,75)}%`,top:`${clamp(b.top,8,95)}%`,transform:`translateY(-100%) scale(${1/Math.max(zoom,.01)})`,transformOrigin:'left bottom'}} onPointerDown={e=>e.stopPropagation()} onClick={e=>e.stopPropagation()}><button type="button" title="Duplicate selected area" className="px-2 text-lg font-bold text-sky-700" onClick={duplicateArea}>+</button><button type="button" title="Delete selected area" className="px-2 text-red-600" onClick={()=>{deleteSelectedObjects();setAreaBox(null);}}><SmallTrashIcon/></button></div>}</>;})()}
                 </>}
                 {!areaMode && !isPlayingAnimation && renderMultiSelectionControls()}
