@@ -3980,7 +3980,7 @@ export default function ActivityCreator({
             backgroundColor: "#ffffff",
             pixelRatio: 1200 / rect.width,
             cacheBust: true,
-            filter: node => !((node instanceof HTMLElement || node instanceof SVGElement) && node.getAttribute("data-preview-exclude") === "true"),
+            filter: (node: Node) => !(node instanceof Element && node.getAttribute("data-preview-exclude") === "true"),
           });
         } catch (error) {
           console.warn("Editor-accurate preview capture failed; using canvas fallback.", error);
