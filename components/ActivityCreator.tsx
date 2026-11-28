@@ -5671,7 +5671,53 @@ export default function ActivityCreator({
     setSelectedObjectId(null);
     setSelectedLineId(null);
     setDraggingObjectId(null);
+    if (areaMode) setAreaBox(null);
     setMessage(`${count} items deleted.`);
+  }
+
+  function duplicateSelectedItems() {
+    const sourceObjects = objects.filter(o => selectedObjectIds.includes(o.id));
+    const sourceLines = lines.filter(l => selectedShapeIds.includes(l.id));
+    if (sourceObjects.length + sourceLines.length < (areaMode ? 1 : 2) || isPlayingAnimation) return;
+    const points = [...sourceObjects, ...sourceLines.flatMap(l => l.points)];
+    if (!points.length) return;
+    const minX = Math.min(...points.map(p => p.x));
+    const maxX = Math.max(...points.map(p => p.x));
+    const minY = Math.min(...points.map(p => p.y));
+    const maxY = Math.max(...points.map(p => p.y));
+    // Use one shared offset to preserve the arrangement of the entire group.
+    const offset = (min: number, max: number) => {
+      const forward = Math.max(0, 100 - max);
+      const backward = Math.max(0, min);
+      return forward >= 3 || forward >= backward
+        ? Math.min(3, forward) : -Math.min(3, backward);
+    };
+    const dx = offset(minX, maxX), dy = offset(minY, maxY);
+    const shift = (p: AreaPoint) => ({ x: p.x + dx, y: p.y + dy });
+    if (areaMode && areaBox) {
+      const b = areaBounds(areaBox);
+      // The shared offset must also keep the selection rectangle on the pitch.
+      const areaDx = clamp(dx, -b.left, 100 - b.right);
+      const areaDy = clamp(dy, -b.top, 100 - b.bottom);
+      duplicateArea(areaDx, areaDy);
+      return;
+    }
+    const objectCopies = sourceObjects.map(o => ({ ...o, ...shift(o), id: makeId() }));
+    const lineCopies = sourceLines.map(l => ({ ...l, id: makeId(), points: l.points.map(shift) }));
+    saveHistorySnapshot();
+    setObjects(prev => [...prev, ...objectCopies]);
+    setLines(prev => [...prev, ...lineCopies]);
+    setSelectedObjectIds(objectCopies.map(o => o.id));
+    setSelectedShapeIds(lineCopies.map(l => l.id));
+    setSelectedObjectId(null);
+    setSelectedLineId(null);
+    setDraggingObjectId(null);
+    setLineDragState(null);
+    groupDrag.current = null;
+    groupScaleBase.current = null;
+    groupScaleGesture.current = false;
+    setGroupScale(100);
+    setMessage(`${objectCopies.length + lineCopies.length} items duplicated.`);
   }
 
   function beginGroupDrag(event: PointerEvent<HTMLElement>) {
@@ -5709,14 +5755,14 @@ export default function ActivityCreator({
     const base = groupScaleBase.current;
     const factor = value / 100;
     setGroupScale(value);
-    setObjects(prev => prev.map(o => {
+    const resizeObject = (o: PitchObject): PitchObject => {
       const old = base.objects.find(v => v.id === o.id);
       if (!old) return o;
       const range = getSizeRange(o.type);
       return {...o, size: clamp((old.size ?? getDefaultObjectSize(o.type)) * factor, range.min, range.max),
         ...(o.type === "textBox" ? {fontSize: clamp((old.fontSize ?? 20) * factor, 8, 100)} : {})};
-    }));
-    setLines(prev => prev.map(l => {
+    };
+    const resizeLine = (l: PitchLine): PitchLine => {
       const old = base.lines.find(v => v.id === l.id);
       if (!old || !old.points.length) return l;
       const xs = old.points.map(p => p.x), ys = old.points.map(p => p.y);
@@ -5724,7 +5770,23 @@ export default function ActivityCreator({
       const hx = (Math.max(...xs)-Math.min(...xs))/2, hy = (Math.max(...ys)-Math.min(...ys))/2;
       const scale = Math.min(factor, hx ? Math.min(cx,100-cx)/hx : Infinity, hy ? Math.min(cy,100-cy)/hy : Infinity);
       return {...l, points: old.points.map(p => ({x:cx+(p.x-cx)*scale,y:cy+(p.y-cy)*scale}))};
-    }));
+    };
+    setObjects(prev => prev.map(resizeObject));
+    setLines(prev => prev.map(resizeLine));
+    if (areaMode) {
+      const rect = pitchRef.current?.getBoundingClientRect();
+      const width = Math.max(1, rect?.width ?? 1000);
+      const height = Math.max(1, rect?.height ?? 1000);
+      const corners = base.objects.map(resizeObject).flatMap(o => {
+        const hx = getObjectPixelSize(o) * zoom / width * 50;
+        const hy = getObjectPixelHeight(o) * zoom / height * 50;
+        return [{x:o.x-hx,y:o.y-hy},{x:o.x+hx,y:o.y+hy}];
+      }).concat(base.lines.map(resizeLine).flatMap(l => l.points));
+      if (corners.length) setAreaBox({
+        a:{x:clamp(Math.min(...corners.map(p=>p.x))-1,0,100),y:clamp(Math.min(...corners.map(p=>p.y))-1,0,100)},
+        b:{x:clamp(Math.max(...corners.map(p=>p.x))+1,0,100),y:clamp(Math.max(...corners.map(p=>p.y))+1,0,100)},
+      });
+    }
   }
 
   function renderMultiSelectionControls() {
@@ -5737,15 +5799,15 @@ export default function ActivityCreator({
       x: (Math.min(...shape.points.map(p => p.x)) + Math.max(...shape.points.map(p => p.x))) / 2,
       y: (Math.min(...shape.points.map(p => p.y)) + Math.max(...shape.points.map(p => p.y))) / 2,
     }));
-    if (isPlayingAnimation || selected.length < 2) return null;
+    if (isPlayingAnimation || selected.length < (areaMode ? 1 : 2)) return null;
     const centerX = selected.reduce((sum, item) => sum + item.x, 0) / selected.length;
-    const topY = Math.min(...selected.map((item) => item.y));
+    const topY = areaMode && areaBox ? areaBounds(areaBox).top : Math.min(...selected.map((item) => item.y));
     const inverseZoom = 1 / Math.max(zoom, 0.01);
     return (
       <div data-preview-exclude="true"
         onPointerDown={(event) => event.stopPropagation()}
         onClick={(event) => event.stopPropagation()}
-        className="absolute z-50 flex items-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-xl"
+        className={`absolute ${areaMode ? "z-[78]" : "z-50"} flex items-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 shadow-xl`}
         style={{
           left: `${clamp(centerX, 25, 75)}%`,
           top: `${clamp(topY, 12, 90)}%`,
@@ -5763,6 +5825,11 @@ export default function ActivityCreator({
             onChange={event => resizeSelectedObjects(Number(event.target.value))} />
           <span className="w-9 text-right tabular-nums">{groupScale}%</span>
         </label>
+        <button type="button" onClick={duplicateSelectedItems}
+          aria-label="Duplicate all selected items" title="Duplicate all selected items"
+          className="flex h-7 w-7 items-center justify-center rounded border border-slate-300 bg-white text-lg font-bold text-sky-700 hover:bg-sky-100">
+          +
+        </button>
         <button type="button" onClick={deleteSelectedObjects}
           aria-label="Delete all selected items" title="Delete all selected items"
           className="flex h-7 w-7 items-center justify-center rounded-full bg-red-600 text-white hover:bg-red-700">
@@ -5839,7 +5906,7 @@ export default function ActivityCreator({
     const bounds=areaBounds(g.box);
     const dx=clamp(point.x-g.start.x,-bounds.left,100-bounds.right),dy=clamp(point.y-g.start.y,-bounds.top,100-bounds.bottom);
     if(!g.changed && (Math.abs(dx)+Math.abs(dy)<.2))return;
-    if(!g.changed){saveHistorySnapshot();g.changed=true;}
+    if(!g.changed){saveHistorySnapshot();g.changed=true;groupScaleBase.current=null;groupScaleGesture.current=false;setGroupScale(100);}
     const shift=(p:AreaPoint)=>({x:p.x+dx,y:p.y+dy});
     setObjects(prev=>prev.map(o=>{const old=g.objects.find(v=>v.id===o.id);return old?{...o,...shift(old)}:o;}));
     setLines(prev=>prev.map(l=>{const old=g.lines.find(v=>v.id===l.id);return old?{...l,points:old.points.map(shift)}:l;}));
@@ -5856,13 +5923,16 @@ export default function ActivityCreator({
     const lids=lines.filter(l=>l.points.length>0&&l.points.every(inside)).map(l=>l.id);
     setSelectedObjectIds(ids);setSelectedShapeIds(lids);setAreaBox(ids.length+lids.length?box:null);
   }
-  function duplicateArea() {
-    if(!areaBox)return;const b=areaBounds(areaBox),dx=clamp(3,-b.left,100-b.right),dy=clamp(3,-b.top,100-b.bottom);
+  function duplicateArea(dx: number, dy: number) {
+    if(!areaBox)return;
     const shift=(p:AreaPoint)=>({x:p.x+dx,y:p.y+dy});
     const copies=objects.filter(o=>selectedObjectIds.includes(o.id)).map(o=>({...o,...shift(o),id:makeId()}));
     const lineCopies=lines.filter(l=>selectedShapeIds.includes(l.id)).map(l=>({...l,id:makeId(),points:l.points.map(shift)}));
     if(!copies.length&&!lineCopies.length)return;saveHistorySnapshot();
     setObjects(prev=>[...prev,...copies]);setLines(prev=>[...prev,...lineCopies]);setSelectedObjectIds(copies.map(o=>o.id));setSelectedShapeIds(lineCopies.map(l=>l.id));setAreaBox({a:shift(areaBox.a),b:shift(areaBox.b)});
+    setSelectedObjectId(null);setSelectedLineId(null);setDraggingObjectId(null);setLineDragState(null);
+    groupScaleBase.current=null;groupScaleGesture.current=false;setGroupScale(100);
+    setMessage(`${copies.length + lineCopies.length} items duplicated.`);
   }
   function chooseShape(style: ShapeStyle) {
     setSelectedShapeStyle(style);setShowShapeMenu(false);
@@ -8010,9 +8080,9 @@ export default function ActivityCreator({
                 {displayedObjects.map((object) => renderObject(object))}
                 {areaMode && !isPlayingAnimation && <>
                   <div data-preview-exclude="true" data-area-selection-overlay="true" className="absolute inset-0 z-[76] cursor-crosshair touch-none" onPointerDown={areaDown} onPointerMove={areaMove} onPointerUp={areaUp} onPointerCancel={()=>{areaGesture.current=null;}} onClick={e=>e.stopPropagation()}/>
-                  {areaBox && (()=>{const b=areaBounds(areaBox);return <><div data-preview-exclude="true" className="pointer-events-none absolute z-[77] border-2 border-dashed border-sky-500 bg-sky-400/15" style={{left:`${b.left}%`,top:`${b.top}%`,width:`${b.right-b.left}%`,height:`${b.bottom-b.top}%`}}/>{selectedObjectIds.length+selectedShapeIds.length>0&&<div data-preview-exclude="true" className="absolute z-[78] flex gap-2 rounded border bg-white p-1 shadow" style={{left:`${clamp(b.left,0,75)}%`,top:`${clamp(b.top,8,95)}%`,transform:`translateY(-100%) scale(${1/Math.max(zoom,.01)})`,transformOrigin:'left bottom'}} onPointerDown={e=>e.stopPropagation()} onClick={e=>e.stopPropagation()}><button type="button" title="Duplicate selected area" className="px-2 text-lg font-bold text-sky-700" onClick={duplicateArea}>+</button><button type="button" title="Delete selected area" className="px-2 text-red-600" onClick={()=>{deleteSelectedObjects();setAreaBox(null);}}><SmallTrashIcon/></button></div>}</>;})()}
+                  {areaBox && (()=>{const b=areaBounds(areaBox);return <div data-preview-exclude="true" className="pointer-events-none absolute z-[77] border-2 border-dashed border-sky-500 bg-sky-400/15" style={{left:`${b.left}%`,top:`${b.top}%`,width:`${b.right-b.left}%`,height:`${b.bottom-b.top}%`}}/>;})()}
                 </>}
-                {!areaMode && !isPlayingAnimation && renderMultiSelectionControls()}
+                {!isPlayingAnimation && renderMultiSelectionControls()}
                 {!areaMode && !isPlayingAnimation && renderSelectedObjectDuplicateControl()}
                 {!areaMode && !isPlayingAnimation && renderSelectedObjectPitchControls()}
               </div>
