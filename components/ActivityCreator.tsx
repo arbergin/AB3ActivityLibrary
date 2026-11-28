@@ -2239,7 +2239,7 @@ export default function ActivityCreator({
   }, [isControlBarPinned, showActivityTabs]);
 
   useEffect(() => {
-    if (!isControlBarPinned || isPitchPoppedOut) {
+    if (isPitchPoppedOut) {
       setDockedPitchControls({ isDocked: false, left: 0, width: 0, top: 0 });
       return;
     }
@@ -2252,7 +2252,8 @@ export default function ActivityCreator({
       }
 
       const rect = boundary.getBoundingClientRect();
-      const dockTop = 72 + pinnedControlBarHeight + 12;
+      const headerBottom = document.querySelector(".ab3-app-header")?.getBoundingClientRect().bottom ?? 72;
+      const dockTop = Math.max(0, headerBottom, isControlBarPinned ? (controlBarRef.current?.getBoundingClientRect().bottom ?? 0) : 0) + 8;
       const isDocked = rect.top < dockTop && rect.bottom > dockTop + 120;
 
       setDockedPitchControls({
@@ -2264,11 +2265,11 @@ export default function ActivityCreator({
     }
 
     updateDockedPitchControls();
-    window.addEventListener("scroll", updateDockedPitchControls, { passive: true });
+    window.addEventListener("scroll", updateDockedPitchControls, { passive: true, capture: true });
     window.addEventListener("resize", updateDockedPitchControls);
 
     return () => {
-      window.removeEventListener("scroll", updateDockedPitchControls);
+      window.removeEventListener("scroll", updateDockedPitchControls, true);
       window.removeEventListener("resize", updateDockedPitchControls);
     };
   }, [isControlBarPinned, isPitchPoppedOut, pinnedControlBarHeight]);
@@ -4820,7 +4821,9 @@ export default function ActivityCreator({
 
     // Shift-click toggles any drawn item without clearing other selections.
     if (event.shiftKey) {
-      const hit = getLineHit(point);
+      const target = event.target instanceof Element ? event.target.closest("[data-pitch-line-id]") : null;
+      const renderedLine = lines.find(line => line.id === target?.getAttribute("data-pitch-line-id"));
+      const hit = renderedLine ? { line: renderedLine } : getLineHit(point);
       if (hit) {
         event.preventDefault();
         event.stopPropagation();
@@ -4836,7 +4839,8 @@ export default function ActivityCreator({
       // Do not clear an existing selection on a Shift-click in empty space.
       return;
     }
-    const groupHit = getLineHit(point);
+    const targetLineId = event.target instanceof Element ? event.target.closest("[data-pitch-line-id]")?.getAttribute("data-pitch-line-id") : null;
+    const groupHit = targetLineId ? { line: { id: targetLineId } } : getLineHit(point);
     if (event.button === 0 && groupHit && selectedShapeIds.includes(groupHit.line.id) && beginGroupDrag(event)) return;
     if (selectedObjectId || selectedObjectIds.length > 0 || selectedShapeIds.length > 0) {
       setSelectedObjectId(null);
@@ -5594,7 +5598,7 @@ export default function ActivityCreator({
   }
 
   function renderSelectedObjectDuplicateControl() {
-    if (isPlayingAnimation || selectedObjectIds.length !== 1) {
+    if (isPlayingAnimation || selectedObjectIds.length !== 1 || selectedShapeIds.length > 0) {
       return null;
     }
 
@@ -6249,12 +6253,22 @@ export default function ActivityCreator({
       const common = { fill: line.fillColor || "none", stroke: strokeColor, strokeWidth,
         strokeDasharray: line.dashed ? `${dashLength} ${dashGap}` : undefined,
         opacity: isPreview ? 0.75 : 1 };
-      return <g key={line.id}>{line.lineStyle === "rectangle"
+      return <g key={line.id} data-pitch-line-id={isPreview ? undefined : line.id}>{line.lineStyle === "rectangle"
         ? <rect x={x} y={y} width={width} height={height} {...common} />
         : <ellipse cx={x+width/2} cy={y+height/2} rx={width/2} ry={height/2} {...common} />}</g>;
     }
     return (
-      <g key={line.id}>
+      <g key={line.id} data-pitch-line-id={isPreview ? undefined : line.id}>
+        <polyline
+          points={points}
+          fill="none"
+          stroke="transparent"
+          strokeWidth={Math.max(strokeWidth, 1.5 / Math.max(zoom, 0.01))}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          pointerEvents={isPreview ? "none" : "stroke"}
+          data-preview-exclude="true"
+        />
         <polyline
           points={points}
           fill="none"
@@ -7641,19 +7655,15 @@ export default function ActivityCreator({
         >
           <div
             className={`pointer-events-none z-[100] ${
-              dockedPitchControls.isDocked
-                ? "fixed"
-                : "absolute inset-0"
+              "absolute inset-x-0"
             }`}
             style={
               dockedPitchControls.isDocked
                 ? {
-                    left: `${dockedPitchControls.left}px`,
-                    top: `${dockedPitchControls.top}px`,
-                    width: `${dockedPitchControls.width}px`,
+                    top: `${Math.max(0, dockedPitchControls.top - (pitchControlsBoundaryRef.current?.getBoundingClientRect().top ?? dockedPitchControls.top))}px`,
                     height: 0,
                   }
-                : undefined
+                : { top: 0, height: 0 }
             }
           >
             <div className="relative h-0 w-full">
@@ -7740,7 +7750,7 @@ export default function ActivityCreator({
 
               {isToolbarOnLeft && (
                 <div className="pointer-events-auto absolute left-3 top-16 hidden md:block">
-                  <div className="grid max-h-[calc(100vh-16rem)] grid-cols-2 gap-1.5 overflow-y-auto rounded-xl border border-slate-300 bg-white/95 p-2 shadow-lg backdrop-blur">
+                  <div className="grid max-h-[calc(100vh-16rem)] grid-cols-2 gap-1.5 overflow-y-auto rounded-xl border border-slate-300 bg-white/95 p-2 shadow-lg backdrop-blur" style={dockedPitchControls.isDocked ? { maxHeight: `max(100px, calc(100dvh - ${dockedPitchControls.top + 80}px))` } : undefined}>
                     <button
                       type="button"
                       onClick={() => setShowToolbarSettings((current) => !current)}
