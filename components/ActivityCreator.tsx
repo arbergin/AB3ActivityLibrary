@@ -1937,6 +1937,16 @@ export default function ActivityCreator({
   const [selectedObjectId, setSelectedObjectId] = useState<string | null>(null);
   const [selectedObjectIds, setSelectedObjectIds] = useState<string[]>([]);
   const [selectedShapeIds, setSelectedShapeIds] = useState<string[]>([]);
+  const groupDrag = useRef<{start: AreaPoint; objects: PitchObject[]; lines: PitchLine[]; changed: boolean} | null>(null);
+  const [groupScale, setGroupScale] = useState(100);
+  const groupScaleBase = useRef<{objects: PitchObject[]; lines: PitchLine[]} | null>(null);
+  const groupScaleGesture = useRef(false);
+  const groupSelectionKey = JSON.stringify([selectedObjectIds, selectedShapeIds]);
+  useEffect(() => {
+    setGroupScale(100);
+    groupScaleBase.current = null;
+    groupScaleGesture.current = false;
+  }, [groupSelectionKey]);
   const [isSavePanelOpen, setIsSavePanelOpen] = useState(false);
   const [isMetadataFormDirty, setIsMetadataFormDirty] = useState(false);
   const [showMetadataCloseWarning, setShowMetadataCloseWarning] =
@@ -2507,19 +2517,22 @@ export default function ActivityCreator({
         return;
       }
 
-      if(event.key === "Escape" && areaMode){clearArea();return;}
+      if(event.key === "Escape") {
+        clearArea(); setSelectedLineId(null); setSelectedObjectId(null); groupDrag.current = null; return;
+      }
       const isSelectAll =
         (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "a";
 
       if (isSelectAll) {
         event.preventDefault();
         setSelectedObjectIds(objects.map((object) => object.id));
-        setSelectedShapeIds(lines.filter((line) => line.lineStyle === "rectangle" || line.lineStyle === "circle").map((line) => line.id));
+        setSelectedShapeIds(lines.map((line) => line.id));
         setSelectedObjectId(null);
+        setSelectedLineId(null);
         setMessage(
-          objects.length === 1
+          objects.length + lines.length === 1
             ? "1 item selected."
-            : `${objects.length} items selected.`,
+            : `${objects.length + lines.length} items selected.`,
         );
         return;
       }
@@ -3967,7 +3980,7 @@ export default function ActivityCreator({
             backgroundColor: "#ffffff",
             pixelRatio: 1200 / rect.width,
             cacheBust: true,
-            filter: node => !(node instanceof HTMLElement && node.dataset.previewExclude === "true"),
+            filter: node => !((node instanceof HTMLElement || node instanceof SVGElement) && node.getAttribute("data-preview-exclude") === "true"),
           });
         } catch (error) {
           console.warn("Editor-accurate preview capture failed; using canvas fallback.", error);
@@ -4805,15 +4818,16 @@ export default function ActivityCreator({
     }
     let point = getPitchPoint(event);
 
-    // Shift-click adds/removes a rectangle or circle without clearing players.
-    // Prefer the shape hit even when other drawn lines overlap it.
+    // Shift-click toggles any drawn item without clearing other selections.
     if (event.shiftKey) {
-      const hit = getLineHit(point, true);
+      const hit = getLineHit(point);
       if (hit) {
         event.preventDefault();
         event.stopPropagation();
-        setSelectedShapeIds((current) => current.includes(hit.line.id)
-          ? current.filter((id) => id !== hit.line.id) : [...current, hit.line.id]);
+        setSelectedShapeIds((current) => {
+          const ids = current.length ? current : selectedLineId ? [selectedLineId] : [];
+          return ids.includes(hit.line.id) ? ids.filter(id => id !== hit.line.id) : [...ids, hit.line.id];
+        });
         setSelectedLineId(null);
         setSelectedObjectId(null);
         setShowShapeFillPicker(false);
@@ -4822,6 +4836,8 @@ export default function ActivityCreator({
       // Do not clear an existing selection on a Shift-click in empty space.
       return;
     }
+    const groupHit = getLineHit(point);
+    if (event.button === 0 && groupHit && selectedShapeIds.includes(groupHit.line.id) && beginGroupDrag(event)) return;
     if (selectedObjectId || selectedObjectIds.length > 0 || selectedShapeIds.length > 0) {
       setSelectedObjectId(null);
       setSelectedObjectIds([]);
@@ -4847,7 +4863,7 @@ export default function ActivityCreator({
       if (lineHit) {
         saveHistorySnapshot();
         setSelectedLineId(lineHit.line.id);
-        setSelectedShapeIds(lineHit.line.lineStyle === "rectangle" || lineHit.line.lineStyle === "circle" ? [lineHit.line.id] : []);
+        setSelectedShapeIds([lineHit.line.id]);
         setActiveLinePoints([]);
         setStraightGuideAngle(null);
         setLineDragState({
@@ -4892,6 +4908,8 @@ export default function ActivityCreator({
       return;
     }
     const point = getPitchPoint(event);
+
+    if (groupDrag.current) { moveGroupDrag(point); return; }
 
     if (draggingObjectId) {
       setObjects((currentObjects) =>
@@ -4993,6 +5011,7 @@ export default function ActivityCreator({
   }
 
   function handlePitchPointerUp(event: PointerEvent<HTMLDivElement>) {
+    if (groupDrag.current) { groupDrag.current = null; return; }
     if (isZoomAreaMode) {
       if (zoomAreaRect) {
         const end = zoomAreaPoint(event.clientX, event.clientY);
@@ -5234,6 +5253,7 @@ export default function ActivityCreator({
   }
 
   function openObjectEditor(objectId: string) {
+    setSelectedShapeIds([]); setSelectedLineId(null);
     setSelectedObjectIds([objectId]);
     setSelectedObjectId(objectId);
     setMessage("");
@@ -5617,7 +5637,7 @@ export default function ActivityCreator({
     );
   }
 
-  // Mixed selection supports pitch objects and rectangle/circle shapes.
+  // Mixed selection supports pitch objects and all drawn lines/shapes.
   function deleteSelectedObjects() {
     const objectIds = new Set(selectedObjectIds);
     const shapeIds = new Set(selectedShapeIds);
@@ -5635,39 +5655,56 @@ export default function ActivityCreator({
     setMessage(`${count} items deleted.`);
   }
 
-  function resizeSelectedObjects(delta: number) {
-    if (selectedObjectIds.length + selectedShapeIds.length < 2) return;
-    const objectIds = new Set(selectedObjectIds);
-    const shapeIds = new Set(selectedShapeIds);
-    saveHistorySnapshot();
-    setObjects((current) => current.map((object) => {
-      if (!objectIds.has(object.id)) return object;
-      const range = getSizeRange(object.type);
-      const size = object.size ?? getDefaultObjectSize(object.type);
-      return { ...object, size: clamp(size + delta, range.min, range.max) };
+  function beginGroupDrag(event: PointerEvent<HTMLElement>) {
+    if (selectedObjectIds.length + selectedShapeIds.length < 2 || isPlayingAnimation) return false;
+    event.preventDefault();
+    setSelectedLineId(null); setSelectedObjectId(null); setLineDragState(null); setDraggingObjectId(null); setActiveLinePoints([]);
+    groupDrag.current = {
+      start: getPitchPointFromClient(event.clientX, event.clientY),
+      objects: objects.filter(o => selectedObjectIds.includes(o.id)),
+      lines: lines.filter(l => selectedShapeIds.includes(l.id)), changed: false,
+    };
+    pitchRef.current?.setPointerCapture(event.pointerId);
+    return true;
+  }
+
+  function moveGroupDrag(point: AreaPoint) {
+    const g = groupDrag.current;
+    if (!g) return;
+    const points = [...g.objects, ...g.lines.flatMap(l => l.points)];
+    if (!points.length) return;
+    const dx = clamp(point.x - g.start.x, -Math.min(...points.map(p => p.x)), 100 - Math.max(...points.map(p => p.x)));
+    const dy = clamp(point.y - g.start.y, -Math.min(...points.map(p => p.y)), 100 - Math.max(...points.map(p => p.y)));
+    if (!g.changed && Math.abs(dx) + Math.abs(dy) < .15) return;
+    if (!g.changed) { saveHistorySnapshot(); g.changed = true; groupScaleBase.current = null; setGroupScale(100); }
+    setObjects(prev => prev.map(o => { const old = g.objects.find(v => v.id === o.id); return old ? {...o, x: old.x + dx, y: old.y + dy} : o; }));
+    setLines(prev => prev.map(l => { const old = g.lines.find(v => v.id === l.id); return old ? {...l, points: old.points.map(p => ({x:p.x+dx,y:p.y+dy}))} : l; }));
+  }
+
+  function resizeSelectedObjects(value: number) {
+    if (!groupScaleBase.current) groupScaleBase.current = {
+      objects: objects.filter(o => selectedObjectIds.includes(o.id)),
+      lines: lines.filter(l => selectedShapeIds.includes(l.id)),
+    };
+    if (!groupScaleGesture.current) saveHistorySnapshot();
+    const base = groupScaleBase.current;
+    const factor = value / 100;
+    setGroupScale(value);
+    setObjects(prev => prev.map(o => {
+      const old = base.objects.find(v => v.id === o.id);
+      if (!old) return o;
+      const range = getSizeRange(o.type);
+      return {...o, size: clamp((old.size ?? getDefaultObjectSize(o.type)) * factor, range.min, range.max),
+        ...(o.type === "textBox" ? {fontSize: clamp((old.fontSize ?? 20) * factor, 8, 100)} : {})};
     }));
-    // Make the change visible and consistent across large and small shapes:
-    // each +/- click adjusts shape width and height by 10%, anchored at center.
-    // Preserve the original endpoint orientation and pitch boundaries.
-    setLines((current) => current.map((line) => {
-      if (!shapeIds.has(line.id) || line.points.length < 2 ||
-          (line.lineStyle !== "rectangle" && line.lineStyle !== "circle")) return line;
-      const [a, b] = line.points;
-      const cx = (a.x + b.x) / 2;
-      const cy = (a.y + b.y) / 2;
-      const width = Math.abs(b.x - a.x);
-      const height = Math.abs(b.y - a.y);
-      const factor = delta > 0 ? 1.1 : 1 / 1.1;
-      const maxHalfWidth = Math.max(0, Math.min(cx, 100 - cx));
-      const maxHalfHeight = Math.max(0, Math.min(cy, 100 - cy));
-      const halfWidth = Math.min(maxHalfWidth, Math.max(0.5, width * factor / 2));
-      const halfHeight = Math.min(maxHalfHeight, Math.max(0.5, height * factor / 2));
-      const signX = b.x >= a.x ? 1 : -1;
-      const signY = b.y >= a.y ? 1 : -1;
-      return { ...line, points: [
-        { x: cx - signX * halfWidth, y: cy - signY * halfHeight },
-        { x: cx + signX * halfWidth, y: cy + signY * halfHeight },
-      ] };
+    setLines(prev => prev.map(l => {
+      const old = base.lines.find(v => v.id === l.id);
+      if (!old || !old.points.length) return l;
+      const xs = old.points.map(p => p.x), ys = old.points.map(p => p.y);
+      const cx = (Math.min(...xs)+Math.max(...xs))/2, cy = (Math.min(...ys)+Math.max(...ys))/2;
+      const hx = (Math.max(...xs)-Math.min(...xs))/2, hy = (Math.max(...ys)-Math.min(...ys))/2;
+      const scale = Math.min(factor, hx ? Math.min(cx,100-cx)/hx : Infinity, hy ? Math.min(cy,100-cy)/hy : Infinity);
+      return {...l, points: old.points.map(p => ({x:cx+(p.x-cx)*scale,y:cy+(p.y-cy)*scale}))};
     }));
   }
 
@@ -5678,8 +5715,8 @@ export default function ActivityCreator({
       .map((object) => ({ x: object.x, y: object.y }));
     const selectedShapes = lines.filter((line) => shapeIds.has(line.id) && line.points.length >= 2);
     selectedShapes.forEach((shape) => selected.push({
-      x: (shape.points[0].x + shape.points[1].x) / 2,
-      y: Math.min(shape.points[0].y, shape.points[1].y),
+      x: (Math.min(...shape.points.map(p => p.x)) + Math.max(...shape.points.map(p => p.x))) / 2,
+      y: (Math.min(...shape.points.map(p => p.y)) + Math.max(...shape.points.map(p => p.y))) / 2,
     }));
     if (isPlayingAnimation || selected.length < 2) return null;
     const centerX = selected.reduce((sum, item) => sum + item.x, 0) / selected.length;
@@ -5698,13 +5735,15 @@ export default function ActivityCreator({
         }}
       >
         <span>{selected.length} selected</span>
-        <button type="button" onClick={() => resizeSelectedObjects(-2)}
-          title="Make all selected items smaller"
-          className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100">−</button>
-        <span>Size</span>
-        <button type="button" onClick={() => resizeSelectedObjects(2)}
-          title="Make all selected items larger"
-          className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100">+</button>
+        <label className="flex items-center gap-1">Size
+          <input type="range" min={25} max={200} step={5} value={groupScale}
+            aria-label="Resize all selected items" className="w-24 accent-sky-700"
+            onPointerDown={event => { event.stopPropagation(); saveHistorySnapshot(); groupScaleGesture.current = true; }}
+            onPointerUp={() => { groupScaleGesture.current = false; }}
+            onPointerCancel={() => { groupScaleGesture.current = false; }}
+            onChange={event => resizeSelectedObjects(Number(event.target.value))} />
+          <span className="w-9 text-right tabular-nums">{groupScale}%</span>
+        </label>
         <button type="button" onClick={deleteSelectedObjects}
           aria-label="Delete all selected items" title="Delete all selected items"
           className="flex h-7 w-7 items-center justify-center rounded-full bg-red-600 text-white hover:bg-red-700">
@@ -5720,12 +5759,16 @@ export default function ActivityCreator({
   ) {
     event.stopPropagation();
 
+    if (event.button !== 0 || isPlayingAnimation) return;
     if (event.shiftKey) {
+      if (selectedLineId && !selectedShapeIds.includes(selectedLineId)) setSelectedShapeIds(prev => [...prev, selectedLineId]);
+      setSelectedLineId(null);
       selectObject(objectId, true);
       setDraggingObjectId(null);
       return;
     }
 
+    if (selectedObjectIds.includes(objectId) && beginGroupDrag(event)) return;
     setSelectedLineId(null);
     setSelectedShapeIds([]);
 
@@ -5750,12 +5793,13 @@ export default function ActivityCreator({
       dashed:isDashed, arrow:false, color:lineColor, lineWidth, lineStyle:style, fillColor:null };
     setLines(current=>[...current,shape]);
     setSelectedLineId(shape.id);
+    setSelectedShapeIds([shape.id]);
     setShowShapeFillPicker(false);
     setSelectedTool("line");
   }
 
   function clearArea() {
-    setAreaMode(false); setAreaBox(null); areaGesture.current=null;
+    setAreaMode(false); setAreaBox(null); areaGesture.current=null; groupDrag.current=null; groupScaleBase.current=null; setGroupScale(100); groupScaleGesture.current=false;
     setSelectedObjectIds([]); setSelectedShapeIds([]);
   }
   function areaBounds(box:AreaBox) {return {left:Math.min(box.a.x,box.b.x),right:Math.max(box.a.x,box.b.x),top:Math.min(box.a.y,box.b.y),bottom:Math.max(box.a.y,box.b.y)};}
@@ -7772,6 +7816,7 @@ export default function ActivityCreator({
               onPointerMove={handlePitchPointerMove}
               onPointerUp={handlePitchPointerUp}
               onPointerCancel={() => {
+                groupDrag.current = null;
                 setDraggingObjectId(null);
                 setLineDragState(null);
                 setActiveLinePoints([]);
@@ -7848,13 +7893,14 @@ export default function ActivityCreator({
                   preserveAspectRatio="none"
                 >
                   {displayedLines.map((line) => renderLine(line))}
-                  {!areaMode && !isPlayingAnimation && lines.filter((line) => selectedShapeIds.includes(line.id) && line.points.length >= 2 && (line.lineStyle === "rectangle" || line.lineStyle === "circle")).map((shape) => {
+                  {!areaMode && !isPlayingAnimation && lines.filter((line) => selectedShapeIds.includes(line.id) && line.points.length >= 2).map((shape) => {
                     const a = shape.points[0], b = shape.points[1];
                     const x = Math.min(a.x,b.x), y = Math.min(a.y,b.y);
                     const width = Math.abs(b.x-a.x), height = Math.abs(b.y-a.y);
+                    if (shape.lineStyle !== "circle" && shape.lineStyle !== "rectangle") return <polyline key={`multi-${shape.id}`} data-preview-exclude="true" points={(shape.lineStyle === "dribble" ? getDribblePolylinePoints(shape.points) : shape.points).map(p => `${p.x},${p.y}`).join(" ")} fill="none" stroke="#facc15" strokeWidth="0.7" strokeDasharray="1.5 0.75" pointerEvents="none" />;
                     return shape.lineStyle === "circle"
-                      ? <ellipse key={`multi-${shape.id}`} cx={x+width/2} cy={y+height/2} rx={width/2} ry={height/2} fill="none" stroke="#facc15" strokeWidth="0.9" strokeDasharray="1.5 0.75" pointerEvents="none" />
-                      : <rect key={`multi-${shape.id}`} x={x} y={y} width={width} height={height} fill="none" stroke="#facc15" strokeWidth="0.9" strokeDasharray="1.5 0.75" pointerEvents="none" />;
+                      ? <ellipse key={`multi-${shape.id}`} data-preview-exclude="true" cx={x+width/2} cy={y+height/2} rx={width/2} ry={height/2} fill="none" stroke="#facc15" strokeWidth="0.9" strokeDasharray="1.5 0.75" pointerEvents="none" />
+                      : <rect key={`multi-${shape.id}`} data-preview-exclude="true" x={x} y={y} width={width} height={height} fill="none" stroke="#facc15" strokeWidth="0.9" strokeDasharray="1.5 0.75" pointerEvents="none" />;
                   })}
 
                   {!isPlayingAnimation && selectedLineId && (() => {
@@ -7924,7 +7970,7 @@ export default function ActivityCreator({
                     <button type="button" className="rounded px-2 text-lg font-bold text-sky-700 hover:bg-sky-100" title="Duplicate shape" aria-label="Duplicate shape"
                       onClick={event=>{event.stopPropagation();saveHistorySnapshot();const copy={...shape,id:makeId(),points:shape.points.map(p=>({x:clamp(p.x+3,0,100),y:clamp(p.y+3,0,100)}))};setLines(prev=>[...prev,copy]);}}>+</button>
                     <button type="button" className="rounded p-1 text-red-600 hover:bg-red-100" title="Delete shape" aria-label="Delete shape"
-                      onClick={event=>{event.stopPropagation();saveHistorySnapshot();setLines(prev=>prev.filter(l=>l.id!==shape.id));setSelectedLineId(null);setShowShapeFillPicker(false);}}><SmallTrashIcon/></button>
+                      onClick={event=>{event.stopPropagation();saveHistorySnapshot();setLines(prev=>prev.filter(l=>l.id!==shape.id));setSelectedLineId(null);setSelectedShapeIds([]);setShowShapeFillPicker(false);}}><SmallTrashIcon/></button>
                     {showShapeFillPicker && <div className="absolute left-0 top-full z-[60] mt-2 w-52 rounded-lg border border-slate-300 bg-white p-3 shadow-xl" onPointerDown={e=>e.stopPropagation()}>
                       <div className="mb-2 text-xs font-bold text-slate-700">Shape fill</div>
                       <button type="button" className="mb-2 w-full rounded border px-2 py-1 text-left text-xs" onClick={e=>{e.stopPropagation();saveHistorySnapshot();setLines(prev=>prev.map(l=>l.id===shape.id?{...l,fillColor:null}:l));}}>No Fill (transparent)</button>
