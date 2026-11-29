@@ -4297,27 +4297,22 @@ export default function ActivityCreator({
 
   function changeZoom(nextZoom: number) {
     if (isZoomLocked && !isPanMode) return;
-    const requestId = ++zoomRequestId.current;
+    zoomRequestId.current++;
     const clampedZoom = clamp(nextZoom, 1, 8);
-    // Fit physically reduces the pitch element to show the entire field.
-    // Leave that compact layout before zooming, otherwise the camera remains
-    // trapped inside the thin fitted pitch even at higher zoom levels.
+    // Keep the fitted canvas as the viewport when zooming from Fit.
+    // Scale around its center without switching back to the full-size layout.
     if (isFitView || zoomAreaCanvasWidth !== null) {
-      setIsFitView(false);
-      setZoomAreaCanvasWidth(null);
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => {
-          if (requestId !== zoomRequestId.current) return;
-          const pitch = pitchRef.current;
-          if (!pitch) return;
-          const bounds = pitch.getBoundingClientRect();
-          setZoom(clampedZoom);
-          setPan(clampPanToZoom({
-            x: bounds.width * (1 - clampedZoom) / 2,
-            y: bounds.height * (1 - clampedZoom) / 2,
-          }, clampedZoom));
-        });
-      });
+      const bounds = pitchRef.current?.getBoundingClientRect();
+      setZoom(clampedZoom);
+      if (clampedZoom === 1) {
+        setPan({ x: 0, y: 0 });
+      } else if (bounds) {
+        const ratio = clampedZoom / zoom;
+        setPan((currentPan) => clampPanToZoom({
+          x: bounds.width / 2 + (currentPan.x - bounds.width / 2) * ratio,
+          y: bounds.height / 2 + (currentPan.y - bounds.height / 2) * ratio,
+        }, clampedZoom));
+      }
       return;
     }
     setZoom(clampedZoom);
@@ -4345,7 +4340,7 @@ export default function ActivityCreator({
     setZoom(1);
     setPan({ x: 0, y: 0 });
     setPanState(null);
-    setMessage("Full pitch fitted. The zoom slider or Zoom Area expands the pitch back into the workspace.");
+    setMessage("Full pitch fitted. Use the zoom slider or percentage field to zoom from this view.");
   }
 
   function togglePanMode() {
@@ -5096,12 +5091,14 @@ export default function ActivityCreator({
           // Make the full-size editor canvas the camera viewport, rather
           // than enlarging/shrinking the DOM pitch in response to the crop.
           // This leaves the complete background available when panning.
+          const requestId = ++zoomRequestId.current;
           setIsFitView(false);
           setZoomAreaCanvasWidth(null);
           setIsPanMode(false);
           setPanState(null);
           window.requestAnimationFrame(() => {
             window.requestAnimationFrame(() => {
+              if (requestId !== zoomRequestId.current) return;
               const newRect = pitchRef.current?.getBoundingClientRect();
               if (!newRect) return;
               const visibleHeight = Math.max(180, Math.min(newRect.height,
