@@ -2024,6 +2024,8 @@ export default function ActivityCreator({
   const [zoom, setZoom] = useState(
     clamp(normalizedInitialCreatorState.pitchView.zoom, 1, 8),
   );
+  const zoomRequestId = useRef(0);
+  const [zoomPercentDraft, setZoomPercentDraft] = useState<string | null>(null);
   const [pan, setPan] = useState({
     x: normalizedInitialCreatorState.pitchView.panX,
     y: normalizedInitialCreatorState.pitchView.panY,
@@ -4295,6 +4297,7 @@ export default function ActivityCreator({
 
   function changeZoom(nextZoom: number) {
     if (isZoomLocked && !isPanMode) return;
+    const requestId = ++zoomRequestId.current;
     const clampedZoom = clamp(nextZoom, 1, 8);
     // Fit physically reduces the pitch element to show the entire field.
     // Leave that compact layout before zooming, otherwise the camera remains
@@ -4304,6 +4307,7 @@ export default function ActivityCreator({
       setZoomAreaCanvasWidth(null);
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => {
+          if (requestId !== zoomRequestId.current) return;
           const pitch = pitchRef.current;
           if (!pitch) return;
           const bounds = pitch.getBoundingClientRect();
@@ -4320,7 +4324,18 @@ export default function ActivityCreator({
     setPan((currentPan) => clampPanToZoom(currentPan, clampedZoom));
   }
 
+  function commitZoomPercent(value: string) {
+    setZoomPercentDraft(null);
+    if (isZoomLocked || !value.trim()) return;
+    const percent = Number(value);
+    if (Number.isFinite(percent)) {
+      changeZoom(clamp(Math.round(percent), 100, 800) / 100);
+    }
+  }
+
   function fitPitchToScreen() {
+    zoomRequestId.current++;
+    setZoomPercentDraft(null);
     clearArea();
     setZoomAreaCanvasWidth(null);
     setIsFitView(true);
@@ -4330,7 +4345,7 @@ export default function ActivityCreator({
     setZoom(1);
     setPan({ x: 0, y: 0 });
     setPanState(null);
-    setMessage("Full pitch fitted. Zoom + or Zoom Area expands the pitch back into the workspace.");
+    setMessage("Full pitch fitted. The zoom slider or Zoom Area expands the pitch back into the workspace.");
   }
 
   function togglePanMode() {
@@ -4381,6 +4396,8 @@ export default function ActivityCreator({
   }
 
   function resetView() {
+    zoomRequestId.current++;
+    setZoomPercentDraft(null);
     setIsPanMode(false);
     setZoomAreaCanvasWidth(null);
     setIsFitView(false);
@@ -7807,25 +7824,54 @@ export default function ActivityCreator({
                   </span>
                 </button>
 
-                <button
-                  type="button"
-                  disabled={isZoomLocked}
-                  onClick={() => changeZoom(zoom + 0.15)}
-                  className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm disabled:cursor-not-allowed disabled:opacity-40 md:h-10"
-                  title="Zoom in"
+                <div
+                  className="flex h-9 items-center gap-2 rounded-lg border border-slate-300 bg-white px-2 shadow-sm md:h-10"
+                  onWheel={(event) => event.stopPropagation()}
                 >
-                  +
-                </button>
-
-                <button
-                  type="button"
-                  disabled={isZoomLocked || zoom <= 1}
-                  onClick={() => changeZoom(zoom - 0.15)}
-                  className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm disabled:cursor-not-allowed disabled:opacity-40 md:h-10"
-                  title="Zoom out"
-                >
-                  −
-                </button>
+                  <input
+                    type="range"
+                    aria-label="Pitch zoom"
+                    title="Pitch zoom (100–800%)"
+                    min={100}
+                    max={800}
+                    step={1}
+                    value={Math.round(zoom * 100)}
+                    disabled={isZoomLocked}
+                    onChange={(event) => {
+                      setZoomPercentDraft(null);
+                      changeZoom(Number(event.target.value) / 100);
+                    }}
+                    className="w-20 cursor-pointer accent-sky-600 disabled:cursor-not-allowed disabled:opacity-40 md:w-28"
+                  />
+                  <div className="flex items-center gap-0.5 text-xs font-bold text-slate-700">
+                    <input
+                      type="number"
+                      aria-label="Exact pitch zoom percentage"
+                      title="Enter a zoom percentage and press Enter"
+                      min={100}
+                      max={800}
+                      step={1}
+                      value={zoomPercentDraft ?? String(Math.round(zoom * 100))}
+                      disabled={isZoomLocked}
+                      onFocus={(event) => event.currentTarget.select()}
+                      onChange={(event) => setZoomPercentDraft(event.target.value)}
+                      onBlur={(event) => {
+                        if (zoomPercentDraft !== null) commitZoomPercent(event.currentTarget.value);
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter") {
+                          event.preventDefault();
+                          event.currentTarget.blur();
+                        } else if (event.key === "Escape") {
+                          event.preventDefault();
+                          setZoomPercentDraft(null);
+                        }
+                      }}
+                      className="w-12 rounded border border-slate-300 px-1 py-1 text-right tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none disabled:opacity-40"
+                    />
+                    <span>%</span>
+                  </div>
+                </div>
 
                 <button
                   type="button"
