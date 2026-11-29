@@ -1,5 +1,6 @@
 "use client";
 
+import { fillStripedShape } from "@/lib/shapeStripeFill";
 import { GIFEncoder, applyPalette, quantize } from "gifenc";
 import type {
   Activity,
@@ -641,7 +642,11 @@ function drawLine(context: CanvasRenderingContext2D, line: ActivityCreatorLine) 
     context.beginPath();
     if (line.lineStyle === "rectangle") context.rect(left, top, shapeW, shapeH);
     else context.ellipse(left + shapeW / 2, top + shapeH / 2, Math.max(0.1, shapeW / 2), Math.max(0.1, shapeH / 2), 0, 0, Math.PI * 2);
-    if (line.fillColor) { context.fillStyle = colorToCss(line.fillColor, "transparent"); context.fill(); }
+    if (line.fillColor) {
+      const fill = colorToCss(line.fillColor, "transparent");
+      if (line.stripedFill) fillStripedShape(context, fill, left, top, shapeW, shapeH, WIDTH, HEIGHT);
+      else { context.fillStyle = fill; context.fill(); }
+    }
     context.stroke();
     context.restore();
     return;

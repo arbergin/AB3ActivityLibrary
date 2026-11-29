@@ -1,4 +1,5 @@
 "use client";
+import ShapeStripePattern from "@/components/ShapeStripePattern";
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -91,7 +92,9 @@ type PreviewLine = {
   arrow: boolean;
   color: string;
   lineWidth: number;
-  lineStyle: "standard" | "dribble";
+  lineStyle: "standard" | "dribble" | "rectangle" | "circle";
+  fillColor?: string | null;
+  stripedFill?: boolean;
 };
 
 const PREVIEW_ASSETS = {
@@ -368,7 +371,9 @@ function getCreatorStateLines(activity: Activity): PreviewLine[] {
         arrow: getStringValue(rawLine.lineStyle) === "dribble" ? true : Boolean(rawLine.arrow ?? rawLine.isArrow),
         color: colorToCss(rawLine.color, "#111827"),
         lineWidth: getNumberValue(rawLine.lineWidth, 4),
-        lineStyle: getStringValue(rawLine.lineStyle) === "dribble" ? "dribble" : "standard",
+        lineStyle: rawLine.lineStyle === "dribble" || rawLine.lineStyle === "rectangle" || rawLine.lineStyle === "circle" ? rawLine.lineStyle : "standard",
+        fillColor: rawLine.fillColor == null ? null : colorToCss(rawLine.fillColor, "#2563eb"),
+        stripedFill: rawLine.stripedFill === true,
       };
     })
     .filter((line): line is PreviewLine => Boolean(line));
@@ -543,6 +548,16 @@ function renderPreviewLine(line: PreviewLine) {
   const dashLength = Math.max(1.2, strokeWidth * 3.25);
   const dashGap = Math.max(1, strokeWidth * 2.5);
 
+  if (line.lineStyle === "rectangle" || line.lineStyle === "circle") {
+    const a = line.points[0], b = line.points[line.points.length - 1];
+    const x = Math.min(a.x,b.x), y = Math.min(a.y,b.y);
+    const width = Math.abs(a.x-b.x), height = Math.abs(a.y-b.y);
+    const common = { stroke: line.color, strokeWidth, strokeDasharray: line.dashed ? `${dashLength} ${dashGap}` : undefined };
+    const shape = (fill: string) => line.lineStyle === "rectangle"
+      ? <rect x={x} y={y} width={width} height={height} {...common} fill={fill} />
+      : <ellipse cx={x+width/2} cy={y+height/2} rx={width/2} ry={height/2} {...common} fill={fill} />;
+    return <g key={line.id}>{line.stripedFill && line.fillColor ? <ShapeStripePattern color={line.fillColor}>{shape}</ShapeStripePattern> : shape(line.fillColor || "none")}</g>;
+  }
   return (
     <g key={line.id}>
       <polyline

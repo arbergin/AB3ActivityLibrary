@@ -11,6 +11,8 @@ import type {
   ReactNode,
   WheelEvent,
 } from "react";
+import ShapeStripePattern from "@/components/ShapeStripePattern";
+import { fillStripedShape } from "@/lib/shapeStripeFill";
 import ActivityMetadataForm from "@/components/ActivityMetadataForm";
 import { SCREENSHOT_DRAFT_KEY, TRACE_REFERENCE_KEY } from "@/lib/screenshotDraft";
 import { defaultTraceReference, prepareTraceImage, type TraceReference } from "@/lib/traceReference";
@@ -80,6 +82,7 @@ type PitchLine = {
   lineWidth: number;
   lineStyle: "standard" | "dribble" | "rectangle" | "circle";
   fillColor?: string | null;
+  stripedFill?: boolean;
 };
 
 type PanState = {
@@ -1316,6 +1319,7 @@ function normalizeCreatorState(
             lineWidth: getFiniteNumber(line.lineWidth, 4),
             lineStyle: line.lineStyle === "dribble" || line.lineStyle === "rectangle" || line.lineStyle === "circle" ? line.lineStyle : "standard",
             fillColor: line.fillColor == null ? null : colorToCss(line.fillColor, "#2563eb"),
+          stripedFill: line.stripedFill === true,
           };
         })
         .filter((line) => line.points.length >= 2),
@@ -1460,6 +1464,7 @@ function normalizeCreatorState(
           lineWidth: getFiniteNumber(line.lineWidth, 4),
           lineStyle: line.lineStyle === "dribble" || line.lineStyle === "rectangle" || line.lineStyle === "circle" ? line.lineStyle : "standard",
           fillColor: line.fillColor == null ? null : colorToCss(line.fillColor, "#2563eb"),
+          stripedFill: line.stripedFill === true,
         };
       })
       .filter((line) => line.points.length >= 2),
@@ -2706,6 +2711,7 @@ export default function ActivityCreator({
             lineWidth: line.lineWidth,
             lineStyle: line.lineStyle,
             fillColor: line.fillColor == null ? null : cssToColorObject(line.fillColor),
+        stripedFill: line.stripedFill === true,
           })),
         };
       }),
@@ -2744,6 +2750,7 @@ export default function ActivityCreator({
         lineWidth: line.lineWidth,
         lineStyle: line.lineStyle,
         fillColor: line.fillColor == null ? null : cssToColorObject(line.fillColor),
+        stripedFill: line.stripedFill === true,
       })),
     }),
     [
@@ -3411,7 +3418,10 @@ export default function ActivityCreator({
       const h = Math.abs(a.y - b.y) / 100 * canvasHeight;
       if (line.lineStyle === "rectangle") context.rect(x,y,w,h);
       else context.ellipse(x+w/2,y+h/2,Math.max(w/2,0.1),Math.max(h/2,0.1),0,0,Math.PI*2);
-      if (line.fillColor) { context.fillStyle = line.fillColor; context.fill(); }
+      if (line.fillColor) {
+        if (line.stripedFill) fillStripedShape(context, line.fillColor, x, y, w, h, canvasWidth, canvasHeight);
+        else { context.fillStyle = line.fillColor; context.fill(); }
+      }
       context.stroke();
       context.restore();
       return;
@@ -6338,9 +6348,12 @@ export default function ActivityCreator({
       const common = { fill: line.fillColor || "none", stroke: strokeColor, strokeWidth,
         strokeDasharray: line.dashed ? `${dashLength} ${dashGap}` : undefined,
         opacity: isPreview ? 0.75 : 1 };
-      return <g key={line.id} data-pitch-line-id={isPreview ? undefined : line.id}>{line.lineStyle === "rectangle"
-        ? <rect x={x} y={y} width={width} height={height} {...common} />
-        : <ellipse cx={x+width/2} cy={y+height/2} rx={width/2} ry={height/2} {...common} />}</g>;
+      const shape = (fill: string) => line.lineStyle === "rectangle"
+        ? <rect x={x} y={y} width={width} height={height} {...common} fill={fill} />
+        : <ellipse cx={x+width/2} cy={y+height/2} rx={width/2} ry={height/2} {...common} fill={fill} />;
+      return <g key={line.id} data-pitch-line-id={isPreview ? undefined : line.id}>
+        {line.stripedFill && line.fillColor ? <ShapeStripePattern color={line.fillColor}>{shape}</ShapeStripePattern> : shape(common.fill)}
+      </g>;
     }
     return (
       <g key={line.id} data-pitch-line-id={isPreview ? undefined : line.id}>
@@ -8070,9 +8083,14 @@ export default function ActivityCreator({
                       onClick={event=>{event.stopPropagation();saveHistorySnapshot();setLines(prev=>prev.filter(l=>l.id!==shape.id));setSelectedLineId(null);setSelectedShapeIds([]);setShowShapeFillPicker(false);}}><SmallTrashIcon/></button>
                     {showShapeFillPicker && <div className="absolute left-0 top-full z-[60] mt-2 w-52 rounded-lg border border-slate-300 bg-white p-3 shadow-xl" onPointerDown={e=>e.stopPropagation()}>
                       <div className="mb-2 text-xs font-bold text-slate-700">Shape fill</div>
-                      <button type="button" className="mb-2 w-full rounded border px-2 py-1 text-left text-xs" onClick={e=>{e.stopPropagation();saveHistorySnapshot();setLines(prev=>prev.map(l=>l.id===shape.id?{...l,fillColor:null}:l));}}>No Fill (transparent)</button>
+                      <div className="mb-2 grid grid-cols-3 gap-1" role="group" aria-label="Shape fill style">
+                        {(["None", "Solid", "Striped"] as const).map(style => {
+                          const active = style === "None" ? !shape.fillColor : !!shape.fillColor && (style === "Striped") === !!shape.stripedFill;
+                          return <button key={style} type="button" aria-pressed={active} className={`rounded border px-1 py-1 text-xs ${active ? "border-sky-600 bg-sky-100 text-sky-800" : "border-slate-300"}`} onClick={e=>{e.stopPropagation();saveHistorySnapshot();setLines(prev=>prev.map(l=>l.id===shape.id?{...l,fillColor:style==="None"?null:l.fillColor || "#2563eb",stripedFill:style==="Striped"}:l));}}>{style}</button>;
+                        })}
+                      </div>
                       <div className="flex flex-wrap gap-2">{presetColors.map(color=><button key={color.value} type="button" title={color.label} className="h-7 w-7 rounded-full border border-slate-400" style={{backgroundColor:color.value}} onClick={e=>{e.stopPropagation();saveHistorySnapshot();setLines(prev=>prev.map(l=>l.id===shape.id?{...l,fillColor:color.value}:l));}}/>)}</div>
-                      <input type="color" aria-label="Custom shape fill color" className="mt-2 h-9 w-full" value={shape.fillColor || "#2563eb"} onChange={e=>setLines(prev=>prev.map(l=>l.id===shape.id?{...l,fillColor:e.target.value}:l))}/>
+                      <input type="color" aria-label="Custom shape fill color" className="mt-2 h-9 w-full" value={shape.fillColor || "#2563eb"} onPointerDown={()=>saveHistorySnapshot()} onChange={e=>setLines(prev=>prev.map(l=>l.id===shape.id?{...l,fillColor:e.target.value}:l))}/>
                     </div>}
                   </div>;
                 })()}

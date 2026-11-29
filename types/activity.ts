@@ -73,6 +73,7 @@ export type ActivityCreatorLine = {
   lineStyle?: ActivityCreatorLineStyle;
   color: string | ActivityCreatorColorObject;
   fillColor?: string | ActivityCreatorColorObject | null;
+  stripedFill?: boolean;
 };
 
 export type ActivityCreatorSettingsV1 = {
