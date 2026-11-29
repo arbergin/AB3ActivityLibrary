@@ -7813,7 +7813,7 @@ export default function ActivityCreator({
                 top: dockedPitchControls.top, height: 0,
               } : { position: "absolute", left: 0, right: 0, top: 0, height: 0 }}>
             <div className="relative h-0 w-full">
-              <div className="pointer-events-auto absolute left-2 top-2 flex flex-col gap-1 md:left-3 md:top-3 md:flex-row md:gap-2">
+              <div className="pointer-events-auto absolute left-2 top-2 flex w-40 flex-col gap-1 md:left-3 md:top-3 md:gap-2">
                 <button
                   type="button"
                   onClick={() => setIsZoomLocked((current) => !current)}
@@ -7828,10 +7828,10 @@ export default function ActivityCreator({
                       : "Zoom and pan are unlocked"
                   }
                 >
-                  <span className="md:hidden">
+                  <span className="hidden">
                     {isZoomLocked ? "🔒" : "🔓"}
                   </span>
-                  <span className="hidden md:inline">
+                  <span className="inline">
                     {isZoomLocked ? "🔒 Locked" : "🔓 Unlocked"}
                   </span>
                 </button>
@@ -7853,7 +7853,7 @@ export default function ActivityCreator({
                       setZoomPercentDraft(null);
                       changeZoom(Number(event.target.value) / 100);
                     }}
-                    className="w-20 cursor-pointer accent-sky-600 disabled:cursor-not-allowed disabled:opacity-40 md:w-28"
+                    className="min-w-0 flex-1 cursor-pointer accent-sky-600 disabled:cursor-not-allowed disabled:opacity-40"
                   />
                   <div className="flex items-center gap-0.5 text-xs font-bold text-slate-700">
                     <input
@@ -7885,6 +7885,7 @@ export default function ActivityCreator({
                   </div>
                 </div>
 
+                <div className="grid grid-cols-2 gap-1 md:gap-2">
                 <button
                   type="button"
                   disabled={isZoomLocked}
@@ -7898,7 +7899,7 @@ export default function ActivityCreator({
                 <button
                   type="button"
                   onClick={fitPitchToScreen}
-                  className={`h-9 rounded-lg border px-3 text-xs font-bold shadow-sm md:h-10 ${isFitView && zoomAreaCanvasWidth === null && zoom === 1 && pan.x === 0 && pan.y === 0 ? "border-sky-500 bg-sky-100 text-sky-800" : "border-slate-300 bg-white text-slate-700"}`}
+                  className={`h-9 rounded-lg border px-1 text-xs font-bold shadow-sm md:h-10 ${isFitView && zoomAreaCanvasWidth === null && zoom === 1 && pan.x === 0 && pan.y === 0 ? "border-sky-500 bg-sky-100 text-sky-800" : "border-slate-300 bg-white text-slate-700"}`}
                   title="Fit the entire pitch within the screen height"
                 >
                   Fit
@@ -7906,7 +7907,7 @@ export default function ActivityCreator({
                 <button
                   type="button"
                   onClick={toggleZoomArea}
-                  className={`h-9 rounded-lg border px-3 text-xs font-bold shadow-sm md:h-10 ${isZoomAreaMode ? "border-sky-600 bg-sky-600 text-white" : "border-slate-300 bg-white text-slate-700"}`}
+                  className={`h-9 rounded-lg border px-1 text-xs font-bold shadow-sm md:h-10 ${isZoomAreaMode ? "border-sky-600 bg-sky-600 text-white" : "border-slate-300 bg-white text-slate-700"}`}
                   title="Drag a rectangle to zoom into an area of the pitch"
                   aria-pressed={isZoomAreaMode}
                 >
@@ -7915,17 +7916,18 @@ export default function ActivityCreator({
                 <button
                   type="button"
                   onClick={togglePanMode}
-                  className={`h-9 rounded-lg border px-3 text-xs font-bold shadow-sm md:h-10 ${isPanMode ? "border-sky-600 bg-sky-600 text-white" : "border-slate-300 bg-white text-slate-700"}`}
+                  className={`h-9 rounded-lg border px-1 text-xs font-bold shadow-sm md:h-10 ${isPanMode ? "border-sky-600 bg-sky-600 text-white" : "border-slate-300 bg-white text-slate-700"}`}
                   title="Drag the pitch without moving players or lines"
                   aria-pressed={isPanMode}
                 >
                   Pan
                 </button>
+                </div>
               </div>
 
               {isToolbarOnLeft && (
-                <div className="pointer-events-auto absolute left-3 top-16 hidden md:block">
-                  <div className="grid max-h-[calc(100vh-16rem)] grid-cols-2 gap-1.5 overflow-y-auto rounded-xl border border-slate-300 bg-white/95 p-2 shadow-lg backdrop-blur" style={dockedPitchControls.isDocked ? { maxHeight: `max(100px, calc(100dvh - ${dockedPitchControls.top + 80}px))` } : undefined}>
+                <div className="pointer-events-auto absolute left-3 top-[212px] hidden md:block">
+                  <div className="grid max-h-[calc(100vh-23rem)] grid-cols-2 gap-1.5 overflow-y-auto rounded-xl border border-slate-300 bg-white/95 p-2 shadow-lg backdrop-blur" style={dockedPitchControls.isDocked ? { maxHeight: `max(100px, calc(100dvh - ${dockedPitchControls.top + 228}px))` } : undefined}>
                     <button
                       type="button"
                       onClick={() => setShowToolbarSettings((current) => !current)}
@@ -7994,8 +7996,8 @@ export default function ActivityCreator({
               isPitchPoppedOut ? "min-h-[calc(100vh-9rem)]" : ""
             } ${
               isToolbarOnLeft
-                ? "md:pl-[12rem] md:pr-[6rem]"
-                : "h-[70vh] pt-14 md:h-auto md:px-14 md:pt-20"
+                ? "pt-[180px] md:pt-0 md:pl-[12rem] md:pr-[6rem]"
+                : "h-[calc(70vh+180px)] pt-[180px] md:h-auto md:pl-[12rem] md:pr-[6rem] md:pt-0"
             }`}
           >
             <div
