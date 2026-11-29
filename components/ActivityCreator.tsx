@@ -2022,7 +2022,7 @@ export default function ActivityCreator({
     startX: number; startY: number; endX: number; endY: number;
   } | null>(null);
   const [zoom, setZoom] = useState(
-    clamp(normalizedInitialCreatorState.pitchView.zoom, 1, 8),
+    clamp(normalizedInitialCreatorState.pitchView.zoom, 0.25, 8),
   );
   const zoomRequestId = useRef(0);
   const [zoomPercentDraft, setZoomPercentDraft] = useState<string | null>(null);
@@ -4273,6 +4273,18 @@ export default function ActivityCreator({
       };
     }
 
+    if (forZoom < 1) {
+      const centeredX = rect.width * (1 - forZoom) / 2;
+      const fitted = isFitView || zoomAreaCanvasWidth !== null;
+      const centeredY = rect.height * (1 - forZoom) / 2;
+      return {
+        minX: centeredX,
+        maxX: centeredX,
+        minY: fitted ? centeredY : -(rect.height * forZoom) / 2,
+        maxY: fitted ? centeredY : 0,
+      };
+    }
+
     return {
       // Keep horizontal panning disabled at 1.00x. When zoomed in, preserve
       // the existing left/right boundaries so no white space is exposed.
@@ -4298,7 +4310,7 @@ export default function ActivityCreator({
   function changeZoom(nextZoom: number) {
     if (isZoomLocked && !isPanMode) return;
     zoomRequestId.current++;
-    const clampedZoom = clamp(nextZoom, 1, 8);
+    const clampedZoom = clamp(nextZoom, 0.25, 8);
     // Keep the fitted canvas as the viewport when zooming from Fit.
     // Scale around its center without switching back to the full-size layout.
     if (isFitView || zoomAreaCanvasWidth !== null) {
@@ -4316,7 +4328,10 @@ export default function ActivityCreator({
       return;
     }
     setZoom(clampedZoom);
-    setPan((currentPan) => clampPanToZoom(currentPan, clampedZoom));
+    setPan((currentPan) => clampPanToZoom(
+      clampedZoom < 1 ? { x: currentPan.x, y: currentPan.y * clampedZoom / zoom } : currentPan,
+      clampedZoom,
+    ));
   }
 
   function commitZoomPercent(value: string) {
@@ -4324,7 +4339,7 @@ export default function ActivityCreator({
     if (isZoomLocked || !value.trim()) return;
     const percent = Number(value);
     if (Number.isFinite(percent)) {
-      changeZoom(clamp(Math.round(percent), 100, 800) / 100);
+      changeZoom(clamp(Math.round(percent), 25, 800) / 100);
     }
   }
 
@@ -7828,8 +7843,8 @@ export default function ActivityCreator({
                   <input
                     type="range"
                     aria-label="Pitch zoom"
-                    title="Pitch zoom (100–800%)"
-                    min={100}
+                    title="Pitch zoom (25–800%)"
+                    min={25}
                     max={800}
                     step={1}
                     value={Math.round(zoom * 100)}
@@ -7845,7 +7860,7 @@ export default function ActivityCreator({
                       type="number"
                       aria-label="Exact pitch zoom percentage"
                       title="Enter a zoom percentage and press Enter"
-                      min={100}
+                      min={25}
                       max={800}
                       step={1}
                       value={zoomPercentDraft ?? String(Math.round(zoom * 100))}
