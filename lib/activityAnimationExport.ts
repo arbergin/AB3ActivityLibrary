@@ -628,7 +628,7 @@ function drawLine(context: CanvasRenderingContext2D, line: ActivityCreatorLine) 
   context.lineCap = "round";
   context.lineJoin = "round";
 
-  if (lineStyle !== "dribble" && Boolean(line.dashed ?? line.isDashed)) {
+  if (Boolean(line.dashed ?? line.isDashed)) {
     context.setLineDash([lineWidth * 2.5, lineWidth * 2]);
   }
 
@@ -661,7 +661,7 @@ function drawLine(context: CanvasRenderingContext2D, line: ActivityCreatorLine) 
   });
   context.stroke();
 
-  if (lineStyle === "dribble" || Boolean(line.arrow ?? line.isArrow)) {
+  if (Boolean(line.arrow ?? line.isArrow ?? (lineStyle === "dribble"))) {
     const end = rendered[rendered.length - 1];
     const directionStart =
       lineStyle === "dribble" ? points[0] : rendered[rendered.length - 2];
@@ -678,6 +678,7 @@ function drawLine(context: CanvasRenderingContext2D, line: ActivityCreatorLine) 
     const arrowLength = WIDTH * 0.03;
     const arrowAngle = Math.PI / 6;
 
+    context.setLineDash([]);
     context.beginPath();
     if (lineStyle === "dribble") {
       context.moveTo(endX, endY);

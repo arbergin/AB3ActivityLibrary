@@ -74,6 +74,7 @@ export type ActivityCreatorLine = {
   color: string | ActivityCreatorColorObject;
   fillColor?: string | ActivityCreatorColorObject | null;
   stripedFill?: boolean;
+  isLocked?: boolean;
 };
 
 export type ActivityCreatorSettingsV1 = {

@@ -368,7 +368,7 @@ function getCreatorStateLines(activity: Activity): PreviewLine[] {
         id: getStringValue(rawLine.id, crypto.randomUUID()),
         points,
         dashed: Boolean(rawLine.dashed ?? rawLine.isDashed),
-        arrow: getStringValue(rawLine.lineStyle) === "dribble" ? true : Boolean(rawLine.arrow ?? rawLine.isArrow),
+        arrow: Boolean(rawLine.arrow ?? rawLine.isArrow ?? (rawLine.lineStyle === "dribble")),
         color: colorToCss(rawLine.color, "#111827"),
         lineWidth: getNumberValue(rawLine.lineWidth, 4),
         lineStyle: rawLine.lineStyle === "dribble" || rawLine.lineStyle === "rectangle" || rawLine.lineStyle === "circle" ? rawLine.lineStyle : "standard",
@@ -567,10 +567,10 @@ function renderPreviewLine(line: PreviewLine) {
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeDasharray={line.lineStyle !== "dribble" && line.dashed ? `${dashLength} ${dashGap}` : undefined}
+        strokeDasharray={line.dashed ? `${dashLength} ${dashGap}` : undefined}
       />
 
-      {(line.arrow || line.lineStyle === "dribble") && (
+      {(line.arrow) && (
         <>
           {line.lineStyle === "dribble" && (
             <line

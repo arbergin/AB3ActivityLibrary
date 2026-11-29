@@ -83,6 +83,7 @@ type PitchLine = {
   lineStyle: "standard" | "dribble" | "rectangle" | "circle";
   fillColor?: string | null;
   stripedFill?: boolean;
+  isLocked?: boolean;
 };
 
 type PanState = {
@@ -1312,14 +1313,13 @@ function normalizeCreatorState(
             }),
             dashed: Boolean(line.dashed ?? line.isDashed),
             arrow:
-              line.lineStyle === "dribble"
-                ? true
-                : Boolean(line.arrow ?? line.isArrow),
+              Boolean(line.arrow ?? line.isArrow ?? (line.lineStyle === "dribble")),
             color: colorToCss(line.color, "#111827"),
             lineWidth: getFiniteNumber(line.lineWidth, 4),
             lineStyle: line.lineStyle === "dribble" || line.lineStyle === "rectangle" || line.lineStyle === "circle" ? line.lineStyle : "standard",
             fillColor: line.fillColor == null ? null : colorToCss(line.fillColor, "#2563eb"),
           stripedFill: line.stripedFill === true,
+          isLocked: line.isLocked === true,
           };
         })
         .filter((line) => line.points.length >= 2),
@@ -1456,7 +1456,7 @@ function normalizeCreatorState(
             };
           }),
           dashed: Boolean(line.dashed),
-          arrow: line.lineStyle === "dribble" ? true : Boolean(line.arrow),
+          arrow: Boolean(line.arrow ?? line.isArrow ?? (line.lineStyle === "dribble")),
           color:
             typeof line.color === "string"
               ? line.color
@@ -1465,6 +1465,7 @@ function normalizeCreatorState(
           lineStyle: line.lineStyle === "dribble" || line.lineStyle === "rectangle" || line.lineStyle === "circle" ? line.lineStyle : "standard",
           fillColor: line.fillColor == null ? null : colorToCss(line.fillColor, "#2563eb"),
           stripedFill: line.stripedFill === true,
+          isLocked: line.isLocked === true,
         };
       })
       .filter((line) => line.points.length >= 2),
@@ -1737,6 +1738,8 @@ export default function ActivityCreator({
     };window.addEventListener('paste',paste);return()=>window.removeEventListener('paste',paste);
   },[]);
   const [showShapeFillPicker, setShowShapeFillPicker] = useState(false);
+  const [showSelectedLineProperties, setShowSelectedLineProperties] = useState(false);
+  const [showGroupPlayerColors, setShowGroupPlayerColors] = useState(false);
   const [mobileToolGroup, setMobileToolGroup] =
     useState<MobileToolGroup>("objects");
   const [selectedPitchBackground, setSelectedPitchBackground] =
@@ -1951,7 +1954,9 @@ export default function ActivityCreator({
     setGroupScale(100);
     groupScaleBase.current = null;
     groupScaleGesture.current = false;
+    setShowGroupPlayerColors(false);
   }, [groupSelectionKey]);
+  useEffect(() => { setShowSelectedLineProperties(false); setShowShapeFillPicker(false); }, [selectedLineId]);
   const [isSavePanelOpen, setIsSavePanelOpen] = useState(false);
   const [isMetadataFormDirty, setIsMetadataFormDirty] = useState(false);
   const [showMetadataCloseWarning, setShowMetadataCloseWarning] =
@@ -2712,6 +2717,7 @@ export default function ActivityCreator({
             lineStyle: line.lineStyle,
             fillColor: line.fillColor == null ? null : cssToColorObject(line.fillColor),
         stripedFill: line.stripedFill === true,
+          isLocked: line.isLocked === true,
           })),
         };
       }),
@@ -2751,6 +2757,7 @@ export default function ActivityCreator({
         lineStyle: line.lineStyle,
         fillColor: line.fillColor == null ? null : cssToColorObject(line.fillColor),
         stripedFill: line.stripedFill === true,
+          isLocked: line.isLocked === true,
       })),
     }),
     [
@@ -3405,7 +3412,7 @@ export default function ActivityCreator({
     context.lineCap = "round";
     context.lineJoin = "round";
 
-    if (line.lineStyle !== "dribble" && line.dashed) {
+    if (line.dashed) {
       context.setLineDash([previewLineWidth * 2.5, previewLineWidth * 2]);
     }
 
@@ -3447,7 +3454,7 @@ export default function ActivityCreator({
     context.stroke();
 
     if (
-      (line.arrow || line.lineStyle === "dribble") &&
+      (line.arrow) &&
       line.points.length >= 2
     ) {
       const arrowPoints =
@@ -3483,6 +3490,7 @@ export default function ActivityCreator({
       const arrowLength = canvasWidth * 0.03;
       const arrowAngle = Math.PI / 6;
 
+      context.setLineDash([]);
       context.beginPath();
       if (line.lineStyle === "dribble") {
         context.moveTo(endX, endY);
@@ -4887,7 +4895,9 @@ export default function ActivityCreator({
     }
 
     if (selectedTool !== "eraser") {
-      const lineHit = getLineHit(point);
+      const geometricHit = getLineHit(point);
+      const targetLine = targetLineId ? lines.find(l => l.id === targetLineId) : undefined;
+      const lineHit = targetLine && geometricHit?.line.id !== targetLine.id ? {line:targetLine, mode:"whole" as const, endpointIndex:undefined} : geometricHit;
 
       if (lineHit) {
         saveHistorySnapshot();
@@ -4895,6 +4905,7 @@ export default function ActivityCreator({
         setSelectedShapeIds([lineHit.line.id]);
         setActiveLinePoints([]);
         setStraightGuideAngle(null);
+        if (lineHit.line.isLocked) { setLineDragState(null); return; }
         setLineDragState({
           lineId: lineHit.line.id,
           mode: lineHit.mode,
@@ -4974,7 +4985,7 @@ export default function ActivityCreator({
 
       setLines((currentLines) =>
         currentLines.map((line) => {
-          if (line.id !== lineDragState.lineId) return line;
+          if (line.id !== lineDragState.lineId || line.isLocked) return line;
 
           if (lineDragState.mode === "whole") {
             const clampedDelta = clampWholeLineDelta(
@@ -5106,7 +5117,7 @@ export default function ActivityCreator({
       if (isSnapToLines && !lines.some(line => line.id === lineDragState.lineId && (line.lineStyle === "rectangle" || line.lineStyle === "circle"))) {
         setLines((currentLines) =>
           currentLines.map((line) => {
-            if (line.id !== lineDragState.lineId || line.points.length < 2) {
+            if (line.id !== lineDragState.lineId || line.isLocked || line.points.length < 2) {
               return line;
             }
 
@@ -5737,7 +5748,7 @@ export default function ActivityCreator({
     groupDrag.current = {
       start: getPitchPointFromClient(event.clientX, event.clientY),
       objects: objects.filter(o => selectedObjectIds.includes(o.id)),
-      lines: lines.filter(l => selectedShapeIds.includes(l.id)), changed: false,
+      lines: lines.filter(l => selectedShapeIds.includes(l.id) && !l.isLocked), changed: false,
     };
     pitchRef.current?.setPointerCapture(event.pointerId);
     return true;
@@ -5753,7 +5764,7 @@ export default function ActivityCreator({
     if (!g.changed && Math.abs(dx) + Math.abs(dy) < .15) return;
     if (!g.changed) { saveHistorySnapshot(); g.changed = true; groupScaleBase.current = null; setGroupScale(100); }
     setObjects(prev => prev.map(o => { const old = g.objects.find(v => v.id === o.id); return old ? {...o, x: old.x + dx, y: old.y + dy} : o; }));
-    setLines(prev => prev.map(l => { const old = g.lines.find(v => v.id === l.id); return old ? {...l, points: old.points.map(p => ({x:p.x+dx,y:p.y+dy}))} : l; }));
+    setLines(prev => prev.map(l => { const old = g.lines.find(v => v.id === l.id); return old && !l.isLocked ? {...l, points: old.points.map(p => ({x:p.x+dx,y:p.y+dy}))} : l; }));
   }
 
   function resizeSelectedObjects(value: number) {
@@ -5774,7 +5785,7 @@ export default function ActivityCreator({
     };
     const resizeLine = (l: PitchLine): PitchLine => {
       const old = base.lines.find(v => v.id === l.id);
-      if (!old || !old.points.length) return l;
+      if (!old || l.isLocked || !old.points.length) return l;
       const xs = old.points.map(p => p.x), ys = old.points.map(p => p.y);
       const cx = (Math.min(...xs)+Math.max(...xs))/2, cy = (Math.min(...ys)+Math.max(...ys))/2;
       const hx = (Math.max(...xs)-Math.min(...xs))/2, hy = (Math.max(...ys)-Math.min(...ys))/2;
@@ -5804,6 +5815,8 @@ export default function ActivityCreator({
     const shapeIds = new Set(selectedShapeIds);
     const selected = objects.filter((object) => objectIds.has(object.id))
       .map((object) => ({ x: object.x, y: object.y }));
+    const selectedPlayers = objects.filter(o => objectIds.has(o.id) && (o.type === "team1" || o.type === "team2"));
+    const applyPlayerColor = (fillColor: string) => { saveHistorySnapshot(); setObjects(prev => prev.map(o => objectIds.has(o.id) && (o.type === "team1" || o.type === "team2") ? {...o, fillColor} : o)); };
     const selectedShapes = lines.filter((line) => shapeIds.has(line.id) && line.points.length >= 2);
     selectedShapes.forEach((shape) => selected.push({
       x: (Math.min(...shape.points.map(p => p.x)) + Math.max(...shape.points.map(p => p.x))) / 2,
@@ -5835,6 +5848,14 @@ export default function ActivityCreator({
             onChange={event => resizeSelectedObjects(Number(event.target.value))} />
           <span className="w-9 text-right tabular-nums">{groupScale}%</span>
         </label>
+        {selectedPlayers.length > 0 && <div className="relative">
+          <button type="button" title="Change selected player colors" aria-label="Change selected player colors" aria-expanded={showGroupPlayerColors} onClick={()=>setShowGroupPlayerColors(v=>!v)} className="flex h-7 w-7 items-center justify-center rounded border border-slate-300 bg-white text-sky-700">◉</button>
+          {showGroupPlayerColors && <div className="absolute right-0 top-full z-[80] mt-2 w-48 rounded-lg border bg-white p-2 shadow-xl">
+            <div className="mb-2 text-xs">Selected player color</div>
+            <div className="flex flex-wrap gap-2">{presetColors.map(c=><button key={c.value} type="button" title={c.label} aria-label={c.label} className="h-7 w-7 rounded-full border border-slate-400" style={{backgroundColor:c.value}} onClick={()=>applyPlayerColor(c.value)}/>)}</div>
+            <input type="color" aria-label="Custom selected player color" className="mt-2 h-8 w-full" value={selectedPlayers[0].fillColor || (selectedPlayers[0].type === "team1" ? team1Color : team2Color)} onChange={e=>applyPlayerColor(e.target.value)}/>
+          </div>}
+        </div>}
         <button type="button" onClick={duplicateSelectedItems}
           aria-label="Duplicate all selected items" title="Duplicate all selected items"
           className="flex h-7 w-7 items-center justify-center rounded border border-slate-300 bg-white text-lg font-bold text-sky-700 hover:bg-sky-100">
@@ -5896,7 +5917,7 @@ export default function ActivityCreator({
 
   function clearArea() {
     setAreaMode(false); setAreaBox(null); areaGesture.current=null; groupDrag.current=null; groupScaleBase.current=null; setGroupScale(100); groupScaleGesture.current=false;
-    setSelectedObjectIds([]); setSelectedShapeIds([]);
+    setSelectedObjectIds([]); setSelectedShapeIds([]); setSelectedLineId(null);
   }
   function areaBounds(box:AreaBox) {return {left:Math.min(box.a.x,box.b.x),right:Math.max(box.a.x,box.b.x),top:Math.min(box.a.y,box.b.y),bottom:Math.max(box.a.y,box.b.y)};}
   function areaDown(e:PointerEvent<HTMLDivElement>) {
@@ -5919,7 +5940,7 @@ export default function ActivityCreator({
     if(!g.changed){saveHistorySnapshot();g.changed=true;groupScaleBase.current=null;groupScaleGesture.current=false;setGroupScale(100);}
     const shift=(p:AreaPoint)=>({x:p.x+dx,y:p.y+dy});
     setObjects(prev=>prev.map(o=>{const old=g.objects.find(v=>v.id===o.id);return old?{...o,...shift(old)}:o;}));
-    setLines(prev=>prev.map(l=>{const old=g.lines.find(v=>v.id===l.id);return old?{...l,points:old.points.map(shift)}:l;}));
+    setLines(prev=>prev.map(l=>{const old=g.lines.find(v=>v.id===l.id);return old && !l.isLocked?{...l,points:old.points.map(shift)}:l;}));
     setAreaBox({a:shift(g.box.a),b:shift(g.box.b)});
   }
   function areaUp(e:PointerEvent<HTMLDivElement>) {
@@ -6375,14 +6396,14 @@ export default function ActivityCreator({
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeDasharray={
-            line.lineStyle !== "dribble" && line.dashed
+            line.dashed
               ? `${dashLength} ${dashGap}`
               : undefined
           }
           opacity={isPreview ? 0.75 : 1}
         />
 
-        {(line.arrow || line.lineStyle === "dribble") && (
+        {(line.arrow) && (
           <>
             {line.lineStyle === "dribble" && (
               <line
@@ -8015,7 +8036,7 @@ export default function ActivityCreator({
 
                   {!isPlayingAnimation && selectedLineId && (() => {
                     const selectedLine = lines.find((line) => line.id === selectedLineId);
-                    if (!selectedLine || selectedLine.points.length < 2) return null;
+                    if (!selectedLine || selectedLine.isLocked || selectedLine.points.length < 2) return null;
                     const endpointIndexes = [0, selectedLine.points.length - 1];
 
                     return endpointIndexes.map((endpointIndex) => {
@@ -8057,7 +8078,7 @@ export default function ActivityCreator({
                       {
                         id: "preview",
                         points: activeLinePoints,
-                        dashed: isDashed,
+                        dashed: selectedTool === "dribble" ? false : isDashed,
                         arrow: selectedTool === "dribble" ? true : isArrow,
                         color: lineColor,
                         lineWidth,
@@ -8069,19 +8090,30 @@ export default function ActivityCreator({
                 </svg>
                 {!isPlayingAnimation && selectedLineId && (() => {
                   const shape = lines.find(line => line.id === selectedLineId);
-                  if (selectedObjectIds.length + selectedShapeIds.length >= 2 || !shape || (shape.lineStyle !== "rectangle" && shape.lineStyle !== "circle") || shape.points.length < 2) return null;
-                  const x = Math.min(shape.points[0].x,shape.points[1].x);
-                  const y = Math.min(shape.points[0].y,shape.points[1].y);
+                  if (selectedObjectIds.length + selectedShapeIds.length >= 2 || !shape || shape.points.length < 2) return null;
+                  const isShape = shape.lineStyle === "rectangle" || shape.lineStyle === "circle";
+                  const x = clamp(Math.min(...shape.points.map(p=>p.x)), 2, 72);
+                  const y = Math.min(...shape.points.map(p=>p.y));
+                  const updateLine = (patch: Partial<PitchLine>) => { saveHistorySnapshot(); setLines(prev=>prev.map(l=>l.id===shape.id?{...l,...patch}:l)); };
                   return <div data-preview-exclude="true" className="absolute z-50 flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1 shadow-lg"
-                    style={{left:`${x}%`,top:`${Math.max(2,y-4)}%`,transform:`translateY(-100%) scale(${1/Math.max(zoom,0.01)})`,transformOrigin:"left bottom"}}
+                    style={{left:`${x}%`,top:`${y < 12 ? Math.min(95,y+5) : y-4}%`,transform:`translateY(${y < 12 ? "0%" : "-100%"}) scale(${1/Math.max(zoom,0.01)})`,transformOrigin:y < 12 ? "left top" : "left bottom"}}
                     onPointerDown={event=>event.stopPropagation()}>
-                    <button type="button" className="rounded p-1 text-sky-700 hover:bg-sky-100" title="Fill shape" aria-label="Fill shape"
-                      onClick={event=>{event.stopPropagation();setShowShapeFillPicker(v=>!v);}}>◉</button>
-                    <button type="button" className="rounded px-2 text-lg font-bold text-sky-700 hover:bg-sky-100" title="Duplicate shape" aria-label="Duplicate shape"
+                    {isShape && <button type="button" className="rounded p-1 text-sky-700 hover:bg-sky-100" title="Fill shape" aria-label="Fill shape"
+                      onClick={event=>{event.stopPropagation();setShowSelectedLineProperties(false);setShowShapeFillPicker(v=>!v);}}>◉</button>}
+                    <button type="button" title="Line properties" aria-label="Line properties" aria-expanded={showSelectedLineProperties} className="rounded px-2 text-sky-700 hover:bg-sky-100" onClick={()=>{setShowShapeFillPicker(false);setShowSelectedLineProperties(v=>!v);}}>☷</button>
+                    <button type="button" title={shape.isLocked ? "Unlock" : "Lock"} aria-label={shape.isLocked ? "Unlock" : "Lock"} aria-pressed={!!shape.isLocked} className="rounded p-1 hover:bg-sky-100" onClick={()=>{setLineDragState(null);updateLine({isLocked:!shape.isLocked});}}>{shape.isLocked ? "🔒" : "🔓"}</button>
+                    {showSelectedLineProperties && <div className={`absolute left-0 z-[60] w-56 rounded-lg border border-slate-300 bg-white p-3 text-xs shadow-xl ${y>65 ? "bottom-full mb-2" : "top-full mt-2"}`} onPointerDown={e=>e.stopPropagation()}>
+                      <div className="mb-2 font-bold">Line color</div>
+                      <div className="flex flex-wrap gap-2">{presetColors.map(c=><button key={c.value} type="button" title={c.label} aria-label={c.label} className="h-6 w-6 rounded-full border border-slate-400" style={{backgroundColor:c.value}} onClick={()=>updateLine({color:c.value})}/>)}</div>
+                      <input type="color" aria-label="Custom line color" className="mt-2 h-8 w-full" value={shape.color} onChange={e=>updateLine({color:e.target.value})}/>
+                      <label className="mt-2 flex items-center gap-2">Thickness <input type="range" min={1} max={12} step={1} value={shape.lineWidth} className="min-w-0 flex-1" onChange={e=>updateLine({lineWidth:Number(e.target.value)})}/><span>{shape.lineWidth}</span></label>
+                      <div className="mt-3 flex items-center justify-between gap-2"><label>Style <select className="rounded border p-1" value={shape.dashed?"dashed":"solid"} onChange={e=>updateLine({dashed:e.target.value==="dashed"})}><option value="solid">Solid</option><option value="dashed">Dashed</option></select></label>{!isShape && <label className="flex items-center gap-1"><input type="checkbox" checked={shape.arrow} onChange={e=>updateLine({arrow:e.target.checked})}/>Arrow</label>}</div>
+                    </div>}
+                    <button type="button" className="rounded px-2 text-lg font-bold text-sky-700 hover:bg-sky-100" title="Duplicate" aria-label="Duplicate"
                       onClick={event=>{event.stopPropagation();saveHistorySnapshot();const copy={...shape,id:makeId(),points:shape.points.map(p=>({x:clamp(p.x+3,0,100),y:clamp(p.y+3,0,100)}))};setLines(prev=>[...prev,copy]);}}>+</button>
-                    <button type="button" className="rounded p-1 text-red-600 hover:bg-red-100" title="Delete shape" aria-label="Delete shape"
+                    <button type="button" className="rounded p-1 text-red-600 hover:bg-red-100" title="Delete" aria-label="Delete"
                       onClick={event=>{event.stopPropagation();saveHistorySnapshot();setLines(prev=>prev.filter(l=>l.id!==shape.id));setSelectedLineId(null);setSelectedShapeIds([]);setShowShapeFillPicker(false);}}><SmallTrashIcon/></button>
-                    {showShapeFillPicker && <div className="absolute left-0 top-full z-[60] mt-2 w-52 rounded-lg border border-slate-300 bg-white p-3 shadow-xl" onPointerDown={e=>e.stopPropagation()}>
+                    {showShapeFillPicker && <div className={`absolute left-0 z-[60] w-52 rounded-lg border border-slate-300 bg-white p-3 shadow-xl ${y>65 ? "bottom-full mb-2" : "top-full mt-2"}`} onPointerDown={e=>e.stopPropagation()}>
                       <div className="mb-2 text-xs font-bold text-slate-700">Shape fill</div>
                       <div className="mb-2 grid grid-cols-3 gap-1" role="group" aria-label="Shape fill style">
                         {(["None", "Solid", "Striped"] as const).map(style => {
