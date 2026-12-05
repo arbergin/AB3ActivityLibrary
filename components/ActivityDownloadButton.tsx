@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Activity } from "@/types/activity";
 import { getActivityCreatorFrameCount } from "@/lib/activityCreatorFrames";
 import {
@@ -83,6 +84,40 @@ export default function ActivityDownloadButton({
     DEFAULT_SPEED_MULTIPLIER
   );
   const menuRef = useRef<HTMLDivElement | null>(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const [menuPosition, setMenuPosition] = useState<{
+    left: number; width: number; top?: number; bottom?: number; maxHeight: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    function positionMenu() {
+      const rect = triggerRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      const margin = 12;
+      const gap = 8;
+      const viewportWidth = document.documentElement.clientWidth;
+      const viewportHeight = window.innerHeight;
+      const width = Math.min(480, Math.max(0, viewportWidth - margin * 2));
+      const left = Math.max(margin, Math.min(rect.left, viewportWidth - width - margin));
+      const below = viewportHeight - rect.bottom - gap - margin;
+      const above = rect.top - gap - margin;
+      const openAbove = below < 300 && above > below;
+      setMenuPosition({
+        left, width,
+        ...(openAbove ? { bottom: viewportHeight - rect.top + gap } : { top: rect.bottom + gap }),
+        maxHeight: Math.max(40, openAbove ? above : below),
+      });
+    }
+    positionMenu();
+    window.addEventListener("resize", positionMenu);
+    window.addEventListener("scroll", positionMenu, true);
+    return () => {
+      window.removeEventListener("resize", positionMenu);
+      window.removeEventListener("scroll", positionMenu, true);
+    };
+  }, [isOpen]);
   const hasAnimation = getActivityCreatorFrameCount(activity.creatorState) > 1;
 
   useEffect(() => {
@@ -90,7 +125,8 @@ export default function ActivityDownloadButton({
       if (
         menuRef.current &&
         event.target instanceof Node &&
-        !menuRef.current.contains(event.target)
+        !menuRef.current.contains(event.target) &&
+        !dropdownRef.current?.contains(event.target)
       ) {
         setIsOpen(false);
       }
@@ -270,7 +306,11 @@ export default function ActivityDownloadButton({
       <div ref={menuRef} className={`relative min-w-0 max-w-full ${className}`}>
         <button
           type="button"
-          onClick={() => setIsOpen((current) => !current)}
+          ref={triggerRef}
+          onClick={() => {
+            if (!isOpen) setMenuPosition(null);
+            setIsOpen((current) => !current);
+          }}
           disabled={Boolean(activeExport)}
           aria-haspopup="menu"
           aria-expanded={isOpen}
@@ -280,10 +320,12 @@ export default function ActivityDownloadButton({
           <span aria-hidden="true">▾</span>
         </button>
 
-        {isOpen && (
+        {isOpen && menuPosition && createPortal(
           <div
+            ref={dropdownRef}
             role="menu"
-            className="ab3-download-menu fixed inset-x-4 bottom-4 z-50 max-h-[70dvh] overflow-y-auto sm:absolute sm:inset-x-auto sm:right-0 sm:bottom-auto sm:top-full sm:mt-2 sm:w-96 sm:max-w-[calc(100vw-2rem)] rounded-lg border border-slate-200 bg-white py-1 shadow-xl"
+            style={menuPosition}
+            className="fixed z-[100] box-border overflow-y-auto overflow-x-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-xl"
           >
             {exportOptions.map((option) => (
               <button
@@ -298,12 +340,13 @@ export default function ActivityDownloadButton({
 
                   void runExport(option.type);
                 }}
-                className="block w-full px-4 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                className="block w-full whitespace-normal break-words px-4 py-2 text-left text-sm font-semibold leading-5 text-slate-700 hover:bg-slate-50"
               >
                 {option.label}
               </button>
             ))}
-          </div>
+          </div>,
+          document.body
         )}
       </div>
 
