@@ -316,7 +316,7 @@ async function addOriginalPdfPages(pdfDocument: PDFDocument, activity: Activity)
 
 async function addMetadataPage(pdfDocument: PDFDocument, activity: Activity) {
   const creatorDisplayName = await getUserDisplayName(activity.createdBy);
-  const page = pdfDocument.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
+  let page = pdfDocument.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
 
   const titleFont = await pdfDocument.embedFont(StandardFonts.HelveticaBold);
   const labelFont = await pdfDocument.embedFont(StandardFonts.HelveticaBold);
@@ -460,11 +460,22 @@ async function addMetadataPage(pdfDocument: PDFDocument, activity: Activity) {
 
   const detailsBlocks = parseActivityDetailsMarkdown(activity.activityDetails || "—");
   const detailsFontSize = 12;
-  const detailsLineHeight = 16;
+  const detailsLineHeight = 18;
+  const detailsBlockGap = 5;
+
+  function ensureDetailsSpace(requiredHeight: number) {
+    if (y - requiredHeight >= PAGE_MARGIN) return;
+    page = pdfDocument.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
+    y = PAGE_HEIGHT - PAGE_MARGIN;
+    page.drawText("Activity Details — Continued", {
+      x: PAGE_MARGIN, y, size: 16, font: titleFont, color: rgb(0.05, 0.13, 0.25),
+    });
+    y -= 28;
+  }
 
   for (const block of detailsBlocks) {
-    if (y < 120) break;
     if (block.type === "blank") { y -= detailsLineHeight; continue; }
+    ensureDetailsSpace(detailsLineHeight);
     const bulletIndent = block.type === "bullet" ? 14 : 0;
     if (block.type === "bullet") {
       page.drawText("•", { x: PAGE_MARGIN, y, size: detailsFontSize, font: valueFont, color: rgb(0.1, 0.15, 0.22) });
@@ -475,9 +486,9 @@ async function addMetadataPage(pdfDocument: PDFDocument, activity: Activity) {
       for (const word of run.text.split(/(\s+)/)) {
         const wordWidth = runFont.widthOfTextAtSize(word, detailsFontSize);
         if (currentX + wordWidth > PAGE_MARGIN + contentWidth && currentX > PAGE_MARGIN + bulletIndent) {
-          y -= detailsLineHeight; currentX = PAGE_MARGIN + bulletIndent; if (y < 120) break;
+          y -= detailsLineHeight; currentX = PAGE_MARGIN + bulletIndent; ensureDetailsSpace(detailsLineHeight);
         }
-        if (word && y >= 120) {
+        if (word) {
           page.drawText(word, { x: currentX, y, size: detailsFontSize, font: runFont, color: rgb(0.1, 0.15, 0.22) });
           if (run.underline && word.trim()) {
             page.drawLine({ start: { x: currentX, y: y - 1.5 }, end: { x: currentX + wordWidth, y: y - 1.5 }, thickness: 0.7, color: rgb(0.1, 0.15, 0.22) });
@@ -486,10 +497,11 @@ async function addMetadataPage(pdfDocument: PDFDocument, activity: Activity) {
         currentX += wordWidth;
       }
     }
-    y -= detailsLineHeight;
+    y -= detailsLineHeight + detailsBlockGap;
   }
 
   y -= 14;
+  ensureDetailsSpace(twoColumnHeight);
 
   drawMetadataBox({
     page,
@@ -659,7 +671,8 @@ async function addLandscapeHalfPageActivityLayout(
   const panelX = frontAndBack ? 0 : FOLDED_PANEL_WIDTH;
   const leftX = panelX + PANEL_INSET;
   const rightX = panelX + FOLDED_PANEL_WIDTH - PANEL_INSET;
-  const lineHeight = 13.5;
+  const lineHeight = 15.5;
+  const blockGap = 4.5;
   const fontSize = 10.5;
   const ink = rgb(0.08, 0.12, 0.19);
   let y = LANDSCAPE_HEIGHT - PANEL_INSET - 16;
@@ -704,7 +717,6 @@ async function addLandscapeHalfPageActivityLayout(
   for (const block of blocks) {
     if (block.type === "blank") {
       y -= lineHeight;
-      ensureLine();
       continue;
     }
     const isBullet = block.type === "bullet";
@@ -760,8 +772,7 @@ async function addLandscapeHalfPageActivityLayout(
         }
       }
     }
-    y -= lineHeight;
-    ensureLine();
+    y -= lineHeight + blockGap;
   }
 }
 
@@ -781,7 +792,8 @@ async function addHalfPageActivityLayout(
   const contentWidth = PAGE_WIDTH - PAGE_MARGIN * 2;
   const pageBottom = PAGE_MARGIN;
   const detailsFontSize = 11;
-  const detailsLineHeight = 14;
+  const detailsLineHeight = 16;
+  const detailsBlockGap = 4.5;
   const sectionGap = 12;
 
   let page = pdfDocument.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
@@ -935,7 +947,7 @@ async function addHalfPageActivityLayout(
       }
     }
 
-    y -= detailsLineHeight;
+    y -= detailsLineHeight + detailsBlockGap;
   }
 
   y -= sectionGap;
@@ -1102,7 +1114,8 @@ async function addQuarterPageActivityLayout(
   const contentWidth = PAGE_WIDTH - PAGE_MARGIN * 2;
   const pageBottom = PAGE_MARGIN;
   const detailsFontSize = 11;
-  const detailsLineHeight = 14;
+  const detailsLineHeight = 16;
+  const detailsBlockGap = 4.5;
 
   let page = pdfDocument.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   let y = PAGE_HEIGHT - PAGE_MARGIN;
@@ -1316,7 +1329,7 @@ async function addQuarterPageActivityLayout(
       }
     }
 
-    y -= detailsLineHeight;
+    y -= detailsLineHeight + detailsBlockGap;
   }
 }
 

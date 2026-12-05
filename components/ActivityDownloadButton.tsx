@@ -273,7 +273,7 @@ export default function ActivityDownloadButton({
     },
     {
       type: "pdf-half",
-      label: "PDF Export - Half Page - Front",
+      label: "PDF Export - Half Page - Portrait - Front",
     },
     {
       type: "pdf-half-landscape-front",
