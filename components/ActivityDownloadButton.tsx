@@ -15,7 +15,14 @@ type Props = {
   className?: string;
 };
 
-type ExportType = "pdf-full" | "pdf-half" | "pdf-quarter" | "gif" | "mp4";
+type ExportType =
+  | "pdf-full"
+  | "pdf-half"
+  | "pdf-half-landscape-front"
+  | "pdf-half-landscape-front-back"
+  | "pdf-quarter"
+  | "gif"
+  | "mp4";
 type AnimationExportType = Extract<ExportType, "gif" | "mp4">;
 
 const MIN_SPEED_MULTIPLIER = 0.25;
@@ -156,6 +163,12 @@ export default function ActivityDownloadButton({
       } else if (type === "pdf-half") {
         await downloadActivityAsPdf(activity, "half-page");
         onMessage?.("Half-page PDF export download started.");
+      } else if (type === "pdf-half-landscape-front") {
+        await downloadActivityAsPdf(activity, "half-page-landscape-front");
+        onMessage?.("Landscape half-page front PDF export download started.");
+      } else if (type === "pdf-half-landscape-front-back") {
+        await downloadActivityAsPdf(activity, "half-page-landscape-front-back");
+        onMessage?.("Landscape half-page front-and-back PDF export download started.");
       } else if (type === "pdf-quarter") {
         await downloadActivityAsPdf(activity, "quarter-page");
         onMessage?.("Quarter-page PDF export download started.");
@@ -183,6 +196,8 @@ export default function ActivityDownloadButton({
       const fallback =
         type === "pdf-full" ||
         type === "pdf-half" ||
+        type === "pdf-half-landscape-front" ||
+        type === "pdf-half-landscape-front-back" ||
         type === "pdf-quarter"
           ? "The PDF export could not be created."
           : type === "gif"
@@ -204,7 +219,10 @@ export default function ActivityDownloadButton({
       ? "Preparing Full PDF..."
       : activeExport === "pdf-half"
         ? "Preparing Half PDF..."
-        : activeExport === "pdf-quarter"
+        : activeExport === "pdf-half-landscape-front" ||
+          activeExport === "pdf-half-landscape-front-back"
+        ? "Preparing Landscape Half PDF..."
+      : activeExport === "pdf-quarter"
           ? "Preparing Quarter PDF..."
           : activeExport === "gif"
             ? "Preparing GIF..."
@@ -219,7 +237,15 @@ export default function ActivityDownloadButton({
     },
     {
       type: "pdf-half",
-      label: "PDF Export - Half Page",
+      label: "PDF Export - Half Page - Front",
+    },
+    {
+      type: "pdf-half-landscape-front",
+      label: "PDF Export - Half Page - Landscape - Front",
+    },
+    {
+      type: "pdf-half-landscape-front-back",
+      label: "PDF Export - Half Page - Landscape - Front and Back",
     },
     {
       type: "pdf-quarter",
@@ -257,7 +283,7 @@ export default function ActivityDownloadButton({
         {isOpen && (
           <div
             role="menu"
-            className="ab3-download-menu fixed inset-x-4 bottom-4 z-50 max-h-[70dvh] overflow-y-auto sm:absolute sm:inset-x-auto sm:right-0 sm:bottom-auto sm:top-full sm:mt-2 sm:w-64 sm:max-w-[calc(100vw-2rem)] rounded-lg border border-slate-200 bg-white py-1 shadow-xl"
+            className="ab3-download-menu fixed inset-x-4 bottom-4 z-50 max-h-[70dvh] overflow-y-auto sm:absolute sm:inset-x-auto sm:right-0 sm:bottom-auto sm:top-full sm:mt-2 sm:w-96 sm:max-w-[calc(100vw-2rem)] rounded-lg border border-slate-200 bg-white py-1 shadow-xl"
           >
             {exportOptions.map((option) => (
               <button

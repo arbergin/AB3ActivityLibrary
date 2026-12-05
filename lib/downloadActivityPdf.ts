@@ -517,7 +517,12 @@ async function addMetadataPage(pdfDocument: PDFDocument, activity: Activity) {
 }
 
 
-export type ActivityPdfLayout = "full-page" | "half-page" | "quarter-page";
+export type ActivityPdfLayout =
+  | "full-page"
+  | "half-page"
+  | "half-page-landscape-front"
+  | "half-page-landscape-front-back"
+  | "quarter-page";
 
 type EmbeddedActivityPreview =
   | {
@@ -601,6 +606,163 @@ function drawEmbeddedActivityPreview({
     width,
     height,
   });
+}
+
+
+// Landscape US Letter folded along the center of its 11-inch edge. Each
+// printable panel is 5.5 x 8.5 inches (396 x 612 PDF points).
+const LANDSCAPE_WIDTH = 792;
+const LANDSCAPE_HEIGHT = 612;
+const FOLDED_PANEL_WIDTH = LANDSCAPE_WIDTH / 2;
+const PANEL_INSET = 28;
+
+async function addLandscapeHalfPageActivityLayout(
+  pdfDocument: PDFDocument,
+  activity: Activity,
+  frontAndBack: boolean
+) {
+  const preview = await embedActivityPreview(pdfDocument, activity);
+  const regular = await pdfDocument.embedFont(StandardFonts.Helvetica);
+  const bold = await pdfDocument.embedFont(StandardFonts.HelveticaBold);
+  const italic = await pdfDocument.embedFont(StandardFonts.HelveticaOblique);
+  const boldItalic = await pdfDocument.embedFont(StandardFonts.HelveticaBoldOblique);
+
+  const pageFront = pdfDocument.addPage([LANDSCAPE_WIDTH, LANDSCAPE_HEIGHT]);
+  const title = activity.activityName || "Untitled Activity";
+
+  // On the front-only sheet the image is on the left panel and the details
+  // are on the right. On a duplex sheet the image occupies the left panel of
+  // side 1 and the details occupy the LEFT panel of side 2. The user must
+  // print landscape, two-sided, FLIP ON LONG EDGE so they land on the same
+  // physical half of the sheet (not opposite halves).
+  const imagePanelX = 0;
+  const imageAvailableWidth = FOLDED_PANEL_WIDTH - PANEL_INSET * 2;
+  const imageAvailableHeight = LANDSCAPE_HEIGHT - PANEL_INSET * 2;
+  const scale = Math.min(
+    imageAvailableWidth / preview.width,
+    imageAvailableHeight / preview.height
+  );
+  const imageWidth = preview.width * scale;
+  const imageHeight = preview.height * scale;
+  drawEmbeddedActivityPreview({
+    page: pageFront,
+    preview,
+    x: imagePanelX + (FOLDED_PANEL_WIDTH - imageWidth) / 2,
+    y: (LANDSCAPE_HEIGHT - imageHeight) / 2,
+    width: imageWidth,
+    height: imageHeight,
+  });
+
+  let detailsPage = frontAndBack
+    ? pdfDocument.addPage([LANDSCAPE_WIDTH, LANDSCAPE_HEIGHT])
+    : pageFront;
+  const panelX = frontAndBack ? 0 : FOLDED_PANEL_WIDTH;
+  const leftX = panelX + PANEL_INSET;
+  const rightX = panelX + FOLDED_PANEL_WIDTH - PANEL_INSET;
+  const lineHeight = 13.5;
+  const fontSize = 10.5;
+  const ink = rgb(0.08, 0.12, 0.19);
+  let y = LANDSCAPE_HEIGHT - PANEL_INSET - 16;
+
+  const addDetailsPage = () => {
+    if (frontAndBack) {
+      // Maintain a front/back page pair for each additional physical sheet.
+      pdfDocument.addPage([LANDSCAPE_WIDTH, LANDSCAPE_HEIGHT]);
+    }
+    detailsPage = pdfDocument.addPage([LANDSCAPE_WIDTH, LANDSCAPE_HEIGHT]);
+    y = LANDSCAPE_HEIGHT - PANEL_INSET - 16;
+    const continued = `${title} (continued)`;
+    let size = 13;
+    while (size > 9 && bold.widthOfTextAtSize(continued, size) > rightX - leftX) {
+      size -= 0.5;
+    }
+    detailsPage.drawText(continued, { x: leftX, y, font: bold, size, color: ink });
+    y -= 24;
+  };
+
+  const ensureLine = () => {
+    if (y < PANEL_INSET + lineHeight) addDetailsPage();
+  };
+
+  let titleSize = 16;
+  while (titleSize > 10 && bold.widthOfTextAtSize(title, titleSize) > rightX - leftX) {
+    titleSize -= 0.5;
+  }
+  detailsPage.drawText(title, {
+    x: leftX, y, font: bold, size: titleSize, color: ink,
+    maxWidth: rightX - leftX,
+  });
+  y -= 28;
+  detailsPage.drawText("Activity Details", {
+    x: leftX, y, font: bold, size: 11, color: rgb(0.34, 0.4, 0.49),
+  });
+  y -= 20;
+
+  // Reuse the existing Markdown parser so paragraphs, bullets, bold, italics
+  // and underlining remain intact instead of exporting placeholder lines.
+  const blocks = parseActivityDetailsMarkdown(activity.activityDetails || "—");
+  for (const block of blocks) {
+    if (block.type === "blank") {
+      y -= lineHeight;
+      ensureLine();
+      continue;
+    }
+    const isBullet = block.type === "bullet";
+    const textStart = leftX + (isBullet ? 13 : 0);
+    let x = textStart;
+    ensureLine();
+    if (isBullet) {
+      detailsPage.drawText("•", { x: leftX, y, font: regular, size: fontSize, color: ink });
+    }
+    for (const run of block.runs) {
+      const font = run.bold
+        ? (run.italic ? boldItalic : bold)
+        : (run.italic ? italic : regular);
+      for (const token of run.text.split(/(\s+)/)) {
+        if (!token) continue;
+        const tokenWidth = font.widthOfTextAtSize(token, fontSize);
+        if (x > textStart && x + tokenWidth > rightX && token.trim()) {
+          y -= lineHeight;
+          ensureLine();
+          x = textStart;
+        }
+        // Avoid overflowing long unbroken words beyond the fold or trim line.
+        const chunks: string[] = [];
+        if (tokenWidth > rightX - textStart && token.trim()) {
+          let piece = "";
+          for (const char of token) {
+            if (piece && font.widthOfTextAtSize(piece + char, fontSize) > rightX - textStart) {
+              chunks.push(piece);
+              piece = "";
+            }
+            piece += char;
+          }
+          if (piece) chunks.push(piece);
+        } else {
+          chunks.push(token);
+        }
+        for (let i = 0; i < chunks.length; i += 1) {
+          const chunk = chunks[i];
+          if (i > 0 || (x > textStart && x + font.widthOfTextAtSize(chunk, fontSize) > rightX && chunk.trim())) {
+            y -= lineHeight;
+            ensureLine();
+            x = textStart;
+          }
+          const width = font.widthOfTextAtSize(chunk, fontSize);
+          detailsPage.drawText(chunk, { x, y, font, size: fontSize, color: ink });
+          if (run.underline && chunk.trim()) {
+            detailsPage.drawLine({
+              start: { x, y: y - 1.5 }, end: { x: x + width, y: y - 1.5 },
+              thickness: 0.6, color: ink,
+            });
+          }
+          x += width;
+        }
+      }
+    }
+    y -= lineHeight;
+    ensureLine();
+  }
 }
 
 async function addHalfPageActivityLayout(
@@ -1168,7 +1330,11 @@ export async function downloadActivityAsPdf(
 
   const pdfDocument = await PDFDocument.create();
 
-  if (layout === "quarter-page") {
+  if (layout === "half-page-landscape-front" || layout === "half-page-landscape-front-back") {
+    await addLandscapeHalfPageActivityLayout(
+      pdfDocument, activity, layout === "half-page-landscape-front-back"
+    );
+  } else if (layout === "quarter-page") {
     await addQuarterPageActivityLayout(pdfDocument, activity);
   } else if (layout === "half-page") {
     await addHalfPageActivityLayout(pdfDocument, activity);
@@ -1194,7 +1360,11 @@ export async function downloadActivityAsPdf(
   const fileNameBase = sanitizeFileName(activity.activityName || "activity");
   const downloadLink = document.createElement("a");
   const layoutSuffix =
-    layout === "quarter-page"
+    layout === "half-page-landscape-front"
+      ? "half_page_landscape_front"
+      : layout === "half-page-landscape-front-back"
+        ? "half_page_landscape_front_back"
+        : layout === "quarter-page"
       ? "quarter_page"
       : layout === "half-page"
         ? "half_page"
