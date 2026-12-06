@@ -59,8 +59,9 @@ export const activityDetailSections = (template: CurriculumActivity): { title: s
   {title:"Rules",items:template.rules}, {title:"Progressions",items:template.progressions}, {title:"Regressions",items:template.regressions}, {title:"Coaching Points",items:template.coachingPoints}, {title:"Guided Discovery",items:template.questions}
 ];
 
-export function createCurriculumDraft(template: CurriculumActivity): Activity {
-  const uid = () => crypto.randomUUID();
+export function createCurriculumDraft(template: CurriculumActivity, previewOnly = false): Activity {
+  let sequence = 0;
+  const uid = () => previewOnly ? `${template.id}-preview-${++sequence}` : crypto.randomUUID();
   const objects = template.objects.map(o => ({...o, id: uid()}));
   const lines = template.lines.map(l => ({...l, id:uid(), points:l.points.map(p=>({...p}))}));
   const frameId = uid();

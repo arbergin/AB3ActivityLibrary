@@ -278,7 +278,7 @@ function getCreatorStateObjects(activity: Activity): PreviewObject[] {
       const playerShape = getStringValue(rawObject.playerShape);
 
       return {
-        id: getStringValue(rawObject.id, crypto.randomUUID()),
+        id: getStringValue(rawObject.id, `object-${rawObjects.indexOf(rawObject)}`),
         type,
         x: normalizePreviewCoordinate(rawObject.x),
         y: normalizePreviewCoordinate(rawObject.y),
@@ -365,7 +365,7 @@ function getCreatorStateLines(activity: Activity): PreviewLine[] {
       }
 
       return {
-        id: getStringValue(rawLine.id, crypto.randomUUID()),
+        id: getStringValue(rawLine.id, `line-${rawLines.indexOf(rawLine)}`),
         points,
         dashed: Boolean(rawLine.dashed ?? rawLine.isDashed),
         arrow: Boolean(rawLine.arrow ?? rawLine.isArrow ?? (rawLine.lineStyle === "dribble")),
@@ -387,6 +387,10 @@ function CodedPitchBackground({
   const isGreen = background === "pitchGreen" || background === "greenBlank";
   const isBlank = background === "greenBlank" || background === "whiteBlank";
   const lineColor = isGreen ? "#ffffff" : "#111827";
+
+  if (background === "greenBlank") {
+    return <img src="/activity-assets/green_blank_ios.png" alt="" draggable={false} className="absolute inset-0 block h-full w-full select-none object-cover" />;
+  }
 
   return (
     <svg
@@ -511,7 +515,7 @@ function getDribblePolylinePoints(points: { x: number; y: number }[]) {
   return output;
 }
 
-function renderPreviewLine(line: PreviewLine) {
+function renderPreviewLine(line: PreviewLine, editorGeometry = false) {
   const renderedPoints = line.lineStyle === "dribble" ? getDribblePolylinePoints(line.points) : line.points;
   const points = renderedPoints.map((point) => `${point.x},${point.y}`).join(" ");
 
@@ -526,12 +530,12 @@ function renderPreviewLine(line: PreviewLine) {
     underlyingEnd.y - directionStart.y,
     underlyingEnd.x - directionStart.x
   );
-  const arrowExtension = line.lineStyle === "dribble" ? 3.0 : 0;
+  const arrowExtension = line.lineStyle === "dribble" ? (editorGeometry ? 1.2 : 3.0) : 0;
   const arrowTip = {
     x: end.x + arrowExtension * Math.cos(angle),
     y: end.y + arrowExtension * Math.sin(angle),
   };
-  const arrowLength = clamp(1.1 + line.lineWidth * 0.18, 1.3, 2.1);
+  const arrowLength = editorGeometry ? 2.5 : clamp(1.1 + line.lineWidth * 0.18, 1.3, 2.1);
   const arrowAngle = Math.PI / 6;
 
   const arrowPoint1 = {
@@ -597,7 +601,7 @@ function renderPreviewLine(line: PreviewLine) {
   );
 }
 
-export function CreatorStateActivityPreview({ activity }: { activity: Activity }) {
+export function CreatorStateActivityPreview({ activity, compact = false }: { activity: Activity; compact?: boolean }) {
   const frames = useMemo(
     () => getActivityCreatorFrames(activity.creatorState),
     [activity.creatorState]
@@ -664,6 +668,10 @@ export function CreatorStateActivityPreview({ activity }: { activity: Activity }
   const objects = getCreatorStateObjects(frameActivity);
   const lines = getCreatorStateLines(frameActivity);
 
+  // Canonical editor object sizes are expressed per 1000 pitch-width pixels.
+  // Container units keep compact previews proportional at every viewport width.
+  const objectLength = (size: number) => compact ? `${size / 10}cqw` : `${size}px`;
+
   function renderObject(object: PreviewObject) {
     const left = `${object.x}%`;
     const top = `${object.y}%`;
@@ -693,10 +701,11 @@ export function CreatorStateActivityPreview({ activity }: { activity: Activity }
           <div
             className="flex items-center justify-center border-2 border-black font-bold shadow-sm"
             style={{
-              width: `${size}px`,
-              height: `${size}px`,
-              fontSize: `${Math.max(10, size * 0.42)}px`,
+              width: objectLength(size),
+              height: objectLength(size),
+              fontSize: objectLength(Math.max(10, size * 0.42)),
               backgroundColor: object.fillColor || fallbackColor,
+              borderWidth: compact ? "1px" : undefined,
               color: object.textColor || settings.playerTextColor,
               borderRadius: playerShape === "square" ? "8px" : "9999px",
               clipPath:
@@ -714,7 +723,7 @@ export function CreatorStateActivityPreview({ activity }: { activity: Activity }
             <div
               className="mt-1 max-w-[90px] rounded bg-white/85 px-1 text-center font-bold leading-tight text-slate-900 shadow-sm"
               style={{
-                fontSize: `${Math.max(9, object.nameFontSize ?? size * 0.3)}px`,
+                fontSize: objectLength(Math.max(9, object.nameFontSize ?? size * 0.3)),
               }}
             >
               {object.playerName}
@@ -734,15 +743,16 @@ export function CreatorStateActivityPreview({ activity }: { activity: Activity }
           style={{
             left,
             top,
-            width: `${size}px`,
-            height: `${size}px`,
+            width: objectLength(size),
+            height: objectLength(size),
             backgroundColor: object.fillColor || settings.coneColor,
+            borderWidth: compact ? "1px" : undefined,
             transform: "translate(-50%, -50%)",
           }}
         >
           <span
             className="rounded-full bg-white"
-            style={{ width: `${size * 0.35}px`, height: `${size * 0.35}px` }}
+            style={{ width: objectLength(size * 0.35), height: objectLength(size * 0.35) }}
           />
         </div>
       );
@@ -759,11 +769,11 @@ export function CreatorStateActivityPreview({ activity }: { activity: Activity }
           style={{
             left,
             top,
-            width: `${width}px`,
-            minHeight: `${Math.max(fontSize + 18, 44)}px`,
+            width: objectLength(width),
+            minHeight: objectLength(Math.max(fontSize + 18, 44)),
             transform: "translate(-50%, -50%)",
             color: object.textColor || "#111827",
-            fontSize: `${fontSize}px`,
+            fontSize: objectLength(fontSize),
           }}
         >
           {object.textContent || "Text"}
@@ -809,8 +819,8 @@ export function CreatorStateActivityPreview({ activity }: { activity: Activity }
         style={{
           left,
           top,
-          width: `${width}px`,
-          height: `${height}px`,
+          width: objectLength(width),
+          height: objectLength(height),
           transform: `translate(-50%, -50%) rotate(${object.rotation}deg)`,
         }}
       />
@@ -852,7 +862,7 @@ export function CreatorStateActivityPreview({ activity }: { activity: Activity }
         </div>
       )}
 
-      <div className="relative aspect-[3/4] h-[620px] max-h-full max-w-full overflow-hidden rounded-lg bg-white shadow-inner">
+      <div className={compact ? "relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-white" : "relative aspect-[3/4] h-[620px] max-h-full max-w-full overflow-hidden rounded-lg bg-white shadow-inner"} style={compact ? { containerType: "inline-size" } : undefined}>
         <div
           className="absolute inset-0"
           style={{
@@ -868,7 +878,7 @@ export function CreatorStateActivityPreview({ activity }: { activity: Activity }
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
         >
-          {lines.map((line) => renderPreviewLine(line))}
+          {lines.map((line) => renderPreviewLine(line, compact))}
         </svg>
 
         {objects.map((object) => renderObject(object))}

@@ -1,15 +1,12 @@
 import Link from "next/link";
-import { activityDetailSections, type CurriculumActivity } from "@/lib/curriculumActivities";
+import { CreatorStateActivityPreview } from "@/components/ActivityViewClient";
+import { activityDetailSections, createCurriculumDraft, type CurriculumActivity } from "@/lib/curriculumActivities";
 
 function Diagram({ activity }: {activity: CurriculumActivity}) {
-  return <svg role="img" aria-label={`${activity.name} pitch diagram. Blue attackers, red defenders, yellow neutral or possible movement arrows.`} viewBox="0 0 300 400" className="w-full rounded-lg bg-[#347746]">
-    <rect width="300" height="400" rx="8" fill="#347746"/>
-    {Array.from({length:8},(_,i)=><rect key={i} x="0" y={i*50} width="300" height="50" fill={i%2===0?"#ffffff":"#000000"} opacity=".035"/>)}
-    {activity.lines.map(l=>{const end=l.points[l.points.length-1];const prev=l.points[l.points.length-2]; const angle=Math.atan2((end.y-prev.y)*400,(end.x-prev.x)*300)*180/Math.PI;return <g key={l.id}><polyline points={l.points.map(p=>`${p.x*300},${p.y*400}`).join(" ")} fill="none" stroke={String(l.color)} strokeWidth={l.arrow?2.5:1.5} strokeDasharray={l.dashed?"6 5":undefined}/>{l.arrow&&<path d="M-9 -5 L0 0 L-9 5" fill="none" stroke={String(l.color)} strokeWidth="2.5" transform={`translate(${end.x*300} ${end.y*400}) rotate(${angle})`}/>}</g>})}
-    {activity.objects.map(o=><g key={o.id} transform={`translate(${o.x*300} ${o.y*400}) rotate(${o.rotation})`}>
-      {o.type==="miniGoal"?<image href="/activity-assets/mini_goal.png" x="-19" y="-12" width="38" height="24"/>:o.type==="cone"?<path d="M0 -5 L5 4 H-5 Z" fill="#f97316" stroke="white" strokeWidth=".6"/>:o.type==="ball"?<circle r="4.5" fill="white" stroke="#1e293b" strokeWidth="1.2"/>:<circle r="9" fill={o.fillColor} stroke="white" strokeWidth="1.3"/>}
-    </g>)}
-  </svg>;
+  const preview = createCurriculumDraft(activity, true);
+  return <div role="img" aria-label={`${activity.name} pitch diagram. Blue attackers, red defenders, yellow neutral or possible movement arrows.`}>
+    <CreatorStateActivityPreview activity={preview} compact />
+  </div>;
 }
 export default function CurriculumActivities({ activities }: {activities: CurriculumActivity[]}) {
   return <div className="min-w-0 space-y-4 bg-slate-50 p-3 sm:p-4">
