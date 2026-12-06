@@ -4249,601 +4249,604 @@
     "milestone": "Protect possession",
     "activities": [
       {
-        "id": "u10-tech-8-1",
-        "name": "2v1 — Shielding: Develop",
-        "objective": "Protect possession and escape when space opens. U10 milestone: Protect possession. Build purposeful execution with manageable pressure.",
-        "setup": "14 × 18 yard area; 2 blue and 1 red players; four corner cones, one mini goal at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
-        "players": 3,
+        "name": "Protect the Treasure — Three Escape Gates",
+        "objective": "Use legal body positioning to protect possession and escape when space opens.",
+        "setup": "12 × 12 yd square with three exit gates; blue carrier in middle, red defender nearby, one ball.",
+        "players": 2,
         "gamePhase": "Attacking",
         "category": "Small-Sided Games",
         "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Blue 2 starts higher and to the right; other blue players occupy the remaining illustrated support positions. Red starts at the illustrated positions, facing the ball.",
-          "Blue 1 serves to Blue 2: Receive into feet with back to goal and a defender behind at a safe distance; check toward the server. Blue 2 chooses the next action according to pressure.",
-          "Red becomes live after the first controlled touch (or first forward dribble)."
+          "Blue starts with ball at feet, side-on with back shoulder toward red; red begins one arm’s length away.",
+          "Both live on coach signal; no pass."
         ],
         "rules": [
-          "Blue attacks one mini goal at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Observe protect possession and escape when space opens during each repetition; pause between repetitions for brief feedback."
+          "Blue earns a point for retaining possession for three seconds and another by carrying through any gate.",
+          "Red wins by taking the ball and dribbling across an edge; no pushing, grabbing or tackling through the player."
         ],
         "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
+          "Reset after escape, regain across edge or out; swap roles each repetition."
         ],
         "progressions": [
-          "Vary the defender’s starting side and distance; vary the weight and angle of the starting pass.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
+          "Remove the three-second bonus; reward escape whenever appropriate.",
+          "Move red to another shoulder."
         ],
         "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
+          "Increase starting separation and widen gates."
         ],
         "coachingPoints": [
-          "Protect possession and escape when space opens.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
+          "Keep knees bent, ball on far foot, arm relaxed for balance.",
+          "Feel the defender’s pressure and roll away when space opens."
         ],
         "questions": [
-          "Where can you place your body between ball and opponent without holding?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
+          "How could you keep your body between ball and opponent?",
+          "When was it safe to escape?"
         ],
         "objects": [
           {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
+            "id": "o1",
             "type": "team1",
-            "x": 0.28,
-            "y": 0.76,
+            "x": 0.49,
+            "y": 0.5,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a2",
-            "type": "team1",
-            "x": 0.66,
-            "y": 0.61,
-            "rotation": 0,
-            "fillColor": "#2563eb",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "d1",
+            "id": "o2",
             "type": "team2",
-            "x": 0.66,
-            "y": 0.48,
+            "x": 0.58,
+            "y": 0.47,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "g0",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "counter",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
-          },
-          {
-            "id": "ball",
+            "id": "o3",
             "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
+            "x": 0.44,
+            "y": 0.53,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o4",
+            "type": "cone",
+            "x": 0.2,
+            "y": 0.2,
+            "size": 18,
             "rotation": 0,
-            "size": 18
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o5",
+            "type": "cone",
+            "x": 0.8,
+            "y": 0.2,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o6",
+            "type": "cone",
+            "x": 0.8,
+            "y": 0.8,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o7",
+            "type": "cone",
+            "x": 0.2,
+            "y": 0.8,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o8",
+            "type": "cone",
+            "x": 0.2,
+            "y": 0.35,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o9",
+            "type": "cone",
+            "x": 0.2,
+            "y": 0.55,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o10",
+            "type": "cone",
+            "x": 0.4,
+            "y": 0.2,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o11",
+            "type": "cone",
+            "x": 0.6,
+            "y": 0.2,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o12",
+            "type": "cone",
+            "x": 0.8,
+            "y": 0.6,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o13",
+            "type": "cone",
+            "x": 0.8,
+            "y": 0.78,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
           }
         ],
         "lines": [
           {
-            "id": "boundary",
+            "id": "l1",
             "points": [
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.2,
+                "y": 0.2
               },
               {
-                "x": 0.88,
-                "y": 0.12
+                "x": 0.8,
+                "y": 0.2
               },
               {
-                "x": 0.88,
-                "y": 0.88
+                "x": 0.8,
+                "y": 0.8
               },
               {
-                "x": 0.12,
-                "y": 0.88
+                "x": 0.2,
+                "y": 0.8
               },
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.2,
+                "y": 0.2
               }
             ],
             "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
             "lineWidth": 3,
             "lineStyle": "standard"
           }
-        ]
+        ],
+        "id": "u10-tech-8-1"
       },
       {
-        "id": "u10-tech-8-2",
-        "name": "3v2 — Shielding: Challenge",
-        "objective": "Protect possession and escape when space opens. U10 milestone: Protect possession. Adapt execution to variable delivery and active opposition.",
-        "setup": "20 × 25 yard area; 3 blue and 2 red players; four corner cones, two mini goals at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
-        "players": 5,
+        "name": "Sidewall Shield — Find a Release",
+        "objective": "Protect a received ball under pressure and choose when to escape or release to a teammate.",
+        "setup": "16 × 20 yd channel; blue receiver near one touchline, two blue wall players at opposite ends, one red marker. Two exit gates on the far touchline.",
+        "players": 4,
         "gamePhase": "Attacking",
         "category": "Small-Sided Games",
         "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Blue 2 starts higher and to the right; other blue players occupy the remaining illustrated support positions. Red starts at the illustrated positions, facing the ball.",
-          "Blue 1 serves to Blue 2: Receive into feet with back to goal and a defender behind at a safe distance; check toward the server. Blue 2 chooses the next action according to pressure.",
-          "All players become live on delivery or the first forward dribble."
+          "Near-end wall player passes diagonally into receiver’s feet. Receiver checks toward the sideline, faces server with back/side to marker.",
+          "Red becomes active on release; wall players remain at ends."
         ],
         "rules": [
-          "Blue attacks two mini goals at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Observe protect possession and escape when space opens during each repetition; pause between repetitions for brief feedback."
+          "Score by connecting either wall player after protecting the ball, or carrying through a far-side gate.",
+          "Red scores by winning and carrying across the near touchline."
         ],
         "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
+          "After point or out, reset from alternating wall players; rotate four roles after two services."
         ],
         "progressions": [
-          "Vary the defender’s starting side and distance; vary the weight and angle of the starting pass.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
+          "Move the marker to the other shoulder; vary weight of service.",
+          "Allow a wall player to move along the end line."
         ],
         "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
+          "Start red farther away or enlarge the channel."
         ],
         "coachingPoints": [
-          "Protect possession and escape when space opens.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
+          "Use a low balanced stance; keep ball away from the marker.",
+          "Scan before shielding so the release is available."
         ],
         "questions": [
-          "Where can you place your body between ball and opponent without holding?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
+          "Where was the safest release?",
+          "When could you turn rather than hold the ball?"
         ],
         "objects": [
           {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
+            "id": "o1",
+            "type": "team1",
+            "x": 0.5,
+            "y": 0.16,
+            "size": 32,
             "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
           },
           {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
+            "id": "o2",
             "type": "team1",
             "x": 0.28,
-            "y": 0.76,
+            "y": 0.52,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a2",
+            "id": "o3",
             "type": "team1",
-            "x": 0.66,
-            "y": 0.61,
+            "x": 0.5,
+            "y": 0.83,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a3",
-            "type": "team1",
-            "x": 0.25,
+            "id": "o4",
+            "type": "team2",
+            "x": 0.39,
+            "y": 0.48,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#dc2626",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o5",
+            "type": "ball",
+            "x": 0.5,
+            "y": 0.78,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o6",
+            "type": "cone",
+            "x": 0.2,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o7",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o8",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o9",
+            "type": "cone",
+            "x": 0.2,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o10",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.28,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o11",
+            "type": "cone",
+            "x": 0.9,
             "y": 0.43,
+            "size": 18,
             "rotation": 0,
-            "fillColor": "#2563eb",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "fillColor": "#f97316"
           },
           {
-            "id": "d1",
-            "type": "team2",
-            "x": 0.66,
-            "y": 0.48,
+            "id": "o12",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.6,
+            "size": 18,
             "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "fillColor": "#f97316"
           },
           {
-            "id": "d2",
-            "type": "team2",
-            "x": 0.75,
-            "y": 0.4,
+            "id": "o13",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.75,
+            "size": 18,
             "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "g0",
-            "type": "miniGoal",
-            "x": 0.3,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "g1",
-            "type": "miniGoal",
-            "x": 0.7,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "counter",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
-          },
-          {
-            "id": "ball",
-            "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
-            "rotation": 0,
-            "size": 18
+            "fillColor": "#f97316"
           }
         ],
         "lines": [
           {
-            "id": "boundary",
+            "id": "l1",
             "points": [
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.2,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.12
+                "x": 0.9,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.88
+                "x": 0.9,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.88
+                "x": 0.2,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.2,
+                "y": 0.1
               }
             ],
             "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
             "lineWidth": 3,
             "lineStyle": "standard"
           }
-        ]
+        ],
+        "id": "u10-tech-8-2"
       },
       {
-        "id": "u10-tech-8-3",
-        "name": "4v4 — Shielding: Apply",
-        "objective": "Protect possession and escape when space opens. U10 milestone: Protect possession. Apply the skill independently in a directional game.",
-        "setup": "28 × 36 yard area; 4 blue and 4 red players; four corner cones, two mini goals at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
+        "name": "3v3 + Two Side Neutrals — Keep and Escape",
+        "objective": "Protect possession in realistic pressure and recognize the moment to release.",
+        "setup": "22 × 18 yd area with a mini goal at each end and one yellow neutral on each touchline; three blue and three red inside.",
         "players": 8,
         "gamePhase": "Attacking",
         "category": "Small-Sided Games",
         "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Blue 2 starts higher and to the right; other blue players occupy the remaining illustrated support positions. Red starts at the illustrated positions, facing the ball.",
-          "Blue 1 serves to Blue 2: Receive into feet with back to goal and a defender behind at a safe distance; check toward the server. Blue 2 chooses the next action according to pressure.",
-          "All players become live on delivery or the first forward dribble; play continuously through turnovers."
+          "Deep blue starts with ball facing upfield; neutrals face inward and reds begin in nearby marking positions.",
+          "Everyone live on the first dribble."
         ],
         "rules": [
-          "Blue attacks two mini goals at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Award a bonus point for a goal following a successful example of the target competency; normal goals still count. Continue through turnovers."
+          "Normal scoring; side neutrals support the team in possession and can receive and return passes but cannot score.",
+          "Players may shield, turn, combine or dribble; on regain, neutrals switch allegiance."
         ],
         "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
+          "Conceding team restarts from its end with a ground pass into a side-on teammate’s feet; out restarts near exit. All live on delivery.",
+          "Rotate neutrals with field players each bout."
         ],
         "progressions": [
-          "Vary the defender’s starting side and distance; vary the weight and angle of the starting pass.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
+          "Allow neutrals to enter on a pass and the passer replaces them.",
+          "Reduce space to increase realistic pressure."
         ],
         "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
+          "Widen the field or use only two defenders."
         ],
         "coachingPoints": [
-          "Protect possession and escape when space opens.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
+          "Shield only as long as needed; scan for a release.",
+          "Use neutral support to escape pressure and move after passing."
         ],
         "questions": [
-          "Where can you place your body between ball and opponent without holding?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
+          "When did shielding help your team keep the ball?",
+          "When was a quicker release better?"
         ],
         "objects": [
           {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
+            "id": "o1",
+            "type": "team1",
+            "x": 0.44,
+            "y": 0.75,
+            "size": 32,
             "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
           },
           {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
+            "id": "o2",
             "type": "team1",
             "x": 0.28,
-            "y": 0.76,
+            "y": 0.46,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a2",
+            "id": "o3",
             "type": "team1",
-            "x": 0.66,
-            "y": 0.61,
+            "x": 0.67,
+            "y": 0.38,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a3",
+            "id": "o4",
+            "type": "team2",
+            "x": 0.51,
+            "y": 0.6,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#dc2626",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o5",
+            "type": "team2",
+            "x": 0.35,
+            "y": 0.32,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#dc2626",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o6",
+            "type": "team2",
+            "x": 0.68,
+            "y": 0.63,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#dc2626",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o7",
             "type": "team1",
-            "x": 0.25,
-            "y": 0.43,
+            "x": 0.1,
+            "y": 0.5,
+            "size": 32,
             "rotation": 0,
-            "fillColor": "#2563eb",
+            "fillColor": "#eab308",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a4",
+            "id": "o8",
             "type": "team1",
-            "x": 0.72,
-            "y": 0.34,
+            "x": 0.9,
+            "y": 0.5,
+            "size": 32,
             "rotation": 0,
-            "fillColor": "#2563eb",
+            "fillColor": "#eab308",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d1",
-            "type": "team2",
-            "x": 0.66,
-            "y": 0.48,
+            "id": "o9",
+            "type": "ball",
+            "x": 0.46,
+            "y": 0.71,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o10",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.1,
+            "size": 18,
             "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "fillColor": "#f97316"
           },
           {
-            "id": "d2",
-            "type": "team2",
-            "x": 0.75,
-            "y": 0.4,
+            "id": "o11",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.1,
+            "size": 18,
             "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "fillColor": "#f97316"
           },
           {
-            "id": "d3",
-            "type": "team2",
-            "x": 0.36,
-            "y": 0.27,
+            "id": "o12",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.9,
+            "size": 18,
             "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "fillColor": "#f97316"
           },
           {
-            "id": "d4",
-            "type": "team2",
-            "x": 0.38,
-            "y": 0.65,
+            "id": "o13",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.9,
+            "size": 18,
             "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "fillColor": "#f97316"
           },
           {
-            "id": "g0",
-            "type": "miniGoal",
-            "x": 0.3,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "g1",
-            "type": "miniGoal",
-            "x": 0.7,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "counter",
+            "id": "o14",
             "type": "miniGoal",
             "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
+            "y": 0.1,
+            "size": 65,
+            "rotation": 0
           },
           {
-            "id": "ball",
-            "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
-            "rotation": 0,
-            "size": 18
+            "id": "o15",
+            "type": "miniGoal",
+            "x": 0.5,
+            "y": 0.9,
+            "size": 65,
+            "rotation": 180
           }
         ],
         "lines": [
           {
-            "id": "boundary",
+            "id": "l1",
             "points": [
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.12
+                "x": 0.9,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.88
+                "x": 0.9,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.88
+                "x": 0.1,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               }
             ],
             "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
             "lineWidth": 3,
             "lineStyle": "standard"
           }
-        ]
+        ],
+        "id": "u10-tech-8-3"
       }
     ]
   },
@@ -18829,590 +18832,932 @@
     "milestone": "Fluid combinations",
     "activities": [
       {
-        "id": "u10-tech-32-1",
-        "name": "1v1 — Ball mastery: Develop",
-        "objective": "Combine surfaces and changes of direction fluently to escape pressure. U10 milestone: Fluid combinations. Build purposeful execution with manageable pressure.",
-        "setup": "14 × 18 yard area; 1 blue and 1 red players; four corner cones, one mini goal at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
-        "players": 2,
+        "name": "Traffic Square — Link Two Moves",
+        "objective": "Combine two ball manipulation movements fluidly while reading moving traffic.",
+        "setup": "18 × 18 yd square; six blue players each with a ball; four internal cone gates of different orientations. No defenders initially.",
+        "players": 6,
         "gamePhase": "Attacking",
-        "category": "Small-Sided Games",
+        "category": "Ball Mastery",
         "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Red starts at the illustrated positions, facing the ball.",
-          "Start with ball at feet facing the defender; carry into the area and combine touches when useful.",
-          "Red becomes live after the first controlled touch (or first forward dribble)."
+          "Each blue starts spread out with a ball at their feet, facing an available gate.",
+          "On the coach’s signal everyone dribbles simultaneously; no starting pass."
         ],
         "rules": [
-          "Blue attacks one mini goal at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Observe combine surfaces and changes of direction fluently to escape pressure during each repetition; pause between repetitions for brief feedback."
+          "Score one point for crossing a gate after linking two useful touches or moves, such as sole roll into outside push.",
+          "Do not use the same gate twice in a row; avoid collisions and keep heads up."
         ],
         "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
+          "Play 45-second rounds; reset balls at each player’s current position after a pause; rotate starting positions each round."
         ],
         "progressions": [
-          "Vary the defender’s starting side and distance; vary the dribble entry angle.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
+          "Close one gate during play; players find another.",
+          "Add a walking tagger in a later round."
         ],
         "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
+          "Increase gate width and reduce the number of active players."
         ],
         "coachingPoints": [
-          "Combine surfaces and changes of direction fluently to escape pressure.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
+          "Use both feet and link movements without stopping.",
+          "Look up between touches; change stride to avoid traffic."
         ],
         "questions": [
-          "Which combination of surfaces keeps the ball close while changing direction?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
+          "Which move helped you change direction smoothly?",
+          "When did you need smaller touches?"
         ],
         "objects": [
           {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
+            "id": "o1",
             "type": "team1",
-            "x": 0.28,
-            "y": 0.76,
+            "x": 0.23,
+            "y": 0.24,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d1",
-            "type": "team2",
-            "x": 0.51,
-            "y": 0.46,
+            "id": "o2",
+            "type": "team1",
+            "x": 0.73,
+            "y": 0.24,
+            "size": 32,
             "rotation": 0,
-            "fillColor": "#dc2626",
+            "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "g0",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.105,
+            "id": "o3",
+            "type": "team1",
+            "x": 0.22,
+            "y": 0.49,
+            "size": 32,
             "rotation": 0,
-            "size": 65
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
           },
           {
-            "id": "counter",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
+            "id": "o4",
+            "type": "team1",
+            "x": 0.76,
+            "y": 0.52,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
           },
           {
-            "id": "ball",
+            "id": "o5",
+            "type": "team1",
+            "x": 0.32,
+            "y": 0.78,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o6",
+            "type": "team1",
+            "x": 0.67,
+            "y": 0.78,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o7",
             "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
+            "x": 0.25,
+            "y": 0.28,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o8",
+            "type": "ball",
+            "x": 0.75,
+            "y": 0.28,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o9",
+            "type": "ball",
+            "x": 0.25,
+            "y": 0.53,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o10",
+            "type": "ball",
+            "x": 0.78,
+            "y": 0.56,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o11",
+            "type": "ball",
+            "x": 0.35,
+            "y": 0.82,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o12",
+            "type": "ball",
+            "x": 0.7,
+            "y": 0.82,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o13",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.1,
+            "size": 18,
             "rotation": 0,
-            "size": 18
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o14",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o15",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o16",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o17",
+            "type": "cone",
+            "x": 0.42,
+            "y": 0.22,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o18",
+            "type": "cone",
+            "x": 0.56,
+            "y": 0.22,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o19",
+            "type": "cone",
+            "x": 0.23,
+            "y": 0.35,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o20",
+            "type": "cone",
+            "x": 0.23,
+            "y": 0.45,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o21",
+            "type": "cone",
+            "x": 0.65,
+            "y": 0.42,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o22",
+            "type": "cone",
+            "x": 0.76,
+            "y": 0.42,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o23",
+            "type": "cone",
+            "x": 0.43,
+            "y": 0.67,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o24",
+            "type": "cone",
+            "x": 0.54,
+            "y": 0.77,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
           }
         ],
         "lines": [
           {
-            "id": "boundary",
+            "id": "l1",
             "points": [
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.12
+                "x": 0.9,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.88
+                "x": 0.9,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.88
+                "x": 0.1,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               }
             ],
             "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
             "lineWidth": 3,
             "lineStyle": "standard"
           }
-        ]
+        ],
+        "id": "u10-tech-32-1"
       },
       {
-        "id": "u10-tech-32-2",
-        "name": "3v2 — Ball mastery: Challenge",
-        "objective": "Combine surfaces and changes of direction fluently to escape pressure. U10 milestone: Fluid combinations. Adapt execution to variable delivery and active opposition.",
-        "setup": "20 × 25 yard area; 3 blue and 2 red players; four corner cones, two mini goals at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
-        "players": 5,
+        "name": "Three Islands — Escape the Taggers",
+        "objective": "Link close-control moves to escape a changing threat.",
+        "setup": "20 × 18 yd rectangle with three triangular cone islands; four blue dribblers each with a ball and two red taggers.",
+        "players": 6,
         "gamePhase": "Attacking",
-        "category": "Small-Sided Games",
+        "category": "Ball Mastery",
         "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Blue 2 starts higher and to the right; other blue players occupy the remaining illustrated support positions. Red starts at the illustrated positions, facing the ball.",
-          "Start with ball at feet facing the defender; carry into the area and combine touches when useful.",
-          "All players become live on delivery or the first forward dribble."
+          "Blues start outside the islands with their balls; reds start between islands facing the dribblers.",
+          "All move on the signal; no pass required."
         ],
         "rules": [
-          "Blue attacks two mini goals at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Observe combine surfaces and changes of direction fluently to escape pressure during each repetition; pause between repetitions for brief feedback."
+          "A blue scores by entering and leaving an island through different sides while retaining the ball.",
+          "Reds tag a blue on the shoulder outside islands; tagged blue performs a turn and continues; no contact inside islands.",
+          "Stay in an island no longer than two seconds."
         ],
         "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
+          "Play 60-second rounds; swap two blues with reds and give balls to the new dribblers."
         ],
         "progressions": [
-          "Vary the defender’s starting side and distance; vary the dribble entry angle.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
+          "Allow reds to win balls outside islands instead of tagging; a regain swaps roles.",
+          "Shrink one island to challenge touch size."
         ],
         "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
+          "Use one tagger or larger islands."
         ],
         "coachingPoints": [
-          "Combine surfaces and changes of direction fluently to escape pressure.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
+          "Link a direction change to an acceleration.",
+          "Keep the ball on the far foot when escaping a tagger."
         ],
         "questions": [
-          "Which combination of surfaces keeps the ball close while changing direction?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
+          "Which island was safest?",
+          "How did you link your touches without stopping?"
         ],
         "objects": [
           {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
+            "id": "o1",
             "type": "team1",
-            "x": 0.28,
-            "y": 0.76,
+            "x": 0.22,
+            "y": 0.75,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a2",
+            "id": "o2",
             "type": "team1",
-            "x": 0.66,
-            "y": 0.61,
+            "x": 0.79,
+            "y": 0.72,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a3",
+            "id": "o3",
             "type": "team1",
             "x": 0.25,
-            "y": 0.43,
+            "y": 0.2,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d1",
+            "id": "o4",
+            "type": "team1",
+            "x": 0.78,
+            "y": 0.2,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o5",
             "type": "team2",
-            "x": 0.51,
-            "y": 0.46,
+            "x": 0.48,
+            "y": 0.35,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d2",
+            "id": "o6",
             "type": "team2",
-            "x": 0.75,
-            "y": 0.4,
+            "x": 0.52,
+            "y": 0.68,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "g0",
-            "type": "miniGoal",
-            "x": 0.3,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "g1",
-            "type": "miniGoal",
-            "x": 0.7,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "counter",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
-          },
-          {
-            "id": "ball",
+            "id": "o7",
             "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
+            "x": 0.25,
+            "y": 0.78,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o8",
+            "type": "ball",
+            "x": 0.76,
+            "y": 0.75,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o9",
+            "type": "ball",
+            "x": 0.28,
+            "y": 0.24,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o10",
+            "type": "ball",
+            "x": 0.75,
+            "y": 0.24,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o11",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.1,
+            "size": 18,
             "rotation": 0,
-            "size": 18
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o12",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o13",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o14",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o15",
+            "type": "cone",
+            "x": 0.25,
+            "y": 0.4,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o16",
+            "type": "cone",
+            "x": 0.38,
+            "y": 0.4,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o17",
+            "type": "cone",
+            "x": 0.32,
+            "y": 0.54,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o18",
+            "type": "cone",
+            "x": 0.62,
+            "y": 0.3,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o19",
+            "type": "cone",
+            "x": 0.75,
+            "y": 0.3,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o20",
+            "type": "cone",
+            "x": 0.69,
+            "y": 0.43,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o21",
+            "type": "cone",
+            "x": 0.45,
+            "y": 0.73,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o22",
+            "type": "cone",
+            "x": 0.58,
+            "y": 0.73,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o23",
+            "type": "cone",
+            "x": 0.52,
+            "y": 0.84,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
           }
         ],
         "lines": [
           {
-            "id": "boundary",
+            "id": "l1",
             "points": [
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.12
+                "x": 0.9,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.88
+                "x": 0.9,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.88
+                "x": 0.1,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               }
             ],
             "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l2",
+            "points": [
+              {
+                "x": 0.25,
+                "y": 0.4
+              },
+              {
+                "x": 0.38,
+                "y": 0.4
+              },
+              {
+                "x": 0.32,
+                "y": 0.54
+              },
+              {
+                "x": 0.25,
+                "y": 0.4
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l3",
+            "points": [
+              {
+                "x": 0.62,
+                "y": 0.3
+              },
+              {
+                "x": 0.75,
+                "y": 0.3
+              },
+              {
+                "x": 0.69,
+                "y": 0.43
+              },
+              {
+                "x": 0.62,
+                "y": 0.3
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l4",
+            "points": [
+              {
+                "x": 0.45,
+                "y": 0.73
+              },
+              {
+                "x": 0.58,
+                "y": 0.73
+              },
+              {
+                "x": 0.52,
+                "y": 0.84
+              },
+              {
+                "x": 0.45,
+                "y": 0.73
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
             "lineWidth": 3,
             "lineStyle": "standard"
           }
-        ]
+        ],
+        "id": "u10-tech-32-2"
       },
       {
-        "id": "u10-tech-32-3",
-        "name": "4v4 — Ball mastery: Apply",
-        "objective": "Combine surfaces and changes of direction fluently to escape pressure. U10 milestone: Fluid combinations. Apply the skill independently in a directional game.",
-        "setup": "28 × 36 yard area; 4 blue and 4 red players; four corner cones, two mini goals at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
+        "name": "4v4 — Dribble Through the Corner Gates",
+        "objective": "Apply fluent ball manipulation to retain or escape in a live game.",
+        "setup": "24 × 24 yd square with a two-cone gate on each side near a corner; four blue versus four red, one ball. Each team attacks two gates: blue top and right, red bottom and left.",
         "players": 8,
         "gamePhase": "Attacking",
         "category": "Small-Sided Games",
         "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Blue 2 starts higher and to the right; other blue players occupy the remaining illustrated support positions. Red starts at the illustrated positions, facing the ball.",
-          "Start with ball at feet facing the defender; carry into the area and combine touches when useful.",
-          "All players become live on delivery or the first forward dribble; play continuously through turnovers."
+          "Blue lower-left player starts with the ball facing inward; teammates spread, red starts in a balanced shape.",
+          "All players are active on the first forward touch."
         ],
         "rules": [
-          "Blue attacks two mini goals at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Award a bonus point for a goal following a successful example of the target competency; normal goals still count. Continue through turnovers."
+          "Score by dribbling through either assigned gate with the ball under control; a pass through does not count.",
+          "Passing and dribbling inside are unrestricted; opponents counter immediately on regain."
         ],
         "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
+          "After a score the conceding team starts with a dribble from the center; after out, opponents restart with a pass into a side-on teammate’s feet near the exit. Everyone live on restart.",
+          "Rotate positions after three minutes."
         ],
         "progressions": [
-          "Vary the defender’s starting side and distance; vary the dribble entry angle.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
+          "Change the assigned gates between bouts.",
+          "Narrow the gates to reward precise final touches."
         ],
         "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
+          "Widen the gates or add a neutral in possession."
         ],
         "coachingPoints": [
-          "Combine surfaces and changes of direction fluently to escape pressure.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
+          "Use combinations of surfaces to turn away and emerge into space.",
+          "Do not force a trick when a simple touch creates an opening."
         ],
         "questions": [
-          "Which combination of surfaces keeps the ball close while changing direction?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
+          "When did a linked move help you escape?",
+          "Which gate was available after the defender shifted?"
         ],
         "objects": [
           {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
+            "id": "o1",
             "type": "team1",
             "x": 0.28,
-            "y": 0.76,
+            "y": 0.69,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a2",
+            "id": "o2",
             "type": "team1",
-            "x": 0.66,
-            "y": 0.61,
+            "x": 0.24,
+            "y": 0.37,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a3",
+            "id": "o3",
             "type": "team1",
-            "x": 0.25,
-            "y": 0.43,
+            "x": 0.56,
+            "y": 0.73,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a4",
+            "id": "o4",
             "type": "team1",
-            "x": 0.72,
-            "y": 0.34,
-            "rotation": 0,
-            "fillColor": "#2563eb",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "d1",
-            "type": "team2",
-            "x": 0.51,
-            "y": 0.46,
-            "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "d2",
-            "type": "team2",
             "x": 0.75,
-            "y": 0.4,
+            "y": 0.46,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o5",
+            "type": "team2",
+            "x": 0.4,
+            "y": 0.53,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d3",
+            "id": "o6",
             "type": "team2",
-            "x": 0.36,
-            "y": 0.27,
+            "x": 0.63,
+            "y": 0.35,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d4",
+            "id": "o7",
             "type": "team2",
-            "x": 0.38,
+            "x": 0.43,
+            "y": 0.24,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#dc2626",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o8",
+            "type": "team2",
+            "x": 0.72,
             "y": 0.65,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "g0",
-            "type": "miniGoal",
-            "x": 0.3,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "g1",
-            "type": "miniGoal",
-            "x": 0.7,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "counter",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
-          },
-          {
-            "id": "ball",
+            "id": "o9",
             "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
+            "x": 0.31,
+            "y": 0.66,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o10",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.1,
+            "size": 18,
             "rotation": 0,
-            "size": 18
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o11",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o12",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o13",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o14",
+            "type": "cone",
+            "x": 0.65,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o15",
+            "type": "cone",
+            "x": 0.82,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o16",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.24,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o17",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.4,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o18",
+            "type": "cone",
+            "x": 0.19,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o19",
+            "type": "cone",
+            "x": 0.35,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o20",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.6,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o21",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.77,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
           }
         ],
         "lines": [
           {
-            "id": "boundary",
+            "id": "l1",
             "points": [
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.12
+                "x": 0.9,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.88
+                "x": 0.9,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.88
+                "x": 0.1,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               }
             ],
             "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
             "lineWidth": 3,
             "lineStyle": "standard"
           }
-        ]
+        ],
+        "id": "u10-tech-32-3"
       }
     ]
   },
@@ -19425,590 +19770,746 @@
     "milestone": "Attack space",
     "activities": [
       {
-        "id": "u10-tech-33-1",
-        "name": "1v1 — Dribbling: Develop",
-        "objective": "Attack open space and accelerate after beating a defender. U10 milestone: Attack space. Build purposeful execution with manageable pressure.",
-        "setup": "14 × 18 yard area; 1 blue and 1 red players; four corner cones, one mini goal at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
-        "players": 2,
-        "gamePhase": "Attacking",
-        "category": "Small-Sided Games",
-        "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Red starts at the illustrated positions, facing the ball.",
-          "Start with ball at feet facing the defender and two possible routes to goal.",
-          "Red becomes live after the first controlled touch (or first forward dribble)."
-        ],
-        "rules": [
-          "Blue attacks one mini goal at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Observe attack open space and accelerate after beating a defender during each repetition; pause between repetitions for brief feedback."
-        ],
-        "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
-        ],
-        "progressions": [
-          "Vary the defender’s starting side and distance; vary the dribble entry angle.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
-        ],
-        "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
-        ],
-        "coachingPoints": [
-          "Attack open space and accelerate after beating a defender.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
-        ],
-        "questions": [
-          "Where is the space and when can you accelerate?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
-        ],
-        "objects": [
-          {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
-            "type": "team1",
-            "x": 0.28,
-            "y": 0.76,
-            "rotation": 0,
-            "fillColor": "#2563eb",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "d1",
-            "type": "team2",
-            "x": 0.51,
-            "y": 0.46,
-            "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "g0",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "counter",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
-          },
-          {
-            "id": "ball",
-            "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
-            "rotation": 0,
-            "size": 18
-          }
-        ],
-        "lines": [
-          {
-            "id": "boundary",
-            "points": [
-              {
-                "x": 0.12,
-                "y": 0.12
-              },
-              {
-                "x": 0.88,
-                "y": 0.12
-              },
-              {
-                "x": 0.88,
-                "y": 0.88
-              },
-              {
-                "x": 0.12,
-                "y": 0.88
-              },
-              {
-                "x": 0.12,
-                "y": 0.12
-              }
-            ],
-            "color": "#ffffff",
-            "lineWidth": 3,
-            "lineStyle": "standard"
-          }
-        ]
-      },
-      {
-        "id": "u10-tech-33-2",
-        "name": "3v2 — Dribbling: Challenge",
-        "objective": "Attack open space and accelerate after beating a defender. U10 milestone: Attack space. Adapt execution to variable delivery and active opposition.",
-        "setup": "20 × 25 yard area; 3 blue and 2 red players; four corner cones, two mini goals at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
+        "name": "Escape Lanes — Carry Into the Open Channel",
+        "objective": "Recognize open space and accelerate into it with controlled touches.",
+        "setup": "22 × 16 yd area divided into three longitudinal lanes; three blue dribblers at the near end, each with a ball; two red blockers in the middle band; three exit gates on far line.",
         "players": 5,
         "gamePhase": "Attacking",
         "category": "Small-Sided Games",
         "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Blue 2 starts higher and to the right; other blue players occupy the remaining illustrated support positions. Red starts at the illustrated positions, facing the ball.",
-          "Start with ball at feet facing the defender and two possible routes to goal.",
-          "All players become live on delivery or the first forward dribble."
+          "Blues face upfield with balls at feet. Reds face the blues and may shift within the middle band.",
+          "Send one blue at a time on the coach’s signal; the other two wait at their starting spots."
         ],
         "rules": [
-          "Blue attacks two mini goals at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Observe attack open space and accelerate after beating a defender during each repetition; pause between repetitions for brief feedback."
+          "Choose any open lane, change lanes if needed and dribble through a far gate.",
+          "Reds can tackle only inside the middle band; if a red wins the ball, that repetition ends."
         ],
         "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
+          "After crossing or losing the ball, collect it and rejoin the near end outside the grid; send the next blue.",
+          "After each blue has two turns, rotate two blues into red roles."
         ],
         "progressions": [
-          "Vary the defender’s starting side and distance; vary the dribble entry angle.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
+          "Allow one blocker to recover beyond the band.",
+          "Send two dribblers simultaneously once players are ready."
         ],
         "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
+          "Widen the lanes or use one walking blocker."
         ],
         "coachingPoints": [
-          "Attack open space and accelerate after beating a defender.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
+          "Look beyond the first defender.",
+          "Take a longer touch only when the space ahead is clear; accelerate after escaping."
         ],
         "questions": [
-          "Where is the space and when can you accelerate?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
+          "Which lane opened as the blocker moved?",
+          "When could you take a bigger touch?"
         ],
         "objects": [
           {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
+            "id": "o1",
             "type": "team1",
-            "x": 0.28,
-            "y": 0.76,
+            "x": 0.24,
+            "y": 0.84,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a2",
+            "id": "o2",
             "type": "team1",
-            "x": 0.66,
-            "y": 0.61,
-            "rotation": 0,
-            "fillColor": "#2563eb",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "a3",
-            "type": "team1",
-            "x": 0.25,
-            "y": 0.43,
-            "rotation": 0,
-            "fillColor": "#2563eb",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "d1",
-            "type": "team2",
-            "x": 0.51,
-            "y": 0.46,
-            "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "d2",
-            "type": "team2",
-            "x": 0.75,
-            "y": 0.4,
-            "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "g0",
-            "type": "miniGoal",
-            "x": 0.3,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "g1",
-            "type": "miniGoal",
-            "x": 0.7,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "counter",
-            "type": "miniGoal",
             "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
+            "y": 0.84,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
           },
           {
-            "id": "ball",
-            "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
+            "id": "o3",
+            "type": "team1",
+            "x": 0.76,
+            "y": 0.84,
+            "size": 32,
             "rotation": 0,
-            "size": 18
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o4",
+            "type": "team2",
+            "x": 0.35,
+            "y": 0.5,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#dc2626",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o5",
+            "type": "team2",
+            "x": 0.65,
+            "y": 0.5,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#dc2626",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o6",
+            "type": "ball",
+            "x": 0.24,
+            "y": 0.79,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o7",
+            "type": "ball",
+            "x": 0.5,
+            "y": 0.79,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o8",
+            "type": "ball",
+            "x": 0.76,
+            "y": 0.79,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o9",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o10",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o11",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o12",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o13",
+            "type": "cone",
+            "x": 0.18,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o14",
+            "type": "cone",
+            "x": 0.31,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o15",
+            "type": "cone",
+            "x": 0.44,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o16",
+            "type": "cone",
+            "x": 0.56,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o17",
+            "type": "cone",
+            "x": 0.69,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o18",
+            "type": "cone",
+            "x": 0.82,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
           }
         ],
         "lines": [
           {
-            "id": "boundary",
+            "id": "l1",
             "points": [
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.12
+                "x": 0.9,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.88
+                "x": 0.9,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.88
+                "x": 0.1,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               }
             ],
             "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l2",
+            "points": [
+              {
+                "x": 0.36,
+                "y": 0.1
+              },
+              {
+                "x": 0.36,
+                "y": 0.9
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l3",
+            "points": [
+              {
+                "x": 0.64,
+                "y": 0.1
+              },
+              {
+                "x": 0.64,
+                "y": 0.9
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l4",
+            "points": [
+              {
+                "x": 0.1,
+                "y": 0.4
+              },
+              {
+                "x": 0.9,
+                "y": 0.4
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l5",
+            "points": [
+              {
+                "x": 0.1,
+                "y": 0.6
+              },
+              {
+                "x": 0.9,
+                "y": 0.6
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
             "lineWidth": 3,
             "lineStyle": "standard"
           }
-        ]
+        ],
+        "id": "u10-tech-33-1"
       },
       {
-        "id": "u10-tech-33-3",
-        "name": "4v4 — Dribbling: Apply",
-        "objective": "Attack open space and accelerate after beating a defender. U10 milestone: Attack space. Apply the skill independently in a directional game.",
-        "setup": "28 × 36 yard area; 4 blue and 4 red players; four corner cones, two mini goals at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
+        "name": "Two-Exit Channel — Chase and Escape",
+        "objective": "Accelerate into open space while managing recovering pressure.",
+        "setup": "20 × 14 yd channel with two exit gates at the far end; one blue carrier at the near end, one red chaser behind and to the side, one red blocker near the far end; one blue server near a sideline.",
+        "players": 4,
+        "gamePhase": "Attacking",
+        "category": "Small-Sided Games",
+        "startingConditions": [
+          "The server faces inward and rolls a diagonal ground pass slightly ahead of the carrier, who starts side-on and jogs forward to meet it.",
+          "The chaser becomes active on the pass; the blocker is live when the ball enters the channel."
+        ],
+        "rules": [
+          "Carrier scores by dribbling through either gate; reds score by winning and carrying back over the near line.",
+          "Server stays outside during the repetition."
+        ],
+        "restartAndRotation": [
+          "Reset after exit, regain across the near line or out. Rotate carrier → chaser → blocker → server → carrier."
+        ],
+        "progressions": [
+          "Vary the delivery angle and which side the chaser starts on.",
+          "Allow the server to enter as support after delivery."
+        ],
+        "regressions": [
+          "Start the chaser farther back or remove the blocker."
+        ],
+        "coachingPoints": [
+          "Scan ahead before the ball arrives; first touch into the open route.",
+          "Accelerate when clear, use a shorter touch to change direction near the blocker."
+        ],
+        "questions": [
+          "Where was the space before you received?",
+          "When did you need to change your speed?"
+        ],
+        "objects": [
+          {
+            "id": "o1",
+            "type": "team1",
+            "x": 0.43,
+            "y": 0.69,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o2",
+            "type": "team1",
+            "x": 0.13,
+            "y": 0.82,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o3",
+            "type": "team2",
+            "x": 0.58,
+            "y": 0.83,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#dc2626",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o4",
+            "type": "team2",
+            "x": 0.5,
+            "y": 0.32,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#dc2626",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o5",
+            "type": "ball",
+            "x": 0.17,
+            "y": 0.79,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o6",
+            "type": "cone",
+            "x": 0.22,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o7",
+            "type": "cone",
+            "x": 0.82,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o8",
+            "type": "cone",
+            "x": 0.82,
+            "y": 0.76,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o9",
+            "type": "cone",
+            "x": 0.22,
+            "y": 0.76,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "gate-0",
+            "type": "cone",
+            "x": 0.26,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "gate-1",
+            "type": "cone",
+            "x": 0.4,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "gate-2",
+            "type": "cone",
+            "x": 0.64,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "gate-3",
+            "type": "cone",
+            "x": 0.78,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          }
+        ],
+        "lines": [
+          {
+            "id": "l1",
+            "points": [
+              {
+                "x": 0.22,
+                "y": 0.1
+              },
+              {
+                "x": 0.82,
+                "y": 0.1
+              },
+              {
+                "x": 0.82,
+                "y": 0.76
+              },
+              {
+                "x": 0.22,
+                "y": 0.76
+              },
+              {
+                "x": 0.22,
+                "y": 0.1
+              }
+            ],
+            "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          }
+        ],
+        "id": "u10-tech-33-2"
+      },
+      {
+        "name": "4v4 — End-Zone Breakout",
+        "objective": "Recognize when to carry into open space in a directional game.",
+        "setup": "30 × 22 yd field with a three-yard end zone at each end; four blue versus four red, one ball.",
         "players": 8,
         "gamePhase": "Attacking",
         "category": "Small-Sided Games",
         "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Blue 2 starts higher and to the right; other blue players occupy the remaining illustrated support positions. Red starts at the illustrated positions, facing the ball.",
-          "Start with ball at feet facing the defender and two possible routes to goal.",
-          "All players become live on delivery or the first forward dribble; play continuously through turnovers."
+          "Blue deep player starts facing upfield with the ball; other players begin spread across midfield.",
+          "All live on the first dribble."
         ],
         "rules": [
-          "Blue attacks two mini goals at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Award a bonus point for a goal following a successful example of the target competency; normal goals still count. Continue through turnovers."
+          "Score by carrying the ball under control into the opposing end zone; a pass into the zone alone does not score.",
+          "Players can pass or dribble and may defend the end zones; counter immediately on regain."
         ],
         "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
+          "After a score, conceding team dribbles from its own end zone; after out, pass to a side-on teammate near the exit. Opponents live when ball moves.",
+          "Rotate starting positions between bouts."
         ],
         "progressions": [
-          "Vary the defender’s starting side and distance; vary the dribble entry angle.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
+          "Add two narrower scoring entry gates within each zone.",
+          "Increase field length to create longer acceleration opportunities."
         ],
         "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
+          "Widen end zones or add a neutral to create more space."
         ],
         "coachingPoints": [
-          "Attack open space and accelerate after beating a defender.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
+          "Scan beyond immediate pressure and attack a gap when it opens.",
+          "Accelerate after beating a defender; keep the ball playable."
         ],
         "questions": [
-          "Where is the space and when can you accelerate?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
+          "When was carrying better than passing?",
+          "Which space opened when your teammate moved?"
         ],
         "objects": [
           {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
+            "id": "o1",
             "type": "team1",
-            "x": 0.28,
+            "x": 0.4,
             "y": 0.76,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a2",
+            "id": "o2",
             "type": "team1",
-            "x": 0.66,
-            "y": 0.61,
+            "x": 0.24,
+            "y": 0.55,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a3",
+            "id": "o3",
             "type": "team1",
-            "x": 0.25,
-            "y": 0.43,
+            "x": 0.74,
+            "y": 0.57,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a4",
+            "id": "o4",
             "type": "team1",
-            "x": 0.72,
-            "y": 0.34,
+            "x": 0.56,
+            "y": 0.37,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d1",
+            "id": "o5",
             "type": "team2",
-            "x": 0.51,
-            "y": 0.46,
+            "x": 0.48,
+            "y": 0.48,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d2",
+            "id": "o6",
             "type": "team2",
-            "x": 0.75,
-            "y": 0.4,
+            "x": 0.27,
+            "y": 0.29,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d3",
+            "id": "o7",
             "type": "team2",
-            "x": 0.36,
-            "y": 0.27,
+            "x": 0.76,
+            "y": 0.29,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d4",
+            "id": "o8",
             "type": "team2",
-            "x": 0.38,
-            "y": 0.65,
+            "x": 0.62,
+            "y": 0.66,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "g0",
-            "type": "miniGoal",
-            "x": 0.3,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "g1",
-            "type": "miniGoal",
-            "x": 0.7,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "counter",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
-          },
-          {
-            "id": "ball",
+            "id": "o9",
             "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
+            "x": 0.43,
+            "y": 0.72,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o10",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.1,
+            "size": 18,
             "rotation": 0,
-            "size": 18
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o11",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o12",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o13",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
           }
         ],
         "lines": [
           {
-            "id": "boundary",
+            "id": "l1",
             "points": [
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.12
+                "x": 0.9,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.88
+                "x": 0.9,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.88
+                "x": 0.1,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               }
             ],
             "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l2",
+            "points": [
+              {
+                "x": 0.1,
+                "y": 0.23
+              },
+              {
+                "x": 0.9,
+                "y": 0.23
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l3",
+            "points": [
+              {
+                "x": 0.1,
+                "y": 0.77
+              },
+              {
+                "x": 0.9,
+                "y": 0.77
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
             "lineWidth": 3,
             "lineStyle": "standard"
           }
-        ]
+        ],
+        "id": "u10-tech-33-3"
       }
     ]
   },
@@ -20021,590 +20522,659 @@
     "milestone": "Beat either side",
     "activities": [
       {
-        "id": "u10-tech-34-1",
-        "name": "1v1 — 1v1 attacking: Develop",
-        "objective": "Use deception to beat a defender on either side. U10 milestone: Beat either side. Build purposeful execution with manageable pressure.",
-        "setup": "14 × 18 yard area; 1 blue and 1 red players; four corner cones, one mini goal at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
+        "name": "Split-Gate Duel — Beat Either Shoulder",
+        "objective": "Beat a defender on either side using a feint and acceleration.",
+        "setup": "12 × 15 yd duel area; two far-line gates separated by a central cone; one blue attacker and one red defender.",
         "players": 2,
         "gamePhase": "Attacking",
         "category": "Small-Sided Games",
         "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Red starts at the illustrated positions, facing the ball.",
-          "Dribble in facing a centrally positioned defender who can protect either route.",
-          "Red becomes live after the first controlled touch (or first forward dribble)."
+          "Blue starts facing red with ball at feet; red starts centrally, facing blue.",
+          "Red becomes live on the first dribble."
         ],
         "rules": [
-          "Blue attacks one mini goal at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Observe use deception to beat a defender on either side during each repetition; pause between repetitions for brief feedback."
+          "Blue scores by carrying through either far gate; red scores by winning and carrying across near line.",
+          "Neither gate is predetermined."
         ],
         "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
+          "Reset after score or out; swap roles every repetition."
         ],
         "progressions": [
-          "Vary the defender’s starting side and distance; vary the dribble entry angle.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
+          "Start defender off-center to change available space.",
+          "Narrow the gates."
         ],
         "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
+          "Increase space or start defender farther away."
         ],
         "coachingPoints": [
-          "Use deception to beat a defender on either side.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
+          "Attack the defender’s front foot when useful; disguise the intended side.",
+          "Accelerate past the defender, then protect the ball."
         ],
         "questions": [
-          "Which side has the defender left open after your feint?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
+          "Which shoulder was easier to attack?",
+          "What made the defender shift?"
         ],
         "objects": [
           {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
+            "id": "o1",
             "type": "team1",
-            "x": 0.28,
-            "y": 0.76,
+            "x": 0.5,
+            "y": 0.8,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d1",
+            "id": "o2",
             "type": "team2",
-            "x": 0.51,
-            "y": 0.46,
+            "x": 0.5,
+            "y": 0.43,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "g0",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "counter",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
-          },
-          {
-            "id": "ball",
+            "id": "o3",
             "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
+            "x": 0.5,
+            "y": 0.75,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o4",
+            "type": "cone",
+            "x": 0.2,
+            "y": 0.1,
+            "size": 18,
             "rotation": 0,
-            "size": 18
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o5",
+            "type": "cone",
+            "x": 0.8,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o6",
+            "type": "cone",
+            "x": 0.8,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o7",
+            "type": "cone",
+            "x": 0.2,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "gate-0",
+            "type": "cone",
+            "x": 0.24,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "gate-1",
+            "type": "cone",
+            "x": 0.4,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "gate-2",
+            "type": "cone",
+            "x": 0.5,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "gate-3",
+            "type": "cone",
+            "x": 0.6,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "gate-4",
+            "type": "cone",
+            "x": 0.76,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
           }
         ],
         "lines": [
           {
-            "id": "boundary",
+            "id": "l1",
             "points": [
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.2,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.12
+                "x": 0.8,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.88
+                "x": 0.8,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.88
+                "x": 0.2,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.2,
+                "y": 0.1
               }
             ],
             "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
             "lineWidth": 3,
             "lineStyle": "standard"
           }
-        ]
+        ],
+        "id": "u10-tech-34-1"
       },
       {
-        "id": "u10-tech-34-2",
-        "name": "3v2 — 1v1 attacking: Challenge",
-        "objective": "Use deception to beat a defender on either side. U10 milestone: Beat either side. Adapt execution to variable delivery and active opposition.",
-        "setup": "20 × 25 yard area; 3 blue and 2 red players; four corner cones, two mini goals at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
-        "players": 5,
+        "name": "Side-Service Duels — Turn the Corner",
+        "objective": "Beat a defender following an angled reception rather than a straight dribble-in.",
+        "setup": "Two adjacent 12 × 16 yd duel courts sharing a central cone line; each has a blue receiver, blue side server, red defender and mini goal. Servers stand outside the outer touchlines.",
+        "players": 6,
         "gamePhase": "Attacking",
         "category": "Small-Sided Games",
         "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Blue 2 starts higher and to the right; other blue players occupy the remaining illustrated support positions. Red starts at the illustrated positions, facing the ball.",
-          "Dribble in facing a centrally positioned defender who can protect either route.",
-          "All players become live on delivery or the first forward dribble."
+          "Each server plays a diagonal ground pass slightly in front of the receiver, who checks toward the delivery side, starts side-on to goal and defender, then chooses a first touch.",
+          "Defenders start goal-side and become live when the pass is released. Both courts run simultaneously."
         ],
         "rules": [
-          "Blue attacks two mini goals at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Observe use deception to beat a defender on either side during each repetition; pause between repetitions for brief feedback."
+          "Receivers attempt to beat their defender and score; reds counter by carrying across their court’s near line.",
+          "Servers stay outside; one ball per court; do not cross the divider."
         ],
         "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
+          "After goal, counter or out, collect balls and reset each court. Rotate server → receiver → defender → server."
         ],
         "progressions": [
-          "Vary the defender’s starting side and distance; vary the dribble entry angle.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
+          "Vary service from ahead or behind the receiver.",
+          "Move the defender to a different shoulder."
         ],
         "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
+          "Start defenders farther away and serve slowly into feet."
         ],
         "coachingPoints": [
-          "Use deception to beat a defender on either side.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
+          "Open the body when possible; use the first touch to threaten either side.",
+          "Accelerate past the defender before shooting."
         ],
         "questions": [
-          "Which side has the defender left open after your feint?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
+          "Which first touch gave you both options?",
+          "How did the defender’s angle affect your move?"
         ],
         "objects": [
           {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
+            "id": "o1",
             "type": "team1",
-            "x": 0.28,
-            "y": 0.76,
+            "x": 0.27,
+            "y": 0.65,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a2",
+            "id": "o2",
             "type": "team1",
-            "x": 0.66,
-            "y": 0.61,
+            "x": 0.07,
+            "y": 0.73,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a3",
+            "id": "o3",
             "type": "team1",
-            "x": 0.25,
-            "y": 0.43,
+            "x": 0.73,
+            "y": 0.65,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d1",
+            "id": "o4",
+            "type": "team1",
+            "x": 0.93,
+            "y": 0.73,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o5",
             "type": "team2",
-            "x": 0.51,
-            "y": 0.46,
-            "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "d2",
-            "type": "team2",
-            "x": 0.75,
+            "x": 0.29,
             "y": 0.4,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "g0",
-            "type": "miniGoal",
-            "x": 0.3,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "g1",
-            "type": "miniGoal",
+            "id": "o6",
+            "type": "team2",
             "x": 0.7,
-            "y": 0.105,
+            "y": 0.4,
+            "size": 32,
             "rotation": 0,
-            "size": 65
+            "fillColor": "#dc2626",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
           },
           {
-            "id": "counter",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
-          },
-          {
-            "id": "ball",
+            "id": "o7",
             "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
+            "x": 0.09,
+            "y": 0.7,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o8",
+            "type": "ball",
+            "x": 0.91,
+            "y": 0.7,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o9",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.1,
+            "size": 18,
             "rotation": 0,
-            "size": 18
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o10",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o11",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o12",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o13",
+            "type": "miniGoal",
+            "x": 0.28,
+            "y": 0.1,
+            "size": 65,
+            "rotation": 0
+          },
+          {
+            "id": "o14",
+            "type": "miniGoal",
+            "x": 0.72,
+            "y": 0.1,
+            "size": 65,
+            "rotation": 0
           }
         ],
         "lines": [
           {
-            "id": "boundary",
+            "id": "l1",
             "points": [
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.12
+                "x": 0.9,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.88
+                "x": 0.9,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.88
+                "x": 0.1,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               }
             ],
             "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l2",
+            "points": [
+              {
+                "x": 0.5,
+                "y": 0.1
+              },
+              {
+                "x": 0.5,
+                "y": 0.9
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
             "lineWidth": 3,
             "lineStyle": "standard"
           }
-        ]
+        ],
+        "id": "u10-tech-34-2"
       },
       {
-        "id": "u10-tech-34-3",
-        "name": "4v4 — 1v1 attacking: Apply",
-        "objective": "Use deception to beat a defender on either side. U10 milestone: Beat either side. Apply the skill independently in a directional game.",
-        "setup": "28 × 36 yard area; 4 blue and 4 red players; four corner cones, two mini goals at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
+        "name": "Wing Channels — Win Your Duel",
+        "objective": "Apply 1v1 moves to create a goal-scoring opportunity in live play.",
+        "setup": "28 × 24 yd field with two four-yard wide channels, one mini goal each end; four blue versus four red.",
         "players": 8,
         "gamePhase": "Attacking",
         "category": "Small-Sided Games",
         "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Blue 2 starts higher and to the right; other blue players occupy the remaining illustrated support positions. Red starts at the illustrated positions, facing the ball.",
-          "Dribble in facing a centrally positioned defender who can protect either route.",
-          "All players become live on delivery or the first forward dribble; play continuously through turnovers."
+          "Blue deep central player starts with a ball, facing upfield; wide players start near touchlines, defenders goal-side.",
+          "Play starts on the carrier’s first touch."
         ],
         "rules": [
-          "Blue attacks two mini goals at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Award a bonus point for a goal following a successful example of the target competency; normal goals still count. Continue through turnovers."
+          "Normal directional scoring; a goal after beating a defender in a wide channel earns two points, other goals one.",
+          "Any player may enter or leave a channel; no mandatory wide pass."
         ],
         "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
+          "After goals, conceding team restarts by dribbling from its end; out restarts with a pass to a teammate checking toward the ball. All live on ball movement.",
+          "Rotate wide and central roles each bout."
         ],
         "progressions": [
-          "Vary the defender’s starting side and distance; vary the dribble entry angle.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
+          "Remove bonus points and assess whether players still recognize 1v1 opportunities.",
+          "Narrow channels."
         ],
         "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
+          "Increase width or add a neutral in central areas."
         ],
         "coachingPoints": [
-          "Use deception to beat a defender on either side.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
+          "Isolate a defender when possible; threaten inside and outside.",
+          "Recognize when to pass instead of forcing a duel."
         ],
         "questions": [
-          "Which side has the defender left open after your feint?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
+          "When was the wide duel worth taking?",
+          "How did your teammate create space for you?"
         ],
         "objects": [
           {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
+            "id": "o1",
             "type": "team1",
-            "x": 0.28,
-            "y": 0.76,
+            "x": 0.48,
+            "y": 0.78,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a2",
+            "id": "o2",
             "type": "team1",
-            "x": 0.66,
-            "y": 0.61,
+            "x": 0.21,
+            "y": 0.58,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a3",
+            "id": "o3",
             "type": "team1",
-            "x": 0.25,
+            "x": 0.78,
+            "y": 0.57,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o4",
+            "type": "team1",
+            "x": 0.52,
+            "y": 0.33,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o5",
+            "type": "team2",
+            "x": 0.33,
             "y": 0.43,
-            "rotation": 0,
-            "fillColor": "#2563eb",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "a4",
-            "type": "team1",
-            "x": 0.72,
-            "y": 0.34,
-            "rotation": 0,
-            "fillColor": "#2563eb",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "d1",
-            "type": "team2",
-            "x": 0.51,
-            "y": 0.46,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d2",
+            "id": "o6",
             "type": "team2",
-            "x": 0.75,
-            "y": 0.4,
-            "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "d3",
-            "type": "team2",
-            "x": 0.36,
-            "y": 0.27,
-            "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "d4",
-            "type": "team2",
-            "x": 0.38,
-            "y": 0.65,
-            "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "g0",
-            "type": "miniGoal",
-            "x": 0.3,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "g1",
-            "type": "miniGoal",
             "x": 0.7,
-            "y": 0.105,
+            "y": 0.42,
+            "size": 32,
             "rotation": 0,
-            "size": 65
+            "fillColor": "#dc2626",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
           },
           {
-            "id": "counter",
+            "id": "o7",
+            "type": "team2",
+            "x": 0.5,
+            "y": 0.58,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#dc2626",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o8",
+            "type": "team2",
+            "x": 0.55,
+            "y": 0.22,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#dc2626",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o9",
+            "type": "ball",
+            "x": 0.48,
+            "y": 0.73,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o10",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o11",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o12",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o13",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o14",
             "type": "miniGoal",
             "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
+            "y": 0.1,
+            "size": 65,
+            "rotation": 0
           },
           {
-            "id": "ball",
-            "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
-            "rotation": 0,
-            "size": 18
+            "id": "o15",
+            "type": "miniGoal",
+            "x": 0.5,
+            "y": 0.9,
+            "size": 65,
+            "rotation": 180
           }
         ],
         "lines": [
           {
-            "id": "boundary",
+            "id": "l1",
             "points": [
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.12
+                "x": 0.9,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.88
+                "x": 0.9,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.88
+                "x": 0.1,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               }
             ],
             "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l2",
+            "points": [
+              {
+                "x": 0.25,
+                "y": 0.1
+              },
+              {
+                "x": 0.25,
+                "y": 0.9
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l3",
+            "points": [
+              {
+                "x": 0.75,
+                "y": 0.1
+              },
+              {
+                "x": 0.75,
+                "y": 0.9
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
             "lineWidth": 3,
             "lineStyle": "standard"
           }
-        ]
+        ],
+        "id": "u10-tech-34-3"
       }
     ]
   },
@@ -20617,601 +21187,685 @@
     "milestone": "Escape pressure",
     "activities": [
       {
-        "id": "u10-tech-35-1",
-        "name": "2v1 — Turning: Develop",
-        "objective": "Turn away from pressure using different foot surfaces. U10 milestone: Escape pressure. Build purposeful execution with manageable pressure.",
-        "setup": "14 × 18 yard area; 2 blue and 1 red players; four corner cones, one mini goal at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
-        "players": 3,
+        "name": "Compass Turns — Four Exit Choices",
+        "objective": "Turn away from a closing defender using an appropriate foot surface.",
+        "setup": "16 × 16 yd square, four exit gates centered on the sides; two blue servers just outside opposite sides, one central blue receiver, one red defender.",
+        "players": 4,
         "gamePhase": "Attacking",
         "category": "Small-Sided Games",
         "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Blue 2 starts higher and to the right; other blue players occupy the remaining illustrated support positions. Red starts at the illustrated positions, facing the ball.",
-          "Blue 1 serves to Blue 2: Receive into feet facing the server with defender behind; choose to turn if space opens. Blue 2 chooses the next action according to pressure.",
-          "Red becomes live after the first controlled touch (or first forward dribble)."
+          "Bottom server passes into central receiver’s feet. Receiver faces server with back toward red, who starts one step goal-side.",
+          "Red becomes live on release. Opposite server stays available for the next repetition."
         ],
         "rules": [
-          "Blue attacks one mini goal at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Observe turn away from pressure using different foot surfaces during each repetition; pause between repetitions for brief feedback."
+          "Receiver scores by turning and carrying through any unblocked gate; may lay off to the serving player and show again once.",
+          "Red scores by winning and carrying through any gate."
         ],
         "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
+          "Reset after exit or out; alternate servers and rotate all four roles after two repetitions."
         ],
         "progressions": [
-          "Vary the defender’s starting side and distance; vary the weight and angle of the starting pass.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
+          "Start red on either shoulder; serve from the opposite side.",
+          "Allow the other server to enter as a passing option."
         ],
         "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
+          "Allow a bigger gap between receiver and red."
         ],
         "coachingPoints": [
-          "Turn away from pressure using different foot surfaces.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
+          "Scan both shoulders; use the foot farthest from pressure.",
+          "Shield before turning if space is closed."
         ],
         "questions": [
-          "Which turn protects the ball and takes you away from pressure?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
+          "Which gate was free?",
+          "When was a layoff better than turning?"
         ],
         "objects": [
           {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
+            "id": "o1",
             "type": "team1",
-            "x": 0.28,
-            "y": 0.76,
+            "x": 0.5,
+            "y": 0.95,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a2",
+            "id": "o2",
             "type": "team1",
-            "x": 0.66,
-            "y": 0.61,
+            "x": 0.5,
+            "y": 0.5,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d1",
+            "id": "o3",
+            "type": "team1",
+            "x": 0.5,
+            "y": 0.05,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o4",
             "type": "team2",
-            "x": 0.66,
-            "y": 0.48,
+            "x": 0.53,
+            "y": 0.37,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "g0",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "counter",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
-          },
-          {
-            "id": "ball",
+            "id": "o5",
             "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
+            "x": 0.5,
+            "y": 0.92,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o6",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.1,
+            "size": 18,
             "rotation": 0,
-            "size": 18
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o7",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o8",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o9",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o10",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.42,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o11",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.58,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o12",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.42,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o13",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.58,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o14",
+            "type": "cone",
+            "x": 0.42,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o15",
+            "type": "cone",
+            "x": 0.58,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o16",
+            "type": "cone",
+            "x": 0.42,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o17",
+            "type": "cone",
+            "x": 0.58,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
           }
         ],
         "lines": [
           {
-            "id": "boundary",
+            "id": "l1",
             "points": [
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.12
+                "x": 0.9,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.88
+                "x": 0.9,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.88
+                "x": 0.1,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               }
             ],
             "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
             "lineWidth": 3,
             "lineStyle": "standard"
           }
-        ]
+        ],
+        "id": "u10-tech-35-1"
       },
       {
-        "id": "u10-tech-35-2",
-        "name": "3v2 — Turning: Challenge",
-        "objective": "Turn away from pressure using different foot surfaces. U10 milestone: Escape pressure. Adapt execution to variable delivery and active opposition.",
-        "setup": "20 × 25 yard area; 3 blue and 2 red players; four corner cones, two mini goals at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
+        "name": "Back-to-Goal Target Box",
+        "objective": "Turn or protect the ball when pressure arrives from behind.",
+        "setup": "18 × 20 yd rectangle with a central receiving box and two far mini goals; three blues (server, target receiver and support), two reds (marker and covering defender).",
         "players": 5,
         "gamePhase": "Attacking",
         "category": "Small-Sided Games",
         "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Blue 2 starts higher and to the right; other blue players occupy the remaining illustrated support positions. Red starts at the illustrated positions, facing the ball.",
-          "Blue 1 serves to Blue 2: Receive into feet facing the server with defender behind; choose to turn if space opens. Blue 2 chooses the next action according to pressure.",
-          "All players become live on delivery or the first forward dribble."
+          "Deep blue serves a ground pass into target’s feet in the box; target faces server with back to goal, marker behind, support positioned side-on wide.",
+          "Both reds and support become live on delivery."
         ],
         "rules": [
-          "Blue attacks two mini goals at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Observe turn away from pressure using different foot surfaces during each repetition; pause between repetitions for brief feedback."
+          "Blue tries to score in either goal; target may turn, lay off or shield until support arrives.",
+          "If red wins, counter across the near line; receiver may leave box once play starts."
         ],
         "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
+          "Reset after goal, counter or out. Cycle roles through server, target, support, marker and cover."
         ],
         "progressions": [
-          "Vary the defender’s starting side and distance; vary the weight and angle of the starting pass.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
+          "Vary marker’s shoulder or serve a firmer pass.",
+          "Allow the target to check away before showing."
         ],
         "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
+          "Increase marker distance; remove covering defender temporarily."
         ],
         "coachingPoints": [
-          "Turn away from pressure using different foot surfaces.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
+          "Read the marker before the pass; protect with legal body position.",
+          "Turn when the defender overcommits; use support when blocked."
         ],
         "questions": [
-          "Which turn protects the ball and takes you away from pressure?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
+          "Could you feel or see which side the defender was on?",
+          "What told you to turn or lay off?"
         ],
         "objects": [
           {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
+            "id": "o1",
             "type": "team1",
-            "x": 0.28,
-            "y": 0.76,
+            "x": 0.48,
+            "y": 0.8,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a2",
+            "id": "o2",
             "type": "team1",
-            "x": 0.66,
-            "y": 0.61,
+            "x": 0.49,
+            "y": 0.52,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a3",
+            "id": "o3",
             "type": "team1",
-            "x": 0.25,
+            "x": 0.76,
+            "y": 0.62,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#2563eb",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o4",
+            "type": "team2",
+            "x": 0.51,
             "y": 0.43,
-            "rotation": 0,
-            "fillColor": "#2563eb",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "d1",
-            "type": "team2",
-            "x": 0.66,
-            "y": 0.48,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d2",
+            "id": "o5",
             "type": "team2",
-            "x": 0.75,
-            "y": 0.4,
+            "x": 0.7,
+            "y": 0.27,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "g0",
+            "id": "o6",
+            "type": "ball",
+            "x": 0.48,
+            "y": 0.75,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o7",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o8",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o9",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o10",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o11",
             "type": "miniGoal",
             "x": 0.3,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
+            "y": 0.1,
+            "size": 65,
+            "rotation": 0
           },
           {
-            "id": "g1",
+            "id": "o12",
             "type": "miniGoal",
             "x": 0.7,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "counter",
-            "type": "miniGoal",
-            "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
-          },
-          {
-            "id": "ball",
-            "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
-            "rotation": 0,
-            "size": 18
+            "y": 0.1,
+            "size": 65,
+            "rotation": 0
           }
         ],
         "lines": [
           {
-            "id": "boundary",
+            "id": "l1",
             "points": [
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.12
+                "x": 0.9,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.88
+                "x": 0.9,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.88
+                "x": 0.1,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               }
             ],
             "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l2",
+            "points": [
+              {
+                "x": 0.34,
+                "y": 0.39
+              },
+              {
+                "x": 0.65,
+                "y": 0.39
+              },
+              {
+                "x": 0.65,
+                "y": 0.64
+              },
+              {
+                "x": 0.34,
+                "y": 0.64
+              },
+              {
+                "x": 0.34,
+                "y": 0.39
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
             "lineWidth": 3,
             "lineStyle": "standard"
           }
-        ]
+        ],
+        "id": "u10-tech-35-2"
       },
       {
-        "id": "u10-tech-35-3",
-        "name": "4v4 — Turning: Apply",
-        "objective": "Turn away from pressure using different foot surfaces. U10 milestone: Escape pressure. Apply the skill independently in a directional game.",
-        "setup": "28 × 36 yard area; 4 blue and 4 red players; four corner cones, two mini goals at the top and one counter goal at the bottom. Use the illustrated starting positions and spare balls outside. Duplicate fields for larger groups.",
+        "name": "Three-Zone Target Game — Turn to Connect",
+        "objective": "Recognize opportunities to turn away from pressure and play forward.",
+        "setup": "26 × 18 yd rectangle split into two end zones and a central zone. Three blue and three red central players; one yellow target at each end.",
         "players": 8,
         "gamePhase": "Attacking",
-        "category": "Small-Sided Games",
+        "category": "Game-Realistic Positional Activity",
         "startingConditions": [
-          "Blue 1 starts with the ball at the lower end, facing the attacking end. Blue 2 starts higher and to the right; other blue players occupy the remaining illustrated support positions. Red starts at the illustrated positions, facing the ball.",
-          "Blue 1 serves to Blue 2: Receive into feet facing the server with defender behind; choose to turn if space opens. Blue 2 chooses the next action according to pressure.",
-          "All players become live on delivery or the first forward dribble; play continuously through turnovers."
+          "Bottom target starts with ball and passes to a blue central player checking toward the ball, initially facing the target with a red nearby.",
+          "Central players live on release; targets stay in their zones."
         ],
         "rules": [
-          "Blue attacks two mini goals at the top; red counters into the bottom mini goal on a regain. One point per goal.",
-          "No mandatory touch count or predetermined solution; play until goal or ball out.",
-          "Award a bonus point for a goal following a successful example of the target competency; normal goals still count. Continue through turnovers."
+          "Score by connecting one end target to the other while retaining possession. After scoring, reverse direction.",
+          "On regain, reds can attack either target first, then the opposite; no compulsory turn or touch limit."
         ],
         "restartAndRotation": [
-          "After a goal or ball out, reset players and ball to the shown starting positions and repeat the specified entry.",
-          "Rotate starting roles every repetition; swap attacking and defending roles after three repetitions so everyone practices the target competency."
+          "After out, nearest target serves a ground pass to non-offending team; receiver moves toward delivery and adjusts body shape.",
+          "Rotate targets with central players every two minutes."
         ],
         "progressions": [
-          "Vary the defender’s starting side and distance; vary the weight and angle of the starting pass.",
-          "Reduce time and space or introduce an additional recovering defender once players consistently solve the initial problem.",
-          "Challenge players to identify the next action before contact and use either foot when appropriate."
+          "Allow one defender to press an end target after a pass.",
+          "Reduce central space."
         ],
         "regressions": [
-          "Increase space and start defenders farther away; allow a controlled first action before pressure.",
-          "Use a slower and more predictable delivery or entry, while retaining a choice of solutions."
+          "Use 3v2 centrally or widen the area."
         ],
         "coachingPoints": [
-          "Turn away from pressure using different foot surfaces.",
-          "Observe the defender, available space and next action before choosing the technique.",
-          "Use the appropriate foot or safe receiving surface; adapt touch distance and timing to pressure.",
-          "Reinforce a useful decision even when execution is imperfect."
+          "Check both shoulders before receiving; turn into the open lane.",
+          "Use a bounce pass when turning would expose the ball."
         ],
         "questions": [
-          "Which turn protects the ball and takes you away from pressure?",
-          "What changed when the defender moved?",
-          "How did your first action help your next one?"
+          "What made a turn possible?",
+          "When did playing back help you go forward?"
         ],
         "objects": [
           {
-            "id": "c0",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c1",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.12,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c2",
-            "type": "cone",
-            "x": 0.88,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "c3",
-            "type": "cone",
-            "x": 0.12,
-            "y": 0.88,
-            "rotation": 0,
-            "fillColor": "#f97316",
-            "size": 18
-          },
-          {
-            "id": "a1",
+            "id": "o1",
             "type": "team1",
-            "x": 0.28,
-            "y": 0.76,
+            "x": 0.33,
+            "y": 0.64,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a2",
+            "id": "o2",
             "type": "team1",
-            "x": 0.66,
-            "y": 0.61,
+            "x": 0.69,
+            "y": 0.51,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "a3",
+            "id": "o3",
             "type": "team1",
-            "x": 0.25,
-            "y": 0.43,
-            "rotation": 0,
-            "fillColor": "#2563eb",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "a4",
-            "type": "team1",
-            "x": 0.72,
+            "x": 0.42,
             "y": 0.34,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#2563eb",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d1",
+            "id": "o4",
             "type": "team2",
-            "x": 0.66,
-            "y": 0.48,
+            "x": 0.4,
+            "y": 0.55,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d2",
+            "id": "o5",
             "type": "team2",
-            "x": 0.75,
-            "y": 0.4,
+            "x": 0.61,
+            "y": 0.36,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d3",
+            "id": "o6",
             "type": "team2",
-            "x": 0.36,
-            "y": 0.27,
+            "x": 0.68,
+            "y": 0.69,
+            "size": 32,
             "rotation": 0,
             "fillColor": "#dc2626",
             "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
+            "playerShape": "circle"
           },
           {
-            "id": "d4",
-            "type": "team2",
-            "x": 0.38,
-            "y": 0.65,
-            "rotation": 0,
-            "fillColor": "#dc2626",
-            "playerDisplayModeOverride": "none",
-            "playerShape": "circle",
-            "size": 32
-          },
-          {
-            "id": "g0",
-            "type": "miniGoal",
-            "x": 0.3,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "g1",
-            "type": "miniGoal",
-            "x": 0.7,
-            "y": 0.105,
-            "rotation": 0,
-            "size": 65
-          },
-          {
-            "id": "counter",
-            "type": "miniGoal",
+            "id": "o7",
+            "type": "team1",
             "x": 0.5,
-            "y": 0.895,
-            "rotation": 180,
-            "size": 65
+            "y": 0.17,
+            "size": 32,
+            "rotation": 0,
+            "fillColor": "#eab308",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
           },
           {
-            "id": "ball",
-            "type": "ball",
-            "x": 0.31500000000000006,
-            "y": 0.725,
+            "id": "o8",
+            "type": "team1",
+            "x": 0.5,
+            "y": 0.83,
+            "size": 32,
             "rotation": 0,
-            "size": 18
+            "fillColor": "#eab308",
+            "playerDisplayModeOverride": "none",
+            "playerShape": "circle"
+          },
+          {
+            "id": "o9",
+            "type": "ball",
+            "x": 0.5,
+            "y": 0.78,
+            "size": 18,
+            "rotation": 0
+          },
+          {
+            "id": "o10",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o11",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.1,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o12",
+            "type": "cone",
+            "x": 0.9,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
+          },
+          {
+            "id": "o13",
+            "type": "cone",
+            "x": 0.1,
+            "y": 0.9,
+            "size": 18,
+            "rotation": 0,
+            "fillColor": "#f97316"
           }
         ],
         "lines": [
           {
-            "id": "boundary",
+            "id": "l1",
             "points": [
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.12
+                "x": 0.9,
+                "y": 0.1
               },
               {
-                "x": 0.88,
-                "y": 0.88
+                "x": 0.9,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.88
+                "x": 0.1,
+                "y": 0.9
               },
               {
-                "x": 0.12,
-                "y": 0.12
+                "x": 0.1,
+                "y": 0.1
               }
             ],
             "color": "#ffffff",
+            "dashed": false,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l2",
+            "points": [
+              {
+                "x": 0.1,
+                "y": 0.26
+              },
+              {
+                "x": 0.9,
+                "y": 0.26
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
+            "lineWidth": 3,
+            "lineStyle": "standard"
+          },
+          {
+            "id": "l3",
+            "points": [
+              {
+                "x": 0.1,
+                "y": 0.74
+              },
+              {
+                "x": 0.9,
+                "y": 0.74
+              }
+            ],
+            "color": "#fde047",
+            "dashed": true,
+            "arrow": false,
             "lineWidth": 3,
             "lineStyle": "standard"
           }
-        ]
+        ],
+        "id": "u10-tech-35-3"
       }
     ]
   }
