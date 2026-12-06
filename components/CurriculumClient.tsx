@@ -20,11 +20,12 @@ function TabButtons({ items, selected, onSelect, label }: { items: string[]; sel
 function ReferenceTable({ headers, rows, expandable = [] }: { headers: string[]; rows: string[][]; expandable?: CurriculumActivityGroup[] }) {
   // Only one competency opens at a time, keeping the matrix compact and limiting preview rendering.
   const [expanded, setExpanded] = useState<string | null>(null);
-  const groupFor = (r: string[]) => r[1] === "Game intelligence" ? expandable.find(g => g.competency === r[0] && g.milestone === r[2]) : undefined;
-  const caret = (r: string[]) => groupFor(r) && <button type="button" aria-label={`${expanded === r[0] ? "Collapse" : "Expand"} ${r[0]} activities`} aria-expanded={expanded === r[0]} onClick={() => setExpanded(v => v === r[0] ? null : r[0])} className="mr-1 inline-flex h-5 w-4 shrink-0 items-center justify-center align-middle rounded-md text-[#0d2140] hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0d2140]"><span aria-hidden="true" className="inline-block text-sm leading-none">{expanded === r[0] ? "▼" : "▶"}</span></button>;
+  const groupFor = (r: string[]) => expandable.find(g => g.competency === r[0] && g.milestone === r[2] && ((g.domain ?? "Game intelligence") === r[1] || (g.age === "U9" && r[0] === "Combination play" && r[1] === "Technical")));
+  const rowKey = (r: string[]) => JSON.stringify(r.slice(0, 3));
+  const caret = (r: string[]) => groupFor(r) && <button type="button" aria-label={`${expanded === rowKey(r) ? "Collapse" : "Expand"} ${r[0]} activities`} aria-expanded={expanded === rowKey(r)} onClick={() => setExpanded(v => v === rowKey(r) ? null : rowKey(r))} className="mr-1 inline-flex h-5 w-4 shrink-0 items-center justify-center align-middle rounded-md text-[#0d2140] hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0d2140]"><span aria-hidden="true" className="inline-block text-sm leading-none">{expanded === rowKey(r) ? "▼" : "▶"}</span></button>;
   const activityPanel = (r: string[]) => {
     const group = groupFor(r);
-    return group && expanded === r[0] ? <CurriculumActivities activities={group.activities} competency={group.competency}/> : null;
+    return group && expanded === rowKey(r) ? <CurriculumActivities activities={group.activities} competency={group.competency}/> : null;
   };
   const hasDomain = headers[1] === "Domain";
   return <>
@@ -41,14 +42,14 @@ function ReferenceTable({ headers, rows, expandable = [] }: { headers: string[];
             <dd className="mt-0.5 text-slate-700">{c}</dd>
           </div>)}
         </dl>
-        {expanded === r[0] && groupFor(r) && <div className="mt-3">{activityPanel(r)}</div>}
+        {expanded === rowKey(r) && groupFor(r) && <div className="mt-3">{activityPanel(r)}</div>}
       </li>)}
     </ul>
     {/* Desktop and larger tablets: retain the original comparison grid. */}
     <div className="hidden w-full min-w-0 overflow-x-auto rounded-lg border border-slate-200 lg:block">
       <table className="w-full border-collapse text-left text-sm [overflow-wrap:break-word]">
         <thead className="bg-[#0d2140] text-white"><tr>{headers.map(h => <th key={h} scope="col" className="px-3 py-3 font-semibold">{h}</th>)}</tr></thead>
-        <tbody>{rows.map((r,i) => <Fragment key={i}><tr className="border-t border-slate-200 odd:bg-white even:bg-slate-50">{r.map((c,j) => <td key={j} className="px-3 py-3 align-top text-slate-700">{j === 0 && caret(r)}{c}</td>)}</tr>{expanded === r[0] && groupFor(r) && <tr className="border-t border-slate-200"><td colSpan={headers.length} className="p-0">{activityPanel(r)}</td></tr>}</Fragment>)}</tbody>
+        <tbody>{rows.map((r,i) => <Fragment key={i}><tr className="border-t border-slate-200 odd:bg-white even:bg-slate-50">{r.map((c,j) => <td key={j} className="px-3 py-3 align-top text-slate-700">{j === 0 && caret(r)}{c}</td>)}</tr>{expanded === rowKey(r) && groupFor(r) && <tr className="border-t border-slate-200"><td colSpan={headers.length} className="p-0">{activityPanel(r)}</td></tr>}</Fragment>)}</tbody>
       </table>
     </div>
   </>;
@@ -121,7 +122,7 @@ export default function CurriculumClient() {
   const ageIndex = data.ages.indexOf(age);
   const area = data.areas.find(a => a.name === areaName) ?? data.areas[0];
   const level = levels[levelIndex];
-  const expandable = curriculumActivityGroups.filter(g => g.age === age && g.proficiency === level.name && g.area === areaName);
+  const expandable = curriculumActivityGroups.filter(g => g.age === age && g.proficiency === level.name && (age === "U9" || g.area === areaName));
   const progression = data.progression[ageIndex];
   const intelligence = data.intelligenceProgression[ageIndex];
   const ageKey = age as keyof typeof data.technicalPages;
