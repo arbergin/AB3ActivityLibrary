@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
+import CurriculumActivities from "@/components/CurriculumActivities";
+import { curriculumActivityGroups, type CurriculumActivity } from "@/lib/curriculumActivities";
 import data from "@/lib/curriculumData.json";
 
 const levels = [
@@ -15,14 +17,17 @@ function TabButtons({ items, selected, onSelect, label }: { items: string[]; sel
   </div>;
 }
 
-function ReferenceTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
+function ReferenceTable({ headers, rows, expandable }: { headers: string[]; rows: string[][]; expandable?: { competency: string; milestone: string; activities: CurriculumActivity[] } }) {
+  const [expanded, setExpanded] = useState(false);
+  const canExpand = (r: string[]) => expandable && r[0] === expandable.competency && r[2] === expandable.milestone;
+  const caret = (r: string[]) => canExpand(r) && <button type="button" aria-label={`${expanded ? "Collapse" : "Expand"} ${r[0]} activities`} aria-expanded={expanded} onClick={() => setExpanded(v => !v)} className="ml-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-[#0d2140] hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0d2140]"><svg aria-hidden="true" viewBox="0 0 20 20" className={`h-5 w-5 transition-transform ${expanded ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2"><path d="m5 7 5 5 5-5" strokeLinecap="round" strokeLinejoin="round"/></svg></button>;
   const hasDomain = headers[1] === "Domain";
   return <>
     {/* Phones and smaller tablets: preserve every value without narrow columns. */}
     <ul className="m-0 grid min-w-0 list-none gap-3 p-0 lg:hidden" aria-label={headers[0]}>
       {rows.map((r, i) => <li key={i} className="min-w-0 rounded-lg border border-slate-200 bg-white p-3 text-sm leading-relaxed [overflow-wrap:break-word]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-slate-200 pb-2">
-          <h3 className="min-w-0 text-base font-bold text-[#0d2140]">{r[0]}</h3>
+          <h3 className="min-w-0 text-base font-bold text-[#0d2140]">{r[0]}{caret(r)}</h3>
           {hasDomain && <span className="text-xs font-medium text-slate-600"><span className="sr-only">Domain: </span>{r[1]}</span>}
         </div>
         <dl className="mt-2 space-y-2">
@@ -31,13 +36,14 @@ function ReferenceTable({ headers, rows }: { headers: string[]; rows: string[][]
             <dd className="mt-0.5 text-slate-700">{c}</dd>
           </div>)}
         </dl>
+        {expanded && canExpand(r) && expandable && <div className="mt-3"><CurriculumActivities activities={expandable.activities}/></div>}
       </li>)}
     </ul>
     {/* Desktop and larger tablets: retain the original comparison grid. */}
     <div className="hidden w-full min-w-0 overflow-x-auto rounded-lg border border-slate-200 lg:block">
       <table className="w-full border-collapse text-left text-sm [overflow-wrap:break-word]">
         <thead className="bg-[#0d2140] text-white"><tr>{headers.map(h => <th key={h} scope="col" className="px-3 py-3 font-semibold">{h}</th>)}</tr></thead>
-        <tbody>{rows.map((r,i) => <tr key={i} className="border-t border-slate-200 odd:bg-white even:bg-slate-50">{r.map((c,j) => <td key={j} className="px-3 py-3 align-top text-slate-700">{c}</td>)}</tr>)}</tbody>
+        <tbody>{rows.map((r,i) => <Fragment key={i}><tr className="border-t border-slate-200 odd:bg-white even:bg-slate-50">{r.map((c,j) => <td key={j} className="px-3 py-3 align-top text-slate-700">{c}{j === 0 && caret(r)}</td>)}</tr>{expanded && canExpand(r) && expandable && <tr className="border-t border-slate-200"><td colSpan={headers.length} className="p-0"><CurriculumActivities activities={expandable.activities}/></td></tr>}</Fragment>)}</tbody>
       </table>
     </div>
   </>;
@@ -91,6 +97,7 @@ export default function CurriculumClient() {
   const ageIndex = data.ages.indexOf(age);
   const area = data.areas.find(a => a.name === areaName) ?? data.areas[0];
   const level = levels[levelIndex];
+  const expandable = curriculumActivityGroups.find(g => g.age === age && g.proficiency === level.name && g.area === areaName);
   const progression = data.progression[ageIndex];
   const intelligence = data.intelligenceProgression[ageIndex];
   const ageKey = age as keyof typeof data.technicalPages;
@@ -122,7 +129,7 @@ export default function CurriculumClient() {
       <TabButtons items={data.areas.map(a => a.name)} selected={areaName} onSelect={setAreaName} label="Competency area" />
       <h2 className="mb-2 mt-5 text-xl font-bold">{age} · {level.name} · {area.name}</h2>
       <p className="mb-4 text-sm text-slate-600">{age === "U13" ? "Incoming U13 expectations grouped by competency; the source does not define a separate U13 matrix." : "Age-group milestones from the development framework. Proficiency changes the expected execution or decision context, not the underlying age target."}</p>
-      <ReferenceTable headers={age === "U13" ? ["Incoming U13 competency", "Domain", "Proficiency evidence"] : ["Competency", "Domain", "Age milestone", "Proficiency evidence"]} rows={matrixRows} />
+      <ReferenceTable key={`${age}-${level.name}-${areaName}`} expandable={expandable} headers={age === "U13" ? ["Incoming U13 competency", "Domain", "Proficiency evidence"] : ["Competency", "Domain", "Age milestone", "Proficiency evidence"]} rows={matrixRows} />
       {areaName === "Receiving" && <details className="mt-4 rounded-lg border border-slate-200 p-3"><summary className="cursor-pointer font-semibold">Receiving pressure cues and assessment evidence</summary><div className="mt-3 space-y-4"><ReferenceTable headers={["Pressure cue","Possible response"]} rows={data.pressureCues}/><ReferenceTable headers={["Observation","Evidence of success"]} rows={data.receivingEvidence}/><p className="text-sm text-slate-600">These are possible solutions, not automatic rules. Heading is separate and subject to applicable age-specific rules.</p></div></details>}
       {areaName === "Game Intelligence" && <details className="mt-4 rounded-lg border border-slate-200 p-3"><summary className="cursor-pointer font-semibold">Visual cues and decisions</summary><div className="mt-3"><ReferenceTable headers={["What the player sees","Potential decision","Introduce"]} rows={data.visualCues.filter(r => Number(r[2].slice(1)) <= Number(age.slice(1)))}/></div></details>}
     </section>

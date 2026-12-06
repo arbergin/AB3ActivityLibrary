@@ -954,6 +954,7 @@ type ActivityCreatorProps = {
   initialActivity?: Activity;
   // Initial state for unsaved screenshot activities; not an existing DB record.
   draftActivity?: Activity;
+  draftKind?: "screenshot" | "curriculum";
 };
 
 type NormalizedCreatorState = {
@@ -1605,6 +1606,7 @@ function getInitialFrames(
 export default function ActivityCreator({
   initialActivity,
   draftActivity,
+  draftKind = "screenshot",
 }: ActivityCreatorProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -1652,7 +1654,7 @@ export default function ActivityCreator({
   useEffect(() => {
     try {
       const stored = window.sessionStorage.getItem(TRACE_REFERENCE_KEY);
-      if (!stored || !draftActivity) return;
+      if (!stored || !draftActivity || draftKind !== "screenshot") return;
       const decoded = JSON.parse(stored) as TraceReference;
       if (typeof decoded.image === "string" && decoded.image.startsWith("data:image/")) {
         setTraceReference(decoded);
@@ -1660,7 +1662,7 @@ export default function ActivityCreator({
         if (!draftActivity.creatorState) setSelectedPitchBackground("greenBlank");
       }
     } catch { /* Corrupt or unavailable session reference. */ }
-  }, [draftActivity]);
+  }, [draftActivity, draftKind]);
 
   function updateTraceReference(updater: (current: TraceReference) => TraceReference) {
     setTraceReference(current => {
@@ -2915,7 +2917,7 @@ export default function ActivityCreator({
 
   function handleActivitySaved(savedActivity: Activity) {
     savedCreatorStateSnapshotRef.current = serializedCreatorState;
-    if (draftActivity) {
+    if (draftActivity && draftKind === "screenshot") {
       // A successfully saved screenshot draft is no longer needed.
       window.sessionStorage.removeItem(SCREENSHOT_DRAFT_KEY);
       window.sessionStorage.removeItem(TRACE_REFERENCE_KEY);
