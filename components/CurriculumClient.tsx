@@ -20,7 +20,7 @@ function TabButtons({ items, selected, onSelect, label }: { items: string[]; sel
 function ReferenceTable({ headers, rows, expandable = [] }: { headers: string[]; rows: string[][]; expandable?: CurriculumActivityGroup[] }) {
   // Only one competency opens at a time, keeping the matrix compact and limiting preview rendering.
   const [expanded, setExpanded] = useState<string | null>(null);
-  const groupFor = (r: string[]) => expandable.find(g => g.competency === r[0] && ((g.milestone === r[2] && (g.domain ?? "Game intelligence") === r[1]) || (["U8", "U9", "U10", "U11"].includes(g.age) && r[0] === "Combination play" && r[1] === "Technical")));
+  const groupFor = (r: string[]) => expandable.find(g => g.competency === r[0] && ((g.milestone === r[2] && (g.domain ?? "Game intelligence") === r[1]) || (["U8", "U9", "U10", "U11", "U12"].includes(g.age) && r[0] === "Combination play" && r[1] === "Technical")));
   const rowKey = (r: string[]) => JSON.stringify(r.slice(0, 3));
   const caret = (r: string[]) => groupFor(r) && <button type="button" aria-label={`${expanded === rowKey(r) ? "Collapse" : "Expand"} ${r[0]} activities`} aria-expanded={expanded === rowKey(r)} onClick={() => setExpanded(v => v === rowKey(r) ? null : rowKey(r))} className="mr-1 inline-flex h-5 w-4 shrink-0 items-center justify-center align-middle rounded-md text-[#0d2140] hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0d2140]"><span aria-hidden="true" className="inline-block text-sm leading-none">{expanded === rowKey(r) ? "▼" : "▶"}</span></button>;
   const activityPanel = (r: string[]) => {
@@ -122,7 +122,7 @@ export default function CurriculumClient() {
   const ageIndex = data.ages.indexOf(age);
   const area = data.areas.find(a => a.name === areaName) ?? data.areas[0];
   const level = levels[levelIndex];
-  const expandable = curriculumActivityGroups.filter(g => g.age === age && g.proficiency === level.name && (["U8", "U9", "U10", "U11"].includes(age) || g.area === areaName));
+  const expandable = curriculumActivityGroups.filter(g => g.age === age && g.proficiency === level.name && (["U8", "U9", "U10", "U11", "U12"].includes(age) || g.area === areaName));
   const progression = data.progression[ageIndex];
   const intelligence = data.intelligenceProgression[ageIndex];
   const ageKey = age as keyof typeof data.technicalPages;

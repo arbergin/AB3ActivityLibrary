@@ -49,3 +49,6 @@ Added 105 technical templates in `lib/curriculumU10Technical.json` (35 competenc
 
 ## U11 Intermediate expansion
 150 templates across 50 unique competencies, shared across all eight tabs. The technical Combination play row shares the third-player Game Intelligence templates. Activities use stage-based reusable layouts, U11-specific cues, receiving conditions and progressions. Existing U8–U10 content is unchanged. U12/U13 and other proficiency levels are unchanged.
+
+### U12 Intermediate expansion
+150 templates in `lib/curriculumU12Intermediate.json`, mapped to 50 unique competencies across all eight tabs. Templates use the existing editable diagram schema and Develop / Challenge / Apply progression, with U12 emphasis on game-speed execution, anticipation and manipulating pressure. Overlapping rows share templates. Existing U8–U11 activities are unchanged. U13 and other proficiency levels are not expanded.
