@@ -46,3 +46,6 @@ Added 105 technical templates in `lib/curriculumU10Technical.json` (35 competenc
 ## U8 Intermediate expansion
 
 150 templates across 50 unique competency groups in `lib/curriculumU8Intermediate.json`. Combination play is shared between the technical and game-intelligence rows. Chest control is not a required U8 milestone; its activities focus on safe low-ball control. Thigh exposure is optional. Diagrams use reusable starting layouts. U9 and U10 templates are unchanged.
+
+## U11 Intermediate expansion
+150 templates across 50 unique competencies, shared across all eight tabs. The technical Combination play row shares the third-player Game Intelligence templates. Activities use stage-based reusable layouts, U11-specific cues, receiving conditions and progressions. Existing U8–U10 content is unchanged. U12/U13 and other proficiency levels are unchanged.
