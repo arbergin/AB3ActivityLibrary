@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import CurriculumActivities from "@/components/CurriculumActivities";
 import { curriculumActivityGroups, type CurriculumActivity } from "@/lib/curriculumActivities";
 import data from "@/lib/curriculumData.json";
@@ -20,14 +20,14 @@ function TabButtons({ items, selected, onSelect, label }: { items: string[]; sel
 function ReferenceTable({ headers, rows, expandable }: { headers: string[]; rows: string[][]; expandable?: { competency: string; milestone: string; activities: CurriculumActivity[] } }) {
   const [expanded, setExpanded] = useState(false);
   const canExpand = (r: string[]) => expandable && r[0] === expandable.competency && r[2] === expandable.milestone;
-  const caret = (r: string[]) => canExpand(r) && <button type="button" aria-label={`${expanded ? "Collapse" : "Expand"} ${r[0]} activities`} aria-expanded={expanded} onClick={() => setExpanded(v => !v)} className="ml-1 inline-flex h-6 w-6 shrink-0 items-center justify-center align-middle rounded-md text-[#0d2140] hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0d2140]"><span aria-hidden="true" className="inline-block text-sm leading-none">{expanded ? "▼" : "▶"}</span></button>;
+  const caret = (r: string[]) => canExpand(r) && <button type="button" aria-label={`${expanded ? "Collapse" : "Expand"} ${r[0]} activities`} aria-expanded={expanded} onClick={() => setExpanded(v => !v)} className="mr-1 inline-flex h-5 w-4 shrink-0 items-center justify-center align-middle rounded-md text-[#0d2140] hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0d2140]"><span aria-hidden="true" className="inline-block text-sm leading-none">{expanded ? "▼" : "▶"}</span></button>;
   const hasDomain = headers[1] === "Domain";
   return <>
     {/* Phones and smaller tablets: preserve every value without narrow columns. */}
     <ul className="m-0 grid min-w-0 list-none gap-3 p-0 lg:hidden" aria-label={headers[0]}>
       {rows.map((r, i) => <li key={i} className="min-w-0 rounded-lg border border-slate-200 bg-white p-3 text-sm leading-relaxed [overflow-wrap:break-word]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-slate-200 pb-2">
-          <h3 className="min-w-0 text-base font-bold text-[#0d2140]">{r[0]}{caret(r)}</h3>
+          <h3 className="min-w-0 text-base font-bold text-[#0d2140]">{caret(r)}{r[0]}</h3>
           {hasDomain && <span className="text-xs font-medium text-slate-600"><span className="sr-only">Domain: </span>{r[1]}</span>}
         </div>
         <dl className="mt-2 space-y-2">
@@ -43,7 +43,7 @@ function ReferenceTable({ headers, rows, expandable }: { headers: string[]; rows
     <div className="hidden w-full min-w-0 overflow-x-auto rounded-lg border border-slate-200 lg:block">
       <table className="w-full border-collapse text-left text-sm [overflow-wrap:break-word]">
         <thead className="bg-[#0d2140] text-white"><tr>{headers.map(h => <th key={h} scope="col" className="px-3 py-3 font-semibold">{h}</th>)}</tr></thead>
-        <tbody>{rows.map((r,i) => <Fragment key={i}><tr className="border-t border-slate-200 odd:bg-white even:bg-slate-50">{r.map((c,j) => <td key={j} className="px-3 py-3 align-top text-slate-700">{c}{j === 0 && caret(r)}</td>)}</tr>{expanded && canExpand(r) && expandable && <tr className="border-t border-slate-200"><td colSpan={headers.length} className="p-0"><CurriculumActivities activities={expandable.activities}/></td></tr>}</Fragment>)}</tbody>
+        <tbody>{rows.map((r,i) => <Fragment key={i}><tr className="border-t border-slate-200 odd:bg-white even:bg-slate-50">{r.map((c,j) => <td key={j} className="px-3 py-3 align-top text-slate-700">{j === 0 && caret(r)}{c}</td>)}</tr>{expanded && canExpand(r) && expandable && <tr className="border-t border-slate-200"><td colSpan={headers.length} className="p-0"><CurriculumActivities activities={expandable.activities}/></td></tr>}</Fragment>)}</tbody>
       </table>
     </div>
   </>;
@@ -94,6 +94,25 @@ export default function CurriculumClient() {
   const [age, setAge] = useState("U8");
   const [levelIndex, setLevelIndex] = useState(1);
   const [areaName, setAreaName] = useState("Dribbling");
+  const [selectionLoaded, setSelectionLoaded] = useState(false);
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem("ab3.curriculum.selection.v1");
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (data.ages.includes(saved.age)) setAge(saved.age);
+        if (Number.isInteger(saved.levelIndex) && saved.levelIndex >= 0 && saved.levelIndex < levels.length) setLevelIndex(saved.levelIndex);
+        if (data.areas.some(a => a.name === saved.areaName)) setAreaName(saved.areaName);
+      }
+    } catch { /* Storage may be unavailable; retain defaults. */ }
+    setSelectionLoaded(true);
+  }, []);
+  useEffect(() => {
+    if (!selectionLoaded) return;
+    try {
+      window.sessionStorage.setItem("ab3.curriculum.selection.v1", JSON.stringify({ age, levelIndex, areaName }));
+    } catch { /* Selection still works without storage. */ }
+  }, [selectionLoaded, age, levelIndex, areaName]);
   const ageIndex = data.ages.indexOf(age);
   const area = data.areas.find(a => a.name === areaName) ?? data.areas[0];
   const level = levels[levelIndex];
