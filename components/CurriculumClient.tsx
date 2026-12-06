@@ -101,11 +101,19 @@ export default function CurriculumClient() {
       <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">Age group</h2>
       <TabButtons items={data.ages} selected={age} onSelect={setAge} label="Age group" />
       <div className="mt-4 rounded-lg bg-slate-50 p-4">
-        <h2 className="text-xl font-normal">
-          <span className="font-bold">{age} — {progression[1]}:</span>{" "}
-          <span className="font-normal text-slate-700">{progression[2]}</span>
-        </h2>
-        <p className="mt-1 text-sm text-slate-700"><strong>Game intelligence:</strong> {intelligence[2]} · {intelligence[3]}</p>
+        <div className="flex items-start gap-2 text-xl">
+          <span className="shrink-0 whitespace-nowrap font-bold">{age} —</span>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-xl font-normal">
+              <span className="font-bold">{progression[1]}:</span>{" "}
+              <span className="font-normal text-slate-700">{progression[2]}</span>
+            </h2>
+            <p className="mt-1 text-xl font-normal">
+              <span className="font-bold">Game Intelligence:</span>{" "}
+              <span className="font-normal text-slate-700">{intelligence[2]} · {intelligence[3]}</span>
+            </p>
+          </div>
+        </div>
       </div>
       <h2 className="mb-2 mt-5 text-xs font-bold uppercase tracking-wide text-slate-500">Proficiency level</h2>
       <div role="group" aria-label="Proficiency level" className="grid grid-cols-3 gap-2 sm:gap-4">{levels.map((l,i) => <button key={l.name} type="button" aria-pressed={i === levelIndex} onClick={() => setLevelIndex(i)} className={`rounded-lg px-1 py-3 text-xs font-bold transition sm:text-sm ${i === levelIndex ? "bg-[#0d2140] text-white" : "bg-slate-100 text-[#0d2140] hover:bg-slate-200"}`}>{l.name}</button>)}</div>
