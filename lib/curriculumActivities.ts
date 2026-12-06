@@ -1,7 +1,10 @@
 import type { Activity, ActivityCreatorObject, ActivityCreatorLine, ActivityCreatorStateV3 } from "@/types/activity";
 
+import u10GameIntelligenceGroups from "./curriculumU10GameIntelligence.json";
+
 export type CurriculumActivity = {
   id: string; name: string; objective: string; setup: string; players: number;
+  gamePhase?: string; category?: string;
   startingConditions: string[]; rules: string[]; restartAndRotation: string[]; progressions: string[]; regressions: string[]; coachingPoints: string[]; questions: string[];
   objects: ActivityCreatorObject[]; lines: ActivityCreatorLine[];
 };
@@ -71,7 +74,9 @@ export const numericalAdvantagesActivities: CurriculumActivity[] = [
   }
 ];
 
-export const curriculumActivityGroups = [{ age: "U10", proficiency: "Intermediate", area: "Game Intelligence", competency: "Numerical advantages", milestone: "Exploit 2v1 / 3v2", activities: numericalAdvantagesActivities }];
+export type CurriculumActivityGroup = { age: string; proficiency: string; area: string; competency: string; milestone: string; activities: CurriculumActivity[] };
+
+export const curriculumActivityGroups: CurriculumActivityGroup[] = [{ age: "U10", proficiency: "Intermediate", area: "Game Intelligence", competency: "Numerical advantages", milestone: "Exploit 2v1 / 3v2", activities: numericalAdvantagesActivities }, ...(u10GameIntelligenceGroups as CurriculumActivityGroup[])];
 
 export const activityDetailSections = (template: CurriculumActivity): { title: string; items: string[] }[] => [
   {title:"Starting the Activity",items:template.startingConditions}, {title:"Rules",items:template.rules}, {title:"Restart and Rotation",items:template.restartAndRotation}, {title:"Progressions",items:template.progressions}, {title:"Regressions",items:template.regressions}, {title:"Coaching Points",items:template.coachingPoints}, {title:"Guided Discovery",items:template.questions}
@@ -90,5 +95,5 @@ export function createCurriculumDraft(template: CurriculumActivity, previewOnly 
     settings:{playerDisplayMode:"none",team1DefaultColor:color(37/255,99/255,235/255),team2DefaultColor:color(220/255,38/255,38/255),team1DefaultShape:"circle",team2DefaultShape:"circle",playerTextDefaultColor:color(1,1,1),coneDefaultColor:color(249/255,115/255,22/255),playerDefaultSize:32,coneDefaultSize:18,logoSize:74,lineDefaultWidth:4},
     frames:[{id:frameId,name:"Tab 1",durationMs:1000,objects,lines}],objects,lines
   };
-  return {id:uid(),activityName:template.name,fieldLocation:"",gamePhase:"Attacking",category:"Small-Sided Games",positionsInvolved:"",numberOfPlayers:template.players,activityDetails:[`**Objective**\n${template.objective}`,`**Organization and Setup**\n${template.setup}`,...activityDetailSections(template).map(s=>`**${s.title}**\n${s.items.map(i=>`- ${i}`).join("\n")}`)].join("\n\n"),createdBy:"",hidden:false,visibility:"private",activitySource:"create",creatorState};
+  return {id:uid(),activityName:template.name,fieldLocation:"",gamePhase:template.gamePhase ?? "Attacking",category:template.category ?? "Small-Sided Games",positionsInvolved:"",numberOfPlayers:template.players,activityDetails:[`**Objective**\n${template.objective}`,`**Organization and Setup**\n${template.setup}`,...activityDetailSections(template).map(s=>`**${s.title}**\n${s.items.map(i=>`- ${i}`).join("\n")}`)].join("\n\n"),createdBy:"",hidden:false,visibility:"private",activitySource:"create",creatorState};
 }

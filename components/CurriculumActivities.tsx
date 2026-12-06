@@ -4,13 +4,13 @@ import { activityDetailSections, createCurriculumDraft, type CurriculumActivity 
 
 function Diagram({ activity }: {activity: CurriculumActivity}) {
   const preview = createCurriculumDraft(activity, true);
-  return <div role="img" aria-label={`${activity.name} pitch diagram. Blue attackers, red defenders, yellow neutral or possible movement arrows.`}>
+  return <div role="img" aria-label={`${activity.name} pitch diagram. Blue team, red team, yellow neutral or possible movement arrows.`}>
     <CreatorStateActivityPreview activity={preview} compact />
   </div>;
 }
-export default function CurriculumActivities({ activities }: {activities: CurriculumActivity[]}) {
+export default function CurriculumActivities({ activities, competency }: {activities: CurriculumActivity[]; competency: string}) {
   return <div className="min-w-0 space-y-4 bg-slate-50 p-3 sm:p-4">
-    <div><h3 className="text-lg font-bold text-[#0d2140]">Activities to Teach Numerical Advantages</h3><p className="text-sm text-slate-600">Progress from 2v1 to 3v2 and apply the same decisions in a small-sided game. Arrows show possible options, not prescribed solutions.</p></div>
+    <div><h3 className="text-lg font-bold text-[#0d2140]">Activities to Teach {competency.replace(/\b\w/g, c => c.toUpperCase())}</h3><p className="text-sm text-slate-600">Progress from a simplified opposed activity to a more complex problem and a directional game. Arrows, where shown, indicate possible options, not prescribed solutions.</p></div>
     {activities.map((a,i)=><article key={a.id} className="min-w-0 rounded-lg border border-slate-200 bg-white p-4">
       <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <h4 className="min-w-0 text-lg font-bold text-[#0d2140]">{i+1}. {a.name}</h4>
@@ -20,7 +20,7 @@ export default function CurriculumActivities({ activities }: {activities: Curric
         </div>
       </div>
       <div className="grid min-w-0 gap-4 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
-        <div className="min-w-0"><div className="mx-auto max-w-[260px]"><Diagram activity={a}/></div><p className="mt-2 text-xs text-slate-600">Blue: attackers · Red: defenders · Yellow: neutral (where used) / possible actions</p><p className="mt-1 text-sm font-semibold text-slate-700">{a.players} players per field</p></div>
+        <div className="min-w-0"><div className="mx-auto max-w-[260px]"><Diagram activity={a}/></div><p className="mt-2 text-xs text-slate-600">Blue: team 1 · Red: team 2 · Yellow: neutral (where used) / possible actions</p><p className="mt-1 text-sm font-semibold text-slate-700">{a.players} players per field</p></div>
         <div className="min-w-0 space-y-3 text-sm leading-relaxed text-slate-700">
           <section><h5 className="font-bold text-[#0d2140]">Objective</h5><p>{a.objective}</p></section>
           <section><h5 className="font-bold text-[#0d2140]">Organization and Setup</h5><p>{a.setup}</p></section>
