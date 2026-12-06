@@ -52,3 +52,7 @@ Added 105 technical templates in `lib/curriculumU10Technical.json` (35 competenc
 
 ### U12 Intermediate expansion
 150 templates in `lib/curriculumU12Intermediate.json`, mapped to 50 unique competencies across all eight tabs. Templates use the existing editable diagram schema and Develop / Challenge / Apply progression, with U12 emphasis on game-speed execution, anticipation and manipulating pressure. Overlapping rows share templates. Existing U8–U11 activities are unchanged. U13 and other proficiency levels are not expanded.
+
+
+### U13 Intermediate expansion
+75 templates in `lib/curriculumU13Intermediate.json`, covering all 47 displayed incoming U13 expectation rows (25 unique competency/domain pairs) across eight tabs. U13 intentionally uses the existing incoming-player expectations rather than a new age-specific matrix. The three-stage templates use reusable native starting-position layouts, progressively larger directional games, and transfer questions linking decisions to 11v11 roles. The shared both-feet group covers receiving, passing and finishing. The transition group covers both attacking and defensive transitions. U13 matching uses competency and domain, since its third column is proficiency evidence rather than an age milestone. U8–U12 content remains unchanged; Beginner and Advanced remain unexpanded. No database or dependency changes.
