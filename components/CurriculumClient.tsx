@@ -16,7 +16,31 @@ function TabButtons({ items, selected, onSelect, label }: { items: string[]; sel
 }
 
 function ReferenceTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
-  return <div className="w-full overflow-x-auto rounded-lg border border-slate-200"><table className="w-full border-collapse text-left text-sm"><thead className="bg-[#0d2140] text-white"><tr>{headers.map(h => <th key={h} scope="col" className="px-3 py-3 font-semibold">{h}</th>)}</tr></thead><tbody>{rows.map((r,i) => <tr key={i} className="border-t border-slate-200 odd:bg-white even:bg-slate-50">{r.map((c,j) => <td key={j} className="px-3 py-3 align-top text-slate-700 [overflow-wrap:anywhere]">{c}</td>)}</tr>)}</tbody></table></div>;
+  const hasDomain = headers[1] === "Domain";
+  return <>
+    {/* Phones and smaller tablets: preserve every value without narrow columns. */}
+    <ul className="m-0 grid min-w-0 list-none gap-3 p-0 lg:hidden" aria-label={headers[0]}>
+      {rows.map((r, i) => <li key={i} className="min-w-0 rounded-lg border border-slate-200 bg-white p-3 text-sm leading-relaxed [overflow-wrap:break-word]">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-slate-200 pb-2">
+          <h3 className="min-w-0 text-base font-bold text-[#0d2140]">{r[0]}</h3>
+          {hasDomain && <span className="text-xs font-medium text-slate-600"><span className="sr-only">Domain: </span>{r[1]}</span>}
+        </div>
+        <dl className="mt-2 space-y-2">
+          {r.slice(hasDomain ? 2 : 1).map((c, j) => <div key={j}>
+            <dt className="text-xs font-semibold text-slate-500">{headers[j + (hasDomain ? 2 : 1)]}</dt>
+            <dd className="mt-0.5 text-slate-700">{c}</dd>
+          </div>)}
+        </dl>
+      </li>)}
+    </ul>
+    {/* Desktop and larger tablets: retain the original comparison grid. */}
+    <div className="hidden w-full min-w-0 overflow-x-auto rounded-lg border border-slate-200 lg:block">
+      <table className="w-full border-collapse text-left text-sm [overflow-wrap:break-word]">
+        <thead className="bg-[#0d2140] text-white"><tr>{headers.map(h => <th key={h} scope="col" className="px-3 py-3 font-semibold">{h}</th>)}</tr></thead>
+        <tbody>{rows.map((r,i) => <tr key={i} className="border-t border-slate-200 odd:bg-white even:bg-slate-50">{r.map((c,j) => <td key={j} className="px-3 py-3 align-top text-slate-700">{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </>;
 }
 
 const milestoneHeadings = new Set([
