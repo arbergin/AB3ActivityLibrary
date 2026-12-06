@@ -15,7 +15,13 @@ export default function CurriculumActivities({ activities }: {activities: Curric
   return <div className="min-w-0 space-y-4 bg-slate-50 p-3 sm:p-4">
     <div><h3 className="text-lg font-bold text-[#0d2140]">Activities to Teach Numerical Advantages</h3><p className="text-sm text-slate-600">Progress from 2v1 to 3v2 and apply the same decisions in a small-sided game. Arrows show possible options, not prescribed solutions.</p></div>
     {activities.map((a,i)=><article key={a.id} className="min-w-0 rounded-lg border border-slate-200 bg-white p-4">
-      <h4 className="mb-3 text-lg font-bold text-[#0d2140]">{i+1}. {a.name}</h4>
+      <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+        <h4 className="min-w-0 text-lg font-bold text-[#0d2140]">{i+1}. {a.name}</h4>
+        <div className="flex min-w-0 flex-col items-start gap-1 sm:items-end">
+          <Link href={`/create/curriculum/${a.id}`} className="inline-flex rounded-lg bg-[#0d2140] px-4 py-2 text-sm font-semibold text-white hover:bg-[#19365c]">Edit/Save Activity</Link>
+          <p className="text-xs text-slate-500 sm:text-right">Opens a new editable copy. Nothing is saved until you save it.</p>
+        </div>
+      </div>
       <div className="grid min-w-0 gap-4 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
         <div className="min-w-0"><div className="mx-auto max-w-[260px]"><Diagram activity={a}/></div><p className="mt-2 text-xs text-slate-600">Blue: attackers · Red: defenders · Yellow: neutral (where used) / possible actions</p><p className="mt-1 text-sm font-semibold text-slate-700">{a.players} players per field</p></div>
         <div className="min-w-0 space-y-3 text-sm leading-relaxed text-slate-700">
@@ -24,7 +30,6 @@ export default function CurriculumActivities({ activities }: {activities: Curric
           {activityDetailSections(a).map(s=><section key={s.title}><h5 className="font-bold text-[#0d2140]">{s.title}</h5><ul className="list-disc space-y-1 pl-5">{s.items.map((item,j)=><li key={j}>{item}</li>)}</ul></section>)}
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 pt-3"><p className="mr-auto text-xs text-slate-500">Opens a new editable copy. Nothing is saved until you save it.</p><Link href={`/create/curriculum/${a.id}`} className="rounded-lg bg-[#0d2140] px-4 py-2 text-sm font-semibold text-white hover:bg-[#19365c]">Edit/Save Activity</Link></div>
     </article>)}
   </div>;
 }
