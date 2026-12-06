@@ -20,7 +20,7 @@ function TabButtons({ items, selected, onSelect, label }: { items: string[]; sel
 function ReferenceTable({ headers, rows, expandable }: { headers: string[]; rows: string[][]; expandable?: { competency: string; milestone: string; activities: CurriculumActivity[] } }) {
   const [expanded, setExpanded] = useState(false);
   const canExpand = (r: string[]) => expandable && r[0] === expandable.competency && r[2] === expandable.milestone;
-  const caret = (r: string[]) => canExpand(r) && <button type="button" aria-label={`${expanded ? "Collapse" : "Expand"} ${r[0]} activities`} aria-expanded={expanded} onClick={() => setExpanded(v => !v)} className="ml-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-[#0d2140] hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0d2140]"><svg aria-hidden="true" viewBox="0 0 20 20" className={`h-5 w-5 transition-transform ${expanded ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2"><path d="m5 7 5 5 5-5" strokeLinecap="round" strokeLinejoin="round"/></svg></button>;
+  const caret = (r: string[]) => canExpand(r) && <button type="button" aria-label={`${expanded ? "Collapse" : "Expand"} ${r[0]} activities`} aria-expanded={expanded} onClick={() => setExpanded(v => !v)} className="ml-1 inline-flex h-6 w-6 shrink-0 items-center justify-center align-middle rounded-md text-[#0d2140] hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0d2140]"><span aria-hidden="true" className="inline-block text-sm leading-none">{expanded ? "▼" : "▶"}</span></button>;
   const hasDomain = headers[1] === "Domain";
   return <>
     {/* Phones and smaller tablets: preserve every value without narrow columns. */}
