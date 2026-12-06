@@ -104,11 +104,13 @@ function DashboardPrimaryActions() {
             {action.title}
           </h2>
 
-          <div className="flex items-start gap-3">
-            <p className="min-w-0 flex-1 text-sm leading-6 text-slate-600">
+          <div className="flow-root min-w-0">
+            <div className="float-right mb-1 ml-3">
+              <DashboardActionIcon src={action.icon} alt={action.iconAlt} />
+            </div>
+            <p className="text-sm leading-6 text-slate-600">
               {action.description}
             </p>
-            <DashboardActionIcon src={action.icon} alt={action.iconAlt} />
           </div>
         </Link>
       ))}
