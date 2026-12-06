@@ -76,6 +76,13 @@ function DashboardPrimaryActions() {
       iconAlt: "Team Planning",
     },
     {
+      href: "/curriculum",
+      title: "Curriculum",
+      description: "Explore age-specific development milestones and related training activities.",
+      icon: "/curriculum.svg",
+      iconAlt: "Curriculum",
+    },
+    {
       href: "/import",
       title: "Import Activities",
       description:
@@ -86,7 +93,7 @@ function DashboardPrimaryActions() {
   ];
 
   return (
-    <section className="ab3-dashboard-actions grid w-full min-w-0 grid-cols-1 gap-3 md:gap-4 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+    <section className="ab3-dashboard-actions grid w-full min-w-0 grid-cols-1 gap-3 md:gap-4 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
       {actions.map((action) => (
         <Link
           key={action.href}

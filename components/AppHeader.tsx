@@ -228,6 +228,7 @@ export default function AppHeader() {
     { href: "/search", label: "Search" },
     { href: "/sessions", label: "Sessions" },
     { href: "/team-planning", label: "Teams" },
+    { href: "/curriculum", label: "Curriculum" },
   ];
 
   return (

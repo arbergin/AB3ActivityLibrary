@@ -1,0 +1,1648 @@
+{
+  "ages": [
+    "U8",
+    "U9",
+    "U10",
+    "U11",
+    "U12",
+    "U13"
+  ],
+  "progression": [
+    [
+      "U8",
+      "Ball familiarity",
+      "Become comfortable manipulating the ball"
+    ],
+    [
+      "U9",
+      "Ball mastery",
+      "Control the ball while moving and changing direction"
+    ],
+    [
+      "U10",
+      "Functional technique",
+      "Execute technical skills with a purpose"
+    ],
+    [
+      "U11",
+      "Technique under pressure",
+      "Execute skills against active opposition"
+    ],
+    [
+      "U12",
+      "Speed of execution",
+      "Execute efficiently with limited time and space"
+    ],
+    [
+      "U13",
+      "Game application",
+      "Apply technical skills consistently in 11v11"
+    ]
+  ],
+  "intelligenceProgression": [
+    [
+      "U8",
+      "Ball familiarity",
+      "Recognize space and players",
+      "Where can I go?"
+    ],
+    [
+      "U9",
+      "Ball mastery",
+      "Recognize and choose",
+      "Should I dribble or pass?"
+    ],
+    [
+      "U10",
+      "Functional technique",
+      "Exploit advantages",
+      "How can we beat this defender?"
+    ],
+    [
+      "U11",
+      "Technique under pressure",
+      "Create advantages",
+      "How can we create an advantage?"
+    ],
+    [
+      "U12",
+      "Speed and efficiency",
+      "Anticipate and manipulate",
+      "Where is the next opportunity?"
+    ],
+    [
+      "U13",
+      "11v11 application",
+      "Integrate and adapt",
+      "How does my decision affect the team?"
+    ]
+  ],
+  "areas": [
+    {
+      "name": "Dribbling",
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "kind": "Technical",
+          "targets": [
+            "Basic surfaces",
+            "Both feet",
+            "Fluid combinations",
+            "Tight spaces",
+            "Game speed"
+          ]
+        },
+        {
+          "name": "Dribbling",
+          "kind": "Technical",
+          "targets": [
+            "Close control",
+            "Change of speed",
+            "Attack space",
+            "Under pressure",
+            "Variable pressure"
+          ]
+        },
+        {
+          "name": "1v1 attacking",
+          "kind": "Technical",
+          "targets": [
+            "Attempt to beat",
+            "Basic feints",
+            "Beat either side",
+            "Deception",
+            "Adapt to defender"
+          ]
+        },
+        {
+          "name": "Turning",
+          "kind": "Technical",
+          "targets": [
+            "Basic turns",
+            "Multiple turns",
+            "Escape pressure",
+            "Defender behind",
+            "Multidirectional pressure"
+          ]
+        },
+        {
+          "name": "Shielding",
+          "kind": "Technical",
+          "targets": [
+            "Introduce",
+            "Body positioning",
+            "Protect possession",
+            "Active pressure",
+            "Protect and escape"
+          ]
+        },
+        {
+          "name": "Spatial awareness",
+          "kind": "Game intelligence",
+          "targets": [
+            "Identify space",
+            "Move into space",
+            "Use space",
+            "Create space",
+            "Manipulate space"
+          ]
+        },
+        {
+          "name": "Possession",
+          "kind": "Game intelligence",
+          "targets": [
+            "Keep ball",
+            "Protect ball",
+            "Penetrate vs. retain",
+            "Circulate",
+            "Manage tempo"
+          ]
+        }
+      ],
+      "keywords": [
+        "dribbl",
+        "ball mastery",
+        "ball control",
+        "1v1",
+        "shield",
+        "turning"
+      ],
+      "u13": [
+        {
+          "name": "Confidence and ability to beat opponents 1v1",
+          "kind": "Technical"
+        },
+        {
+          "name": "Ability to turn and escape pressure",
+          "kind": "Technical"
+        },
+        {
+          "name": "Ability to protect the ball under pressure",
+          "kind": "Technical"
+        },
+        {
+          "name": "Recognize when to dribble, pass or shoot",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize and occupy available space",
+          "kind": "Game intelligence"
+        }
+      ]
+    },
+    {
+      "name": "Passing",
+      "rows": [
+        {
+          "name": "Passing",
+          "kind": "Technical",
+          "targets": [
+            "Basic mechanics",
+            "Accuracy",
+            "Weight and direction",
+            "Under pressure",
+            "Range and penetration"
+          ]
+        },
+        {
+          "name": "Non-dominant foot",
+          "kind": "Technical",
+          "targets": [
+            "Exposure",
+            "Basic execution",
+            "Functional use",
+            "Under pressure",
+            "Game application"
+          ]
+        },
+        {
+          "name": "Combination play",
+          "kind": "Technical",
+          "targets": [
+            "Introduce",
+            "Pass and move",
+            "Give-and-go",
+            "Third-player actions",
+            "Quick combinations"
+          ]
+        },
+        {
+          "name": "Passing decisions",
+          "kind": "Game intelligence",
+          "targets": [
+            "Identify teammate",
+            "Pass vs. dribble",
+            "Passing lanes",
+            "Break lines",
+            "Manipulate lines"
+          ]
+        },
+        {
+          "name": "Penetration",
+          "kind": "Game intelligence",
+          "targets": [
+            "Move toward goal",
+            "Attack space",
+            "Recognize gaps",
+            "Break lines",
+            "Create line breaks"
+          ]
+        },
+        {
+          "name": "Combination play",
+          "kind": "Game intelligence",
+          "targets": [
+            "Cooperate",
+            "Pass and move",
+            "Give-and-go",
+            "Third player",
+            "Adapt combinations"
+          ]
+        }
+      ],
+      "keywords": [
+        "passing",
+        "pass and move",
+        "rondo",
+        "combination",
+        "give-and-go",
+        "line break"
+      ],
+      "u13": [
+        {
+          "name": "Accurate and appropriately weighted passing",
+          "kind": "Technical"
+        },
+        {
+          "name": "Ability to functionally use both feet",
+          "kind": "Technical"
+        },
+        {
+          "name": "Recognize forward play versus retention",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize line-breaking opportunities",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize when to switch play",
+          "kind": "Game intelligence"
+        }
+      ]
+    },
+    {
+      "name": "Receiving",
+      "rows": [
+        {
+          "name": "Receiving",
+          "kind": "Technical",
+          "targets": [
+            "Control",
+            "Directional touch",
+            "Across body",
+            "Away from pressure",
+            "Set up next action"
+          ]
+        },
+        {
+          "name": "Body orientation",
+          "kind": "Technical",
+          "targets": [
+            "Introduce",
+            "Develop",
+            "Open body",
+            "Half-turn",
+            "Adapt to situation"
+          ]
+        },
+        {
+          "name": "Non-dominant foot",
+          "kind": "Technical",
+          "targets": [
+            "Exposure",
+            "Basic execution",
+            "Functional use",
+            "Under pressure",
+            "Game application"
+          ]
+        },
+        {
+          "name": "Aerial control",
+          "kind": "Technical",
+          "targets": [
+            "Exposure",
+            "Basic bouncing balls",
+            "Developing control",
+            "Feet and thighs",
+            "Directional control"
+          ]
+        },
+        {
+          "name": "Shielding",
+          "kind": "Technical",
+          "targets": [
+            "Introduce",
+            "Body positioning",
+            "Protect possession",
+            "Active pressure",
+            "Protect and escape"
+          ]
+        },
+        {
+          "name": "Ground-ball receiving",
+          "kind": "Technical",
+          "targets": [
+            "Keep close",
+            "Directional touch",
+            "Across body",
+            "Under pressure",
+            "Set up next action"
+          ]
+        },
+        {
+          "name": "Receiving on the move",
+          "kind": "Technical",
+          "targets": [
+            "Run onto slow ball",
+            "Jog and continue",
+            "Adjust stride and speed",
+            "Maintain momentum at pace",
+            "Adapt at game speed"
+          ]
+        },
+        {
+          "name": "Receiving into space",
+          "kind": "Technical",
+          "targets": [
+            "Follow rolling ball",
+            "Touch into path",
+            "Maintain momentum",
+            "Attack space at speed",
+            "Exploit space under pressure"
+          ]
+        },
+        {
+          "name": "Bouncing ball control",
+          "kind": "Technical",
+          "targets": [
+            "Judge bounce",
+            "Control low bounce",
+            "Choose foot surface",
+            "Control under pressure",
+            "Redirect into next action"
+          ]
+        },
+        {
+          "name": "Thigh control",
+          "kind": "Technical",
+          "targets": [
+            "Exposure",
+            "Gentle feeds",
+            "Cushion",
+            "Redirect",
+            "Under pressure"
+          ]
+        },
+        {
+          "name": "Chest control",
+          "kind": "Technical",
+          "targets": [
+            "Not a priority",
+            "Not a priority",
+            "Gentle introduction",
+            "Cushion and redirect",
+            "Under pressure"
+          ]
+        },
+        {
+          "name": "Judging trajectory",
+          "kind": "Technical",
+          "targets": [
+            "Notice bounce",
+            "Predict landing",
+            "Adjust position",
+            "Choose surface and timing",
+            "Anticipate under pressure"
+          ]
+        },
+        {
+          "name": "Receiving away from pressure",
+          "kind": "Technical",
+          "targets": [
+            "Notice opponent",
+            "Touch away from one side",
+            "Scan and select foot",
+            "Read speed and angle",
+            "Eliminate or escape pressure"
+          ]
+        },
+        {
+          "name": "Meeting the ball",
+          "kind": "Technical",
+          "targets": [
+            "Move toward pass",
+            "Recognize need",
+            "Beat interception",
+            "Establish body position",
+            "Meet or let travel"
+          ]
+        },
+        {
+          "name": "Back-to-goal receiving",
+          "kind": "Technical",
+          "targets": [
+            "Introduce shielding",
+            "Protect ball",
+            "Turn or lay off",
+            "Read defender",
+            "Manipulate defender"
+          ]
+        },
+        {
+          "name": "First-touch deception",
+          "kind": "Technical",
+          "targets": [
+            "Explore body feints",
+            "Introduce disguise",
+            "Basic disguised touch",
+            "Disguise direction",
+            "Manipulate pressure"
+          ]
+        },
+        {
+          "name": "Receiving with both feet",
+          "kind": "Technical",
+          "targets": [
+            "Explore both",
+            "Basic control",
+            "Functional use",
+            "Under pressure",
+            "Game speed"
+          ]
+        },
+        {
+          "name": "Firm driven pass",
+          "kind": "Technical",
+          "targets": [
+            "Gentle feeds",
+            "Moderate pace",
+            "Cushion firm passes",
+            "Vary pace and angle",
+            "Absorb or redirect at speed"
+          ]
+        },
+        {
+          "name": "Underhit pass",
+          "kind": "Technical",
+          "targets": [
+            "Move toward ball",
+            "Recognize slow pass",
+            "Meet before opponent",
+            "Shield after meeting",
+            "Secure and execute next action"
+          ]
+        },
+        {
+          "name": "Pass behind body",
+          "kind": "Technical",
+          "targets": [
+            "Reposition feet",
+            "Turn to recover",
+            "Adjust stride and hips",
+            "Recover without losing possession",
+            "Adapt under pressure"
+          ]
+        },
+        {
+          "name": "Across body while moving",
+          "kind": "Technical",
+          "targets": [
+            "Explore side feeds",
+            "Receive while jogging",
+            "Open hips in motion",
+            "Maintain pace and options",
+            "Redirect at game speed"
+          ]
+        },
+        {
+          "name": "Receiving while changing direction",
+          "kind": "Technical",
+          "targets": [
+            "Stop and turn",
+            "Touch toward new path",
+            "Change direction in motion",
+            "Separate from defender",
+            "Disguise and accelerate"
+          ]
+        },
+        {
+          "name": "Receiving from varied angles",
+          "kind": "Technical",
+          "targets": [
+            "Front and side",
+            "Simple diagonal",
+            "Front, side, diagonal, behind",
+            "Adapt under pressure",
+            "Read unpredictable delivery"
+          ]
+        },
+        {
+          "name": "Disguising first touch",
+          "kind": "Technical",
+          "targets": [
+            "Explore feints",
+            "Introduce body shape",
+            "Show one way, touch another",
+            "Use defender momentum",
+            "Disguise next action"
+          ]
+        },
+        {
+          "name": "Allow ball to run across body",
+          "kind": "Technical",
+          "targets": [
+            "Follow rolling ball",
+            "Recognize space",
+            "Let run when safe",
+            "Use scan to judge pressure",
+            "Eliminate unnecessary touches"
+          ]
+        },
+        {
+          "name": "First-time passing",
+          "kind": "Technical",
+          "targets": [
+            "Try gentle return",
+            "Short return pass",
+            "Choose one-touch when useful",
+            "Adjust weight and angle",
+            "Execute under pressure"
+          ]
+        },
+        {
+          "name": "First-time finishing",
+          "kind": "Technical",
+          "targets": [
+            "Strike slow rolling ball",
+            "Finish simple moving feed",
+            "Adjust feet and timing",
+            "Finish varied feeds under pressure",
+            "Finish at speed from varied angles"
+          ]
+        },
+        {
+          "name": "Scanning",
+          "kind": "Game intelligence",
+          "targets": [
+            "Look up",
+            "Locate players",
+            "Identify pressure",
+            "Identify options",
+            "Anticipate next action"
+          ]
+        }
+      ],
+      "keywords": [
+        "receiv",
+        "first touch",
+        "first-touch",
+        "ball control",
+        "half-turn",
+        "half turn",
+        "aerial",
+        "shield",
+        "rondo"
+      ],
+      "u13": [
+        {
+          "name": "A purposeful, directional first touch",
+          "kind": "Technical"
+        },
+        {
+          "name": "Ability to functionally use both feet",
+          "kind": "Technical"
+        },
+        {
+          "name": "Ability to receive across the body and on the half-turn",
+          "kind": "Technical"
+        },
+        {
+          "name": "Ability to scan before receiving",
+          "kind": "Technical"
+        },
+        {
+          "name": "Ability to turn and escape pressure",
+          "kind": "Technical"
+        },
+        {
+          "name": "Ability to protect the ball under pressure",
+          "kind": "Technical"
+        },
+        {
+          "name": "Scan before receiving and use the information",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Anticipate the next action rather than simply react",
+          "kind": "Game intelligence"
+        }
+      ]
+    },
+    {
+      "name": "Shooting",
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "kind": "Technical",
+          "targets": [
+            "Exposure",
+            "Basic execution",
+            "Functional use",
+            "Under pressure",
+            "Game application"
+          ]
+        },
+        {
+          "name": "Shooting",
+          "kind": "Technical",
+          "targets": [
+            "Ball striking",
+            "Moving ball",
+            "Both feet",
+            "Under pressure",
+            "Varied finishing"
+          ]
+        }
+      ],
+      "keywords": [
+        "shoot",
+        "finish",
+        "striking",
+        "scoring"
+      ],
+      "u13": [
+        {
+          "name": "Ability to functionally use both feet",
+          "kind": "Technical"
+        },
+        {
+          "name": "Proper ball-striking mechanics",
+          "kind": "Technical"
+        },
+        {
+          "name": "Recognize when to dribble, pass or shoot",
+          "kind": "Game intelligence"
+        }
+      ]
+    },
+    {
+      "name": "Defending",
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "kind": "Technical",
+          "targets": [
+            "Regain ball",
+            "Balanced approach",
+            "Jockeying",
+            "Dictate direction",
+            "Timing and execution"
+          ]
+        },
+        {
+          "name": "Defensive pressure",
+          "kind": "Game intelligence",
+          "targets": [
+            "Approach",
+            "Press vs. delay",
+            "Pressing opportunities",
+            "Pressing triggers",
+            "Coordinate pressure"
+          ]
+        },
+        {
+          "name": "Defensive support",
+          "kind": "Game intelligence",
+          "targets": [
+            "Protect goal",
+            "Recognize teammate pressure",
+            "Pressure and cover",
+            "Pressure, cover, balance",
+            "Coordinate movement"
+          ]
+        },
+        {
+          "name": "Defensive anticipation",
+          "kind": "Game intelligence",
+          "targets": [
+            "React",
+            "Recognize poor touch",
+            "Passing lanes",
+            "Anticipate passes",
+            "Read multiple threats"
+          ]
+        }
+      ],
+      "keywords": [
+        "defend",
+        "pressing",
+        "jockey",
+        "tackl",
+        "intercept",
+        "pressure and cover"
+      ],
+      "u13": [
+        {
+          "name": "Effective individual defending technique",
+          "kind": "Technical"
+        },
+        {
+          "name": "Recognize when to press, delay or recover",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Understand pressure, cover and balance",
+          "kind": "Game intelligence"
+        }
+      ]
+    },
+    {
+      "name": "Game Intelligence",
+      "rows": [
+        {
+          "name": "Scanning",
+          "kind": "Technical",
+          "targets": [
+            "Head up",
+            "Before receiving",
+            "Identify pressure",
+            "Identify options",
+            "Anticipate next action"
+          ]
+        },
+        {
+          "name": "Spatial awareness",
+          "kind": "Game intelligence",
+          "targets": [
+            "Identify space",
+            "Move into space",
+            "Use space",
+            "Create space",
+            "Manipulate space"
+          ]
+        },
+        {
+          "name": "Numerical advantages",
+          "kind": "Game intelligence",
+          "targets": [
+            "Recognize teammate",
+            "Recognize 2v1",
+            "Exploit 2v1 / 3v2",
+            "Create overloads",
+            "Anticipate overloads"
+          ]
+        },
+        {
+          "name": "Scanning",
+          "kind": "Game intelligence",
+          "targets": [
+            "Look up",
+            "Locate players",
+            "Identify pressure",
+            "Identify options",
+            "Anticipate next action"
+          ]
+        },
+        {
+          "name": "Passing decisions",
+          "kind": "Game intelligence",
+          "targets": [
+            "Identify teammate",
+            "Pass vs. dribble",
+            "Passing lanes",
+            "Break lines",
+            "Manipulate lines"
+          ]
+        },
+        {
+          "name": "Supporting movement",
+          "kind": "Game intelligence",
+          "targets": [
+            "Avoid crowding",
+            "Passing angle",
+            "Angle and distance",
+            "Create space for others",
+            "Coordinate movement"
+          ]
+        },
+        {
+          "name": "Penetration",
+          "kind": "Game intelligence",
+          "targets": [
+            "Move toward goal",
+            "Attack space",
+            "Recognize gaps",
+            "Break lines",
+            "Create line breaks"
+          ]
+        },
+        {
+          "name": "Combination play",
+          "kind": "Game intelligence",
+          "targets": [
+            "Cooperate",
+            "Pass and move",
+            "Give-and-go",
+            "Third player",
+            "Adapt combinations"
+          ]
+        },
+        {
+          "name": "Width and depth",
+          "kind": "Game intelligence",
+          "targets": [
+            "Spread out",
+            "Recognize width",
+            "Provide width/depth",
+            "Adjust to teammates",
+            "Manipulate shape"
+          ]
+        },
+        {
+          "name": "Off-ball attacking",
+          "kind": "Game intelligence",
+          "targets": [
+            "Move into space",
+            "Become available",
+            "Move away from defender",
+            "Unmark and time runs",
+            "Coordinate runs"
+          ]
+        },
+        {
+          "name": "Possession",
+          "kind": "Game intelligence",
+          "targets": [
+            "Keep ball",
+            "Protect ball",
+            "Penetrate vs. retain",
+            "Circulate",
+            "Manage tempo"
+          ]
+        },
+        {
+          "name": "Defensive pressure",
+          "kind": "Game intelligence",
+          "targets": [
+            "Approach",
+            "Press vs. delay",
+            "Pressing opportunities",
+            "Pressing triggers",
+            "Coordinate pressure"
+          ]
+        },
+        {
+          "name": "Defensive support",
+          "kind": "Game intelligence",
+          "targets": [
+            "Protect goal",
+            "Recognize teammate pressure",
+            "Pressure and cover",
+            "Pressure, cover, balance",
+            "Coordinate movement"
+          ]
+        },
+        {
+          "name": "Defensive anticipation",
+          "kind": "Game intelligence",
+          "targets": [
+            "React",
+            "Recognize poor touch",
+            "Passing lanes",
+            "Anticipate passes",
+            "Read multiple threats"
+          ]
+        },
+        {
+          "name": "Attacking transition",
+          "kind": "Game intelligence",
+          "targets": [
+            "Recognize possession",
+            "Look toward goal",
+            "Forward options",
+            "Counterattack",
+            "Counter vs. retain"
+          ]
+        },
+        {
+          "name": "Defensive transition",
+          "kind": "Game intelligence",
+          "targets": [
+            "Recognize loss",
+            "React",
+            "Press vs. recover",
+            "Counterpress vs. reorganize",
+            "Anticipate and coordinate"
+          ]
+        }
+      ],
+      "keywords": [
+        "2v1",
+        "3v2",
+        "4v3",
+        "overload",
+        "numerical",
+        "scanning",
+        "decision",
+        "possession",
+        "small-sided",
+        "positional",
+        "rondo"
+      ],
+      "u13": [
+        {
+          "name": "Recognize and exploit 2v1 situations",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Scan before receiving and use the information",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize when to dribble, pass or shoot",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize forward play versus retention",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize and occupy available space",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Create supporting angles and distances",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize when and how to unmark",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize line-breaking opportunities",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize when movement creates space for teammates",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize and create numerical advantages",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize when to switch play",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize when to press, delay or recover",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Understand pressure, cover and balance",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize attacking and defensive transition opportunities",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Anticipate the next action rather than simply react",
+          "kind": "Game intelligence"
+        }
+      ]
+    },
+    {
+      "name": "Off-ball Movement",
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "kind": "Game intelligence",
+          "targets": [
+            "Identify space",
+            "Move into space",
+            "Use space",
+            "Create space",
+            "Manipulate space"
+          ]
+        },
+        {
+          "name": "Supporting movement",
+          "kind": "Game intelligence",
+          "targets": [
+            "Avoid crowding",
+            "Passing angle",
+            "Angle and distance",
+            "Create space for others",
+            "Coordinate movement"
+          ]
+        },
+        {
+          "name": "Width and depth",
+          "kind": "Game intelligence",
+          "targets": [
+            "Spread out",
+            "Recognize width",
+            "Provide width/depth",
+            "Adjust to teammates",
+            "Manipulate shape"
+          ]
+        },
+        {
+          "name": "Off-ball attacking",
+          "kind": "Game intelligence",
+          "targets": [
+            "Move into space",
+            "Become available",
+            "Move away from defender",
+            "Unmark and time runs",
+            "Coordinate runs"
+          ]
+        }
+      ],
+      "keywords": [
+        "off-ball",
+        "off the ball",
+        "unmark",
+        "support",
+        "overlap",
+        "underlap",
+        "width",
+        "depth",
+        "movement",
+        "third-player",
+        "third player"
+      ],
+      "u13": [
+        {
+          "name": "Recognize and occupy available space",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Create supporting angles and distances",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize when and how to unmark",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize when movement creates space for teammates",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize and create numerical advantages",
+          "kind": "Game intelligence"
+        }
+      ]
+    },
+    {
+      "name": "Transitions",
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "kind": "Game intelligence",
+          "targets": [
+            "Recognize possession",
+            "Look toward goal",
+            "Forward options",
+            "Counterattack",
+            "Counter vs. retain"
+          ]
+        },
+        {
+          "name": "Defensive transition",
+          "kind": "Game intelligence",
+          "targets": [
+            "Recognize loss",
+            "React",
+            "Press vs. recover",
+            "Counterpress vs. reorganize",
+            "Anticipate and coordinate"
+          ]
+        }
+      ],
+      "keywords": [
+        "transition",
+        "counterattack",
+        "counterpress",
+        "counter-press",
+        "recovery"
+      ],
+      "u13": [
+        {
+          "name": "Recognize when to press, delay or recover",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Recognize attacking and defensive transition opportunities",
+          "kind": "Game intelligence"
+        },
+        {
+          "name": "Anticipate the next action rather than simply react",
+          "kind": "Game intelligence"
+        }
+      ]
+    }
+  ],
+  "technicalScale": [
+    [
+      "1 – Introduced",
+      "Understands mechanics but struggles with execution"
+    ],
+    [
+      "2 – Developing",
+      "Can execute without opposition"
+    ],
+    [
+      "3 – Functional",
+      "Can execute consistently with time and space"
+    ],
+    [
+      "4 – Proficient",
+      "Can execute effectively under active pressure"
+    ],
+    [
+      "5 – Advanced",
+      "Can execute consistently at game speed under pressure"
+    ]
+  ],
+  "decisionScale": [
+    [
+      "1 – Introduced",
+      "Recognizes situation when explained"
+    ],
+    [
+      "2 – Developing",
+      "Recognizes with prompting"
+    ],
+    [
+      "3 – Functional",
+      "Independently recognizes in simple games"
+    ],
+    [
+      "4 – Proficient",
+      "Independently recognizes and solves under pressure"
+    ],
+    [
+      "5 – Advanced",
+      "Anticipates, creates and adapts at game speed"
+    ]
+  ],
+  "benchmarks": [
+    [
+      "Consecutive juggles",
+      "3",
+      "5",
+      "10",
+      "20",
+      "30"
+    ],
+    [
+      "Dominant-foot passing accuracy",
+      "50%",
+      "60%",
+      "70%",
+      "80%",
+      "85%"
+    ],
+    [
+      "Non-dominant-foot passing accuracy",
+      "30%",
+      "40%",
+      "50%",
+      "60%",
+      "70%"
+    ],
+    [
+      "Directional first-touch success",
+      "40%",
+      "50%",
+      "60%",
+      "70%",
+      "80%"
+    ],
+    [
+      "Comfortable passing distance",
+      "5 yd",
+      "10 yd",
+      "15 yd",
+      "20 yd",
+      "25 yd"
+    ]
+  ],
+  "pressureCues": [
+    [
+      "Front",
+      "Touch sideways or diagonally outside the approaching path."
+    ],
+    [
+      "Left or right",
+      "Touch into available space on the opposite side if safe."
+    ],
+    [
+      "Behind",
+      "Shield, turn, lay off or receive across the body."
+    ],
+    [
+      "Fast-closing defender",
+      "Use deception and exploit their momentum with a directional touch."
+    ],
+    [
+      "Multiple defenders",
+      "Protect, release quickly or escape through available space."
+    ]
+  ],
+  "receivingEvidence": [
+    [
+      "Moving reception",
+      "Keeps ball playable and maintains or intentionally changes momentum."
+    ],
+    [
+      "Airborne or bouncing ball",
+      "Judges trajectory, chooses safe surface and controls toward next action."
+    ],
+    [
+      "Approaching pressure",
+      "Scans, selects a useful touch or release and avoids unnecessary pressure."
+    ],
+    [
+      "Underhit / back-to-goal pass",
+      "Meets when needed, protects possession and chooses turn, layoff or shield."
+    ],
+    [
+      "Driven / awkward-angle pass",
+      "Adjusts footwork, absorbs or redirects pace and retains options."
+    ],
+    [
+      "Disguise / let run",
+      "Uses body shape or omits a touch when the space and pressure permit."
+    ],
+    [
+      "First-time action",
+      "Chooses appropriate pass or shot, adjusts timing and executes with control."
+    ]
+  ],
+  "visualCues": [
+    [
+      "Open space in front",
+      "Dribble forward",
+      "U8"
+    ],
+    [
+      "Defender blocks path",
+      "Change direction or pass",
+      "U8"
+    ],
+    [
+      "Unmarked teammate",
+      "Consider passing",
+      "U8"
+    ],
+    [
+      "Defender commits to ball carrier",
+      "Release the ball",
+      "U9"
+    ],
+    [
+      "Defender protects passing lane",
+      "Attack space",
+      "U9"
+    ],
+    [
+      "Opponent takes poor touch",
+      "Apply pressure if safe",
+      "U9"
+    ],
+    [
+      "Teammate already pressing",
+      "Provide cover",
+      "U10"
+    ],
+    [
+      "Pressure from behind",
+      "Protect, turn or lay off",
+      "U10"
+    ],
+    [
+      "Defender follows runner",
+      "Exploit vacated space",
+      "U11"
+    ],
+    [
+      "Opponents congest one side",
+      "Consider switching",
+      "U11"
+    ],
+    [
+      "Opponent faces own goal",
+      "Assess pressing opportunity",
+      "U11"
+    ],
+    [
+      "Teammate draws defenders",
+      "Exploit space elsewhere",
+      "U11"
+    ],
+    [
+      "Opponent disorganized",
+      "Assess counterattack",
+      "U11"
+    ],
+    [
+      "Teammate about to lose ball",
+      "Prepare defensive transition",
+      "U12"
+    ],
+    [
+      "Defensive line steps forward",
+      "Assess space behind",
+      "U12"
+    ],
+    [
+      "Aggressive press",
+      "Play through, around or over",
+      "U12"
+    ]
+  ],
+  "trainingDesign": [
+    [
+      "Dribbling through cones",
+      "Live 1v1 defender"
+    ],
+    [
+      "Passing to stationary teammate",
+      "Choose between multiple passing options"
+    ],
+    [
+      "Receiving through fixed gate",
+      "Choose receiving direction based on pressure"
+    ],
+    [
+      "Unopposed give-and-go",
+      "2v1 with unpredictable defender"
+    ],
+    [
+      "Predetermined overlap",
+      "Recognize when overlap is useful"
+    ],
+    [
+      "Unopposed shooting",
+      "Choose shot, dribble or pass"
+    ],
+    [
+      "Fixed passing pattern",
+      "Directional possession game"
+    ],
+    [
+      "Defensive footwork around cones",
+      "Live 1v1 defending"
+    ],
+    [
+      "Predetermined pressing movement",
+      "Recognize pressing opportunities in a game"
+    ]
+  ],
+  "technicalPages": {
+    "U8": [
+      "U8 – Ball familiarity and confidence",
+      "Objective: Develop a positive relationship with the ball.",
+      "Ball mastery: Use the inside, outside and sole of both feet.",
+      "Dribbling: Keep the ball within playing distance while moving.",
+      "Change of direction: Perform pullbacks, inside cuts and outside cuts.",
+      "1v1 attacking: Attempt to dribble past an opponent.",
+      "Passing: Execute a basic inside-foot ground pass.",
+      "Receiving: Control a rolling ball and keep it within playing distance.",
+      "Shooting: Strike a stationary and slowly moving ball with the instep.",
+      "Defending: Move toward the ball carrier and attempt to regain possession.",
+      "Awareness: Begin looking up while dribbling.",
+      "Expanded receiving and ball control",
+      "Run onto a slowly rolling ball; meet a slow pass and keep the ball close using either foot.",
+      "Judge a low bounce and move into position; explore gentle side feeds and changes of direction.",
+      "Notice an approaching defender and attempt to take the ball away from pressure; explore shielding.",
+      "Try returning or finishing a slowly rolling ball first time when appropriate.",
+      "Success indicator: A player is confident with the ball at their feet and is not afraid to take on an opponent."
+    ],
+    "U9": [
+      "U9 – Ball mastery and intentional movement",
+      "Objective: Control the ball while moving with purpose.",
+      "Ball mastery: Manipulate the ball comfortably with both feet.",
+      "Dribbling: Recognize when to take small versus larger touches.",
+      "Change of direction: Perform a Cruyff turn, sole turn and other basic turns.",
+      "1v1 attacking: Use body feints, scissors and changes of speed.",
+      "Passing: Play accurate ground passes over 5–10 yards with either foot.",
+      "Receiving: Take a directional first touch rather than simply stopping the ball.",
+      "Shooting: Strike a moving ball with reasonable accuracy.",
+      "Shielding: Use the body to protect the ball.",
+      "Defending: Approach under control and develop a balanced defensive stance.",
+      "Awareness: Begin looking around before receiving the ball.",
+      "Expanded receiving and ball control",
+      "Receive while jogging, maintain movement and take a touch into the intended path.",
+      "Judge low bounces; use inside, sole or instep and introduce gentle thigh feeds.",
+      "Recognize when to meet a slow pass; touch away from a defender approaching from one side.",
+      "Receive moderate-paced or diagonal passes, adjust feet for a ball behind the body, and explore disguised touches, shielding and first-time returns or finishes.",
+      "Success indicator: A player can intentionally change speed and direction, beat an opponent and move the ball away from pressure."
+    ],
+    "U10": [
+      "U10 – Functional technical ability",
+      "Objective: Execute technical actions with a specific game-related purpose.",
+      "Ball mastery: Combine multiple ball manipulation movements fluidly.",
+      "Dribbling: Attack open space and accelerate after beating a defender.",
+      "1v1 attacking: Beat defenders on either side.",
+      "Passing: Play appropriately weighted passes over 5–15 yards with both feet.",
+      "Receiving: Receive across the body and take the first touch into space.",
+      "Body orientation: Open the body before receiving when appropriate.",
+      "Turning: Turn away from pressure using different surfaces of the foot.",
+      "Combination play: Execute basic give-and-go combinations.",
+      "Shooting: Finish with either foot and shoot after dribbling.",
+      "Defending: Decelerate, jockey and recognize when to attempt a tackle.",
+      "Awareness: Scan before receiving and identify nearby opponents.",
+      "Expanded receiving and ball control",
+      "Adjust running speed and stride to receive into space; receive across the body while moving or changing direction.",
+      "Control bouncing balls with several foot surfaces and thighs; introduce gentle chest control and judge whether to play before or after a bounce.",
+      "Scan and select the receiving foot and direction; meet underhit passes before interception; turn, shield or lay off with back to goal.",
+      "Cushion firm passes; adapt to front, side, diagonal and behind-body feeds; disguise a touch, let the ball run when safe, or choose first-time passing and finishing.",
+      "Success indicator: A player’s first touch sets up their next action rather than requiring additional touches to establish control."
+    ],
+    "U11": [
+      "U11 – Technical execution under pressure",
+      "Objective: Maintain technical quality against active opposition.",
+      "Ball mastery: Manipulate the ball in tight spaces under pressure.",
+      "Dribbling: Recognize when to penetrate, protect or escape with the ball.",
+      "1v1 attacking: Use deception, changes of direction and acceleration.",
+      "Passing: Execute accurate short and medium-range passes with both feet.",
+      "Passing weight: Adjust the weight of a pass based on a teammate’s movement.",
+      "Receiving: Receive on either foot and direct the ball away from pressure.",
+      "Body orientation: Receive on the half-turn when space permits.",
+      "Turning: Turn with a defender applying pressure from behind.",
+      "Combination play: Execute wall passes, layoffs and basic third-player combinations.",
+      "Aerial control: Receive bouncing balls using the feet and thighs.",
+      "Finishing: Execute first-time finishes and shots under pressure.",
+      "Defending: Dictate the direction of an attacker and time tackles appropriately.",
+      "Awareness: Scan before receiving and recognize multiple options.",
+      "Expanded receiving and ball control",
+      "Receive at higher speeds and preserve momentum or change direction to separate from a defender.",
+      "Select feet, thigh or chest according to height, speed and trajectory; cushion or redirect bouncing and dropping balls under pressure.",
+      "Read the direction and speed of approaching pressure; meet the pass, establish body position and shield or turn as appropriate.",
+      "Adapt to driven, underhit and behind-body passes; receive across the body in motion, disguise direction, let the ball run when safe, and execute first-time passes or finishes under pressure.",
+      "Success indicator: A player can receive, turn, pass or dribble without losing technical quality when a defender is nearby."
+    ],
+    "U12": [
+      "U12 – Technical efficiency and preparation for 11v11",
+      "Objective: Execute the appropriate technical action quickly and consistently in realistic game situations.",
+      "Ball mastery: Maintain close control at game speed.",
+      "Dribbling: Beat defenders in tight spaces and at higher speeds.",
+      "1v1 attacking: Adapt deception based on the defender’s positioning.",
+      "Passing: Execute short, medium and longer-range passes with appropriate weight.",
+      "Penetrating passes: Play between defenders and through defensive lines.",
+      "Driven passing: Develop firm, accurate passes over distance.",
+      "Receiving: Direct the first touch to facilitate the next action.",
+      "Body orientation: Adjust body shape based on pressure, space and available options.",
+      "Turning: Receive and turn under pressure from multiple directions.",
+      "Combination play: Execute one-touch combinations, layoffs and third-player actions.",
+      "Aerial control: Control bouncing and airborne balls using legal body surfaces.",
+      "Crossing: Deliver low crosses, cutbacks and developing lofted deliveries.",
+      "Finishing: Finish first-time, under pressure, from different angles and with either foot.",
+      "Defending: Execute controlled tackles, interceptions and recovery movements.",
+      "Awareness: Scan consistently and begin identifying the next action before receiving.",
+      "Expanded receiving and ball control",
+      "Receive at game speed with varying ball speeds, angles, trajectories and movement; adapt stride and first-touch distance to the next action.",
+      "Control or redirect airborne and bouncing balls with feet, thighs or chest under pressure; anticipate landing and choose timing and surface.",
+      "Manipulate approaching defenders with body orientation and deception; eliminate pressure when possible, meet or let the pass travel, and secure possession with back to goal.",
+      "Absorb or redirect driven passes, intercept underhit deliveries, recover passes behind the body, change direction or receive across the body at pace, disguise or omit a touch when useful, and execute first-time passes and finishes.",
+      "Success indicator: A player can play quickly without depending on extra touches, their dominant foot or excessive time and space."
+    ]
+  },
+  "gamePages": {
+    "U8": [
+      "U8 – Recognize the game around you",
+      "Objective: Develop awareness beyond the ball.",
+      "Attacking on the ball",
+      "Recognize open space and dribble toward it.",
+      "Recognize a blocked path, open teammate and unobstructed path to goal.",
+      "Begin choosing between dribbling, passing and shooting.",
+      "Attacking off the ball",
+      "Move away from teammates rather than crowding the ball.",
+      "Move into space to receive a pass; begin providing support.",
+      "Defending",
+      "Recognize opponent possession and which goal to protect.",
+      "Approach the ball carrier and begin positioning between opponent and goal.",
+      "Transitions",
+      "Recognize possession changes and begin reacting immediately.",
+      "Training environments: 1v1, 2v1, 2v2, 3v3, 4v4.",
+      "Success indicator: Makes intentional decisions based on space, teammates and opponents rather than simply following the ball.",
+      "Guided discovery: Where is the space? Where is the goal? Who can help you?"
+    ],
+    "U9": [
+      "U9 – Recognize simple advantages",
+      "Objective: Understand how teammates and opponents influence decisions.",
+      "Attacking on the ball",
+      "Recognize 1v1 and simple 2v1 opportunities.",
+      "Recognize when passing is preferable to dribbling, when a defender commits, and when to accelerate.",
+      "Recognize when to shoot rather than take another touch.",
+      "Attacking off the ball",
+      "Create a passing angle and move after passing.",
+      "Recognize when standing behind a defender blocks a pass.",
+      "Begin understanding width, depth and when support is needed.",
+      "Defending",
+      "Recognize press versus delay and vulnerability after a poor touch.",
+      "Recognize when a teammate is already pressing; protect the goal rather than chase the ball.",
+      "Transitions",
+      "Look to attack after winning possession; react to loss by attempting to regain or protect the goal.",
+      "Training environments: 1v1, 2v1, 2v2, 3v2, 3v3, 4v4.",
+      "Success indicator: Recognizes that combining with a teammate can create an advantage.",
+      "Guided discovery: Can you beat that player? When could you pass? Where could you move to help?"
+    ],
+    "U10": [
+      "U10 – Exploit numerical advantages",
+      "Objective: Solve basic tactical problems involving multiple players.",
+      "Attacking on the ball",
+      "Recognize and exploit 2v1 and 3v2 opportunities.",
+      "Engage a defender before releasing the ball when useful.",
+      "Recognize a blocked passing lane and dribble if the defender does not engage.",
+      "Identify forward gaps; retain possession rather than force penetration.",
+      "Attacking off the ball",
+      "Create supporting angles and distances; adjust as the ball moves.",
+      "Recognize give-and-go opportunities and when to move away to create space.",
+      "Support in front, beside or behind the ball; begin recognizing blind sides.",
+      "Defending",
+      "Recognize first and second defender roles: pressure and cover.",
+      "Know when to close quickly, slow down or intercept.",
+      "Protect central areas and avoid multiple defenders chasing the same attacker.",
+      "Transitions",
+      "Identify forward options after regaining possession.",
+      "Recognize immediate pressure opportunities versus recovery.",
+      "Training environments: 2v1, 2v2, 3v2, 3v3, 4v3, 4v4, directional possession.",
+      "Success indicator: Recognizes and solves a numerical advantage without coach instructions.",
+      "Guided discovery: How can you create a 2v1? What if the defender comes toward you? Where is pressure coming from?"
+    ],
+    "U11": [
+      "U11 – Create advantages",
+      "Objective: Actively create opportunities rather than only recognizing them.",
+      "Attacking on the ball",
+      "Recognize numerical superiority, equality and inferiority; create local 2v1s.",
+      "Draw defenders out; recognize line-breaking opportunities.",
+      "Recognize congestion and opportunities to switch play.",
+      "Choose penetration versus retention and identify third-player combinations.",
+      "Attacking off the ball",
+      "Check toward or move away from the ball; recognize overlaps and underlaps.",
+      "Create space for teammates; receive between lines; maintain width when useful.",
+      "Time movements to the ball carrier and move behind defenders.",
+      "Defending",
+      "Recognize pressure, cover and balance; cover versus track an attacker.",
+      "Direct opponents away from danger; deny penetrating passes.",
+      "Identify pressing triggers such as poor touches and difficult passes; maintain compactness when needed.",
+      "Transitions",
+      "Recognize counterattacks and temporary disorganization.",
+      "Choose counterpress versus recovery; secure possession when immediate attack is not appropriate.",
+      "Training environments: 3v2, 3v3, 4v3, 4v4, 5v4, directional transition games.",
+      "Success indicator: Manipulates space and opponents through movement and decisions.",
+      "Guided discovery: How can you create space for a teammate? What if we attract that defender? Where can we break their line?"
+    ],
+    "U12": [
+      "U12 – Anticipate and manipulate the game",
+      "Objective: Develop independent decisions in preparation for 11v11.",
+      "Attacking on the ball",
+      "Recognize local overloads and create favorable 1v1s.",
+      "Attract pressure to create space elsewhere; break lines and switch play.",
+      "Adjust tempo; anticipate the next action before receiving.",
+      "Recognize when playing backward facilitates playing forward.",
+      "Attacking off the ball",
+      "Occupy spaces between and behind lines; unmark before receiving.",
+      "Maintain positional discipline or rotate when appropriate.",
+      "Coordinate movements, third-player runs and decoy runs.",
+      "Anticipate where the next passing option is needed.",
+      "Defending",
+      "Recognize coordinated pressing; choose press, delay, cover or recover.",
+      "Anticipate passing options and decide whether to intercept or hold shape.",
+      "Protect central areas or apply wide pressure as appropriate.",
+      "Recognize dangerous runs, hand off marking and anticipate consequences of leaving position.",
+      "Transitions",
+      "Anticipate possession changes; recognize counterpress based on nearby support.",
+      "Choose counterattack versus retention and immediate forward play when appropriate.",
+      "Provide defensive balance while attacking.",
+      "Training environments: Variable overloads, directional possession, 4v4–9v9, continuous transitions.",
+      "Success indicator: Anticipates situations and adapts independently to teammates, opponents, space and phase.",
+      "Guided discovery: What will happen next? How can we manipulate the opponent? Where will our advantage be after the next pass?"
+    ]
+  },
+  "assessmentTargets": [
+    "2.0",
+    "2.5",
+    "3.0",
+    "3.5",
+    "4.0",
+    "4.5"
+  ]
+}
