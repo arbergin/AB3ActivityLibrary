@@ -42,3 +42,7 @@ Added 105 technical templates in `lib/curriculumU9Technical.json`. U9 lookup is 
 
 ## U10 Intermediate full curriculum
 Added 105 technical templates in `lib/curriculumU10Technical.json` (35 competency groups). U10 now shares overlapping Game Intelligence activities across tabs, including technical Combination play, and adds technical Scanning. All 69 displayed rows across eight tabs resolve to exactly three activities for each of U9 and U10. Total registry: 300 unique activities, 150 per age. New templates use reusable directional field layouts (primarily 2v1, 3v2 and 4v4), with competency-specific starting instructions and questions. Gentle aerial feeds are introduced without contested aerial challenges or heading. Strict registry TypeScript checking and automated coverage, ID, coordinate, player count and instructional section checks passed. Full Next.js build, live browser testing, individual visual diagram inspection and end-to-end saving were not performed. No database or dependency changes.
+
+## U8 Intermediate expansion
+
+150 templates across 50 unique competency groups in `lib/curriculumU8Intermediate.json`. Combination play is shared between the technical and game-intelligence rows. Chest control is not a required U8 milestone; its activities focus on safe low-ball control. Thigh exposure is optional. Diagrams use reusable starting layouts. U9 and U10 templates are unchanged.

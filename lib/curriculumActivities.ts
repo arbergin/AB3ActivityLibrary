@@ -1,5 +1,6 @@
 import type { Activity, ActivityCreatorObject, ActivityCreatorLine, ActivityCreatorStateV3 } from "@/types/activity";
 
+import u8IntermediateGroups from "./curriculumU8Intermediate.json";
 import u10TechnicalGroups from "./curriculumU10Technical.json";
 import u9TechnicalGroups from "./curriculumU9Technical.json";
 import u9GameIntelligenceGroups from "./curriculumU9GameIntelligence.json";
@@ -79,7 +80,7 @@ export const numericalAdvantagesActivities: CurriculumActivity[] = [
 
 export type CurriculumActivityGroup = { age: string; proficiency: string; area: string; domain?: string; competency: string; milestone: string; activities: CurriculumActivity[] };
 
-export const curriculumActivityGroups: CurriculumActivityGroup[] = [{ age: "U10", proficiency: "Intermediate", area: "Game Intelligence", competency: "Numerical advantages", milestone: "Exploit 2v1 / 3v2", activities: numericalAdvantagesActivities }, ...(u10GameIntelligenceGroups as CurriculumActivityGroup[]), ...(u9GameIntelligenceGroups as CurriculumActivityGroup[]), ...(u9TechnicalGroups as CurriculumActivityGroup[]), ...(u10TechnicalGroups as CurriculumActivityGroup[])];
+export const curriculumActivityGroups: CurriculumActivityGroup[] = [{ age: "U10", proficiency: "Intermediate", area: "Game Intelligence", competency: "Numerical advantages", milestone: "Exploit 2v1 / 3v2", activities: numericalAdvantagesActivities }, ...(u10GameIntelligenceGroups as CurriculumActivityGroup[]), ...(u9GameIntelligenceGroups as CurriculumActivityGroup[]), ...(u9TechnicalGroups as CurriculumActivityGroup[]), ...(u10TechnicalGroups as CurriculumActivityGroup[]), ...(u8IntermediateGroups as CurriculumActivityGroup[])];
 
 export const activityDetailSections = (template: CurriculumActivity): { title: string; items: string[] }[] => [
   {title:"Starting the Activity",items:template.startingConditions}, {title:"Rules",items:template.rules}, {title:"Restart and Rotation",items:template.restartAndRotation}, {title:"Progressions",items:template.progressions}, {title:"Regressions",items:template.regressions}, {title:"Coaching Points",items:template.coachingPoints}, {title:"Guided Discovery",items:template.questions}
