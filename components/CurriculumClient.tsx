@@ -77,8 +77,10 @@ export default function CurriculumClient() {
       <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">Age group</h2>
       <TabButtons items={data.ages} selected={age} onSelect={setAge} label="Age group" />
       <div className="mt-4 rounded-lg bg-slate-50 p-4">
-        <h2 className="text-xl font-bold">{age} — {progression[1]}</h2>
-        <p className="mt-1 text-sm text-slate-700">{progression[2]}</p>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <h2 className="text-xl font-bold">{age} — {progression[1]}</h2>
+          <p className="min-w-0 text-sm text-slate-700">{progression[2]}</p>
+        </div>
         <p className="mt-1 text-sm text-slate-700"><strong>Game intelligence:</strong> {intelligence[2]} · {intelligence[3]}</p>
       </div>
       <h2 className="mb-2 mt-5 text-xs font-bold uppercase tracking-wide text-slate-500">Proficiency level</h2>
