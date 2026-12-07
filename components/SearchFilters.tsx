@@ -50,6 +50,8 @@ export default function SearchFilters({
   onClearFilters,
   searchMessage,
 }: SearchFiltersProps) {
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [curriculumOpen, setCurriculumOpen] = useState(false);
   const [dropdownOptions, setDropdownOptions] = useState<ActivityFormDropdownOptions>(
     defaultDropdownOptions
   );
@@ -125,7 +127,7 @@ export default function SearchFilters({
 
       </div>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <label className="grid min-w-0 gap-2">
           <span className="text-sm font-semibold text-slate-700">
             Activity Name
@@ -175,8 +177,31 @@ export default function SearchFilters({
         </label>
       </div>
 
-      <details className="mt-4 rounded-lg border p-3">
-        <summary className="cursor-pointer text-sm font-semibold text-slate-700">Advanced Search{advancedFilterCount > 0 ? ` (${advancedFilterCount})` : ""}</summary>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          aria-expanded={advancedOpen}
+          aria-controls="advanced-search-panel"
+          onClick={() => setAdvancedOpen(open => !open)}
+          className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-semibold text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-500 ${advancedOpen ? "border-slate-400 bg-slate-100" : "border-slate-300 bg-white hover:bg-slate-50"}`}
+        >
+          <span aria-hidden="true" className="text-xs">{advancedOpen ? "▼" : "▶"}</span>
+          Advanced Search{advancedFilterCount > 0 ? ` (${advancedFilterCount})` : ""}
+        </button>
+        <button
+          type="button"
+          aria-expanded={curriculumOpen}
+          aria-controls="curriculum-search-panel"
+          onClick={() => setCurriculumOpen(open => !open)}
+          className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-semibold text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-500 ${curriculumOpen ? "border-slate-400 bg-slate-100" : "border-slate-300 bg-white hover:bg-slate-50"}`}
+        >
+          <span aria-hidden="true" className="text-xs">{curriculumOpen ? "▼" : "▶"}</span>
+          Curriculum Search{curriculumFilterCount > 0 ? ` (${curriculumFilterCount})` : ""}
+        </button>
+      </div>
+
+      <div id="advanced-search-panel" hidden={!advancedOpen} className="mt-3 rounded-lg bg-slate-50 p-3">
+        <h3 className="text-sm font-semibold text-slate-700">Advanced Search</h3>
         <div className="mt-3 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <label className="grid min-w-0 gap-2">
             <span className="text-sm font-semibold text-slate-700">
@@ -280,17 +305,17 @@ export default function SearchFilters({
           </div>
 
 
-      </details>
+      </div>
 
-      <details className="mt-4 rounded-lg border p-3">
-        <summary className="cursor-pointer text-sm font-semibold text-slate-700">Curriculum Search{curriculumFilterCount > 0 ? ` (${curriculumFilterCount})` : ""}</summary>
+      <div id="curriculum-search-panel" hidden={!curriculumOpen} className="mt-3 rounded-lg bg-slate-50 p-3">
+        <h3 className="text-sm font-semibold text-slate-700">Curriculum Search</h3>
         {curriculumError && <p role="alert" className="text-sm text-red-700">Unable to load curriculum filter options. Refresh to retry.</p>}
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <label className="grid gap-1 text-sm">Activity Source<select className="rounded border p-2" value={filters.activitySource||""} onChange={e=>updateFilter("activitySource",e.target.value)}><option value="">All Activities</option><option value="curriculum">Curriculum Activities</option><option value="regular">Non-Curriculum Activities</option></select></label>
           {curriculumFields.map(([key,label])=><label className="grid gap-1 text-sm" key={key}>{label}<select className="min-w-0 rounded border p-2" value={filters[key]||""} onChange={e=>updateFilter(key,e.target.value)}><option value="">All</option>{[...new Set(curriculumRows.map(row=>row[key]))].sort().map(value=><option key={value} value={value}>{key==="curriculum"?curriculumRows.find(row=>row.curriculum===value)?.curriculumName:value}</option>)}</select></label>)}
         </div>
-      </details>
-      <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
+      </div>
+      <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
         <label className="grid w-full min-w-0 gap-2 sm:w-64">
           <span className="text-sm font-semibold text-slate-700">Sort By</span>
           <select
