@@ -79,3 +79,6 @@ All 150 U9 templates (105 technical and 45 game intelligence) replaced with age-
 
 ## U11 Intermediate redesign
 Replaced 150 templates across 50 competencies; existing IDs and competency mappings retained. Compared exact diagram signatures and names against 450 redesigned U8–U10 activities. Other ages unchanged. No heading in service activities; use safe, controlled feeds. Exact uniqueness is not a measure of pedagogical quality.
+
+## U12 Intermediate redesign
+Replaced 150 templates across 50 competencies; existing IDs and competency mappings retained. Compared exact diagram signatures and names against 600 redesigned U8–U11 activities. Other ages unchanged. No heading in service activities; use safe, controlled feeds. Exact uniqueness is not a measure of pedagogical quality.
