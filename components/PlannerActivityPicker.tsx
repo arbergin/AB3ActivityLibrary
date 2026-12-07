@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import {getCurriculumAssociations,type CurriculumAssociation} from "@/lib/curriculumDatabase";
 import SearchFilters from "@/components/SearchFilters";
 import type {
   SearchFilterValues,
@@ -192,6 +193,8 @@ export default function PlannerActivityPicker({
   onSelect,
   onClose,
 }: PlannerActivityPickerProps) {
+  const [curriculumRows,setCurriculumRows]=useState<CurriculumAssociation[]>([]);
+  useEffect(()=>{let active=true;getCurriculumAssociations().then(rows=>{if(active)setCurriculumRows(rows)}).catch(console.error);return()=>{active=false}},[]);
   const [filters, setFilters] = useState<SearchFilterValues>(emptyFilters);
   const [appliedFilters, setAppliedFilters] =
     useState<SearchFilterValues>(emptyFilters);
@@ -207,7 +210,7 @@ export default function PlannerActivityPicker({
 
   function handleSearch() {
     const hasCriteria = Object.values(filters).some(
-      (value) => value.trim() !== ""
+      (value) => typeof value === "string" && value.trim() !== ""
     );
 
     if (!hasCriteria && !myActivitiesOnly) {
@@ -241,6 +244,10 @@ export default function PlannerActivityPicker({
     return activities
       .filter((activity) => !activity.hidden)
       .filter((activity) => {
+        if(appliedFilters.activitySource==="curriculum"&&!activity.isCurriculumActivity)return false;
+        if(appliedFilters.activitySource==="regular"&&activity.isCurriculumActivity)return false;
+        const keys=["curriculum","ageGroup","proficiency","competencyArea","competency"] as const;
+        if(keys.some(key=>appliedFilters[key])&&!curriculumRows.some(row=>row.activityId===activity.id&&keys.every(key=>!appliedFilters[key]||row[key]===appliedFilters[key])))return false;
         if (
           appliedMyActivitiesOnly &&
           !activity.createdBy
@@ -312,6 +319,7 @@ export default function PlannerActivityPicker({
   }, [
     activities,
     appliedFilters,
+    curriculumRows,
     appliedMyActivitiesOnly,
     hasSearched,
     sortValue,

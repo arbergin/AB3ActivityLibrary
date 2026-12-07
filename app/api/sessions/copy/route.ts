@@ -43,10 +43,11 @@ export async function POST(request: NextRequest) {
     const files: Record<string, { source: string; path: string }> = {};
     for (const activity of bundle.activities) {
       if (!activity.file_path) continue;
-      if (activity.file_bucket && activity.file_bucket !== bucket) throw new Error("An activity uses an unsupported file bucket.");
+      const sourceBucket = activity.file_bucket || bucket;
+      if (sourceBucket !== bucket && sourceBucket !== "curriculum-activity-files") throw new Error("An activity uses an unsupported file bucket.");
       const extension = activity.file_path.match(/\.([a-zA-Z0-9]{1,10})$/)?.[1] ?? "file";
       const path = `activities/session_copy_${randomUUID()}.${extension}`;
-      const result = await supabaseAdmin.storage.from(bucket).copy(activity.file_path, path);
+      const result = sourceBucket === bucket ? await supabaseAdmin.storage.from(bucket).copy(activity.file_path, path) : await (async()=>{const download=await supabaseAdmin.storage.from(sourceBucket).download(activity.file_path!);if(download.error||!download.data)throw new Error("Unable to download Curriculum preview.");return supabaseAdmin.storage.from(bucket).upload(path,download.data,{contentType:activity.file_type||"image/png",upsert:false});})();
       if (result.error) throw new Error(`Unable to copy the file for ${activity.activity_name}.`);
       paths.push(path);
       files[activity.id] = { source: activity.file_path, path };

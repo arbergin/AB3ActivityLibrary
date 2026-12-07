@@ -95,13 +95,13 @@ function isUuid(value: string) {
   return uuidPattern.test(value);
 }
 
-export function getPublicActivityFileUrl(filePath?: string) {
+export function getPublicActivityFileUrl(filePath?: string, bucket = ACTIVITY_FILES_BUCKET) {
   if (!filePath) {
     return undefined;
   }
 
   const { data } = supabase.storage
-    .from(ACTIVITY_FILES_BUCKET)
+    .from(bucket)
     .getPublicUrl(filePath);
 
   return data.publicUrl;
@@ -139,28 +139,19 @@ export async function uploadActivityFile(activity: Activity) {
 }
 
 export async function getSupabaseActivities(): Promise<Activity[]> {
-  const { data, error } = await supabase
-    .from("activities")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error("Supabase activities list failed:", {
-      message: error.message,
-      details: error.details,
-      hint: error.hint,
-      code: error.code,
-    });
-
-    throw error;
+  const data: SupabaseActivityRow[] = [];
+  // PostgREST commonly caps responses at 1000 rows; use smaller deterministic pages.
+  for (let offset = 0; ; offset += 250) {
+    const { data: page, error } = await supabase.from("activities").select("*")
+      .order("created_at", {ascending:false}).order("id").range(offset, offset + 249);
+    if (error) throw error;
+    data.push(...((page || []) as SupabaseActivityRow[]));
+    if (!page || page.length < 250) break;
   }
-
   return ((data || []) as SupabaseActivityRow[]).map((row) => {
     const activity = supabaseRowToActivity(row);
 
-    activity.previewDataUrl = getPublicActivityFileUrl(
-      row.file_path || undefined
-    );
+    activity.previewDataUrl = getPublicActivityFileUrl(row.file_path || undefined, row.file_bucket || ACTIVITY_FILES_BUCKET);
 
     return activity;
   });
@@ -198,7 +189,7 @@ export async function getSupabaseActivityById(
   const row = data as SupabaseActivityRow;
   const activity = supabaseRowToActivity(row);
 
-  activity.previewDataUrl = getPublicActivityFileUrl(row.file_path || undefined);
+  activity.previewDataUrl = getPublicActivityFileUrl(row.file_path || undefined, row.file_bucket || ACTIVITY_FILES_BUCKET);
 
   return activity;
 }
@@ -241,9 +232,7 @@ export async function createSupabaseActivity(
   const row = data as SupabaseActivityRow;
   const savedActivity = supabaseRowToActivity(row);
 
-  savedActivity.previewDataUrl = getPublicActivityFileUrl(
-    row.file_path || undefined
-  );
+  savedActivity.previewDataUrl = getPublicActivityFileUrl(row.file_path || undefined, row.file_bucket || ACTIVITY_FILES_BUCKET);
 
   return savedActivity;
 }
@@ -285,11 +274,14 @@ export async function duplicateSupabaseActivity(
   const sourceActivity = supabaseRowToActivity(sourceRow);
   const copiedActivity: Activity = {
     ...sourceActivity,
+    isCurriculumActivity: false,
+    curriculumTemplateKey: undefined,
+    copiedFromActivityId: sourceActivity.isCurriculumActivity ? sourceActivity.id : undefined,
     id: crypto.randomUUID(),
     activityName: `${sourceActivity.activityName} - Copy`,
     createdBy: user.email,
     hidden: false,
-    visibility: "club",
+    visibility: sourceActivity.isCurriculumActivity ? "private" : "club",
     clubId: null,
     createdAt: undefined,
     updatedAt: undefined,
@@ -301,7 +293,7 @@ export async function duplicateSupabaseActivity(
 
   if (sourceRow.file_path) {
     const { data: fileBlob, error: downloadError } = await supabase.storage
-      .from(ACTIVITY_FILES_BUCKET)
+      .from(sourceRow.file_bucket || ACTIVITY_FILES_BUCKET)
       .download(sourceRow.file_path);
 
     if (downloadError) {
@@ -358,9 +350,7 @@ export async function duplicateSupabaseActivity(
 
   const copiedRow = data as SupabaseActivityRow;
   const savedCopy = supabaseRowToActivity(copiedRow);
-  savedCopy.previewDataUrl = getPublicActivityFileUrl(
-    copiedRow.file_path || undefined
-  );
+  savedCopy.previewDataUrl = getPublicActivityFileUrl(copiedRow.file_path || undefined, copiedRow.file_bucket || ACTIVITY_FILES_BUCKET);
 
   return savedCopy;
 }
@@ -437,9 +427,7 @@ export async function updateSupabaseActivityPreviewMetadata(
 
   const row = data as SupabaseActivityRow;
   const savedActivity = supabaseRowToActivity(row);
-  savedActivity.previewDataUrl = getPublicActivityFileUrl(
-    row.file_path || undefined
-  );
+  savedActivity.previewDataUrl = getPublicActivityFileUrl(row.file_path || undefined, row.file_bucket || ACTIVITY_FILES_BUCKET);
 
   return savedActivity;
 }
@@ -484,9 +472,7 @@ export async function updateSupabaseActivity(
   const row = data as SupabaseActivityRow;
   const updatedActivity = supabaseRowToActivity(row);
 
-  updatedActivity.previewDataUrl = getPublicActivityFileUrl(
-    row.file_path || undefined
-  );
+  updatedActivity.previewDataUrl = getPublicActivityFileUrl(row.file_path || undefined, row.file_bucket || ACTIVITY_FILES_BUCKET);
 
   return updatedActivity;
 }
@@ -522,9 +508,7 @@ export async function updateSupabaseActivityHidden(
   const row = data as SupabaseActivityRow;
   const updatedActivity = supabaseRowToActivity(row);
 
-  updatedActivity.previewDataUrl = getPublicActivityFileUrl(
-    row.file_path || undefined
-  );
+  updatedActivity.previewDataUrl = getPublicActivityFileUrl(row.file_path || undefined, row.file_bucket || ACTIVITY_FILES_BUCKET);
 
   return updatedActivity;
 }
@@ -536,7 +520,7 @@ export async function deleteSupabaseActivity(id: string): Promise<void> {
 
   const { data, error: lookupError } = await supabase
     .from("activities")
-    .select("file_path")
+    .select("file_path, is_curriculum_activity")
     .eq("id", id)
     .single();
 
@@ -552,12 +536,13 @@ export async function deleteSupabaseActivity(id: string): Promise<void> {
     throw lookupError;
   }
 
-  const row = data as { file_path: string | null } | null;
+  const row = data as { file_path: string | null; is_curriculum_activity: boolean } | null;
+  if (row?.is_curriculum_activity) throw new Error("Official activities cannot be deleted.");
 
   const { error: deleteError } = await supabase
     .from("activities")
     .delete()
-    .eq("id", id);
+    .eq("id", id).select("id").single();
 
   if (deleteError) {
     console.error("Supabase activity delete failed:", {

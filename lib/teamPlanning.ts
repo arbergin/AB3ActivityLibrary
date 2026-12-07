@@ -872,7 +872,7 @@ export async function getStandaloneSessionBundle(id: string) {
     team:{...rowToPlanningTeam(bundle.team),isOwner:bundle.team.user_id===userId},
     weeks:bundle.weeks.map(rowToPlanningWeek), practices:bundle.practices.map(rowToPlanningPractice),
     activityRows:bundle.activityRows.map(rowToPlanningPracticeActivity), notes:bundle.notes.map(rowToPlanningNote),
-    activities:bundle.activities.map(row=>({...supabaseRowToActivity(row),previewDataUrl:getPublicActivityFileUrl(row.file_path??undefined)})),
+    activities:bundle.activities.map(row=>({...supabaseRowToActivity(row),previewDataUrl:getPublicActivityFileUrl(row.file_path??undefined,row.file_bucket)})),
   };
 }
 

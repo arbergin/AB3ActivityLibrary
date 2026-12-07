@@ -6,6 +6,12 @@ import SearchResultsPanel from "@/components/SearchResultsPanel";
 import { getCurrentUserProfile } from "@/lib/userProfile";
 
 export type SearchFilterValues = {
+  activitySource?: string;
+  curriculum?: string;
+  ageGroup?: string;
+  proficiency?: string;
+  competencyArea?: string;
+  competency?: string;
   activityName: string;
   fieldLocation: string;
   gamePhase: string;
@@ -26,6 +32,7 @@ export type SearchSortValue =
   | "playersHighToLow";
 
 const emptyFilters: SearchFilterValues = {
+  activitySource:"", curriculum:"", ageGroup:"", proficiency:"", competencyArea:"", competency:"",
   activityName: "",
   fieldLocation: "",
   gamePhase: "",
@@ -84,7 +91,7 @@ function isSearchFilterValues(value: unknown): value is SearchFilterValues {
 }
 
 function hasSearchCriteria(filters: SearchFilterValues) {
-  return Object.values(filters).some((value) => value.trim() !== "");
+  return Object.values(filters).some((value) => typeof value === "string" && value.trim() !== "");
 }
 
 
@@ -198,11 +205,11 @@ export default function SearchPageClient() {
         ) as Partial<PersistedSearchPageState>;
 
         if (isSearchFilterValues(savedState.filters)) {
-          setFilters(savedState.filters);
+          setFilters({...emptyFilters,...savedState.filters});
         }
 
         if (isSearchFilterValues(savedState.appliedFilters)) {
-          setAppliedFilters(savedState.appliedFilters);
+          setAppliedFilters({...emptyFilters,...savedState.appliedFilters});
         }
 
         // Do not restore the restricted filter until current permissions are checked.

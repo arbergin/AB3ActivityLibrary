@@ -1169,6 +1169,7 @@ export default function ActivityViewClient({
     setIsCreatingCopy(true);
 
     try {
+      if (activity.isCurriculumActivity) { router.push(`/create/curriculum/${activity.id}`); return; }
       const copiedActivity = await duplicateSupabaseActivity(activity.id);
       router.push(`/activity/${copiedActivity.id}/edit`);
     } catch (error) {
@@ -1347,6 +1348,7 @@ export default function ActivityViewClient({
                     <AddToSessionButton activityId={activity.id} onMessage={setActionMessage} />
                   )}
 
+                  {activity.isCurriculumActivity && <span className="self-center text-xs font-semibold text-[#0d2140]">Official Curriculum</span>}
                   {showCreateCopy && (
                     <button
                       type="button"

@@ -351,6 +351,7 @@ export default function ActivityMetadataForm({
       positionsInvolved: positionsInvolved.trim(),
       numberOfPlayers: numberOfPlayers ? Number(numberOfPlayers) : "",
       activityDetails: activityDetails.trim(),
+      copiedFromActivityId: initialActivity?.copiedFromActivityId || initialMetadata?.copiedFromActivityId,
       createdBy: initialActivity?.createdBy || "Coach User",
       hidden: initialActivity?.hidden || false,
       visibility,

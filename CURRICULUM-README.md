@@ -93,3 +93,6 @@ Replaced 75 templates across 25 competencies; existing IDs and competency mappin
 - `/curriculum/u8-u13-development` contains the existing development curriculum and its unchanged activity templates.
 - `lib/curriculumCatalog.ts` lists curricula and their display metadata. Add a catalog entry and matching route for future curricula. Counts are display metadata and should be updated when content expands.
 - The existing session storage selection key and draft creation route are unchanged. Draft return links lead back to the development curriculum.
+
+## Phase 3 pilot
+See separate Phase 3 deployment SQL and README. Published database records replace matching JSON templates; remaining templates stay intact. Official web activities are copy-only during pilot, including for administrators.

@@ -39,6 +39,7 @@ type ActivityRow = {
   created_at: string | null;
   updated_at: string | null;
   file_path: string | null;
+  file_bucket: string | null;
   creator_state: ActivityCreatorState | null;
 };
 
@@ -191,16 +192,13 @@ async function accessibleRows(request: NextRequest) {
     return { user: null, rows: [] as ActivityRow[], error: "You must be logged in to search the AB3 Activity Library." };
   }
 
-  const { data, error } = await supabaseAdmin
-    .from("activities")
-    .select(
-      "id, activity_name, activity_details, field_location, game_phase, category, positions_involved, number_of_players, created_by, club_id, visibility, hidden, created_at, updated_at, file_path, creator_state"
-    );
-
-  if (error) {
-    throw error;
+  const data: ActivityRow[]=[];
+  for(let offset=0;;offset+=250){
+    const {data:page,error}=await supabaseAdmin.from("activities").select("id, activity_name, activity_details, field_location, game_phase, category, positions_involved, number_of_players, created_by, club_id, visibility, hidden, created_at, updated_at, file_path, file_bucket, creator_state").order("id").range(offset,offset+249);
+    if(error)throw error;
+    data.push(...((page||[]) as ActivityRow[]));
+    if(!page||page.length<250)break;
   }
-
   const rows = ((data || []) as ActivityRow[]).filter(
     (row) => canView(row, user) && isValidCreatorState(row.creator_state) && (!row.hidden || isOwner(row, user))
   );
@@ -251,7 +249,7 @@ export async function POST(request: NextRequest) {
     const results = sortRows(filtered, sortValue).slice(0, 200).map((row) => {
       const owner = isOwner(row, user);
       const previewURL = row.file_path
-        ? supabaseAdmin.storage.from(ACTIVITY_FILES_BUCKET).getPublicUrl(row.file_path).data.publicUrl
+        ? supabaseAdmin.storage.from(row.file_bucket || ACTIVITY_FILES_BUCKET).getPublicUrl(row.file_path).data.publicUrl
         : null;
 
       return {

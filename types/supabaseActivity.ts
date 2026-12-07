@@ -16,6 +16,9 @@ export type SupabaseActivityRow = {
   visibility: ActivityVisibility;
   club_id: string | null;
 
+  is_curriculum_activity?: boolean;
+  curriculum_template_key?: string | null;
+  copied_from_activity_id?: string | null;
   activity_source: "import" | "create" | null;
   creator_state: ActivityCreatorState | null;
 
@@ -42,6 +45,9 @@ export function supabaseRowToActivity(row: SupabaseActivityRow): Activity {
     hidden: row.hidden,
     visibility: row.visibility || "private",
     clubId: row.club_id,
+    isCurriculumActivity: row.is_curriculum_activity === true,
+    curriculumTemplateKey: row.curriculum_template_key || undefined,
+    copiedFromActivityId: row.copied_from_activity_id || undefined,
     activitySource: row.activity_source || (row.creator_state ? "create" : "import"),
     creatorState: row.creator_state || undefined,
     fileName: row.file_name || undefined,
@@ -72,6 +78,7 @@ export function activityToSupabaseInsert(
     club_id: activity.clubId || null,
 
     activity_source: activity.activitySource || (activity.creatorState ? "create" : "import"),
+    ...(activity.copiedFromActivityId ? {copied_from_activity_id: activity.copiedFromActivityId} : {}),
     creator_state: activity.creatorState || null,
 
     file_name: activity.fileName || null,

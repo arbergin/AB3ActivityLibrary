@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import AddToSessionButton from "@/components/AddToSessionButton";
+import {getCurriculumAssociations, type CurriculumAssociation} from "@/lib/curriculumDatabase";
 import ActivityDownloadButton from "@/components/ActivityDownloadButton";
 import { getActivityCreatorFrameCount } from "@/lib/activityCreatorFrames";
 import {
@@ -234,6 +236,8 @@ export default function SearchResultsPanel({
   refreshKey,
 }: SearchResultsPanelProps) {
   const router = useRouter();
+  const [curriculumRows,setCurriculumRows]=useState<CurriculumAssociation[]>([]);
+  const [curriculumError,setCurriculumError]=useState(false);
   const [activities, setActivities] = useState<ActivityWithSource[]>([]);
   const [selectedActivity, setSelectedActivity] = useState<
     ActivityWithSource | undefined
@@ -338,6 +342,7 @@ export default function SearchResultsPanel({
         }));
 
       setActivities(supabaseActivitiesWithSource);
+      try {setCurriculumRows(await getCurriculumAssociations());setCurriculumError(false);} catch {setCurriculumRows([]);setCurriculumError(true);}
       setActionMessage("");
     } catch (error) {
       console.error("Unable to load activities from Supabase.", error);
@@ -378,6 +383,10 @@ export default function SearchResultsPanel({
     if (!hasSearched) return [];
 
     return searchableActivities.filter((activity) => {
+      if(filters.activitySource==="curriculum" && !activity.isCurriculumActivity)return false;
+      if(filters.activitySource==="regular" && activity.isCurriculumActivity)return false;
+      const keys=["curriculum","ageGroup","proficiency","competencyArea","competency"] as const;
+      if(keys.some(key=>filters[key]) && !curriculumRows.some(row=>row.activityId===activity.id && keys.every(key=>!filters[key]||row[key]===filters[key])))return false;
       const activityNameMatchesFilter = activityNameMatches(
         activity.activityName ?? "",
         filters.activityName
@@ -422,7 +431,7 @@ export default function SearchResultsPanel({
         detailsMatch
       );
     });
-  }, [hasSearched, searchableActivities, filters, hasActivityDetailsOnly, noActivityDetailsOnly]);
+  }, [hasSearched, searchableActivities, filters, hasActivityDetailsOnly, noActivityDetailsOnly, curriculumRows]);
 
   const visibleActivities = useMemo(() => {
     return [...filteredActivities].sort((activityA, activityB) => {
@@ -798,6 +807,7 @@ export default function SearchResultsPanel({
     setIsCreatingCopy(true);
 
     try {
+      if (selectedActivity.isCurriculumActivity) { router.push(`/create/curriculum/${selectedActivity.id}`); return; }
       const copiedActivity = await duplicateSupabaseActivity(selectedActivity.id);
       router.push(`/activity/${copiedActivity.id}/edit`);
     } catch (error) {
@@ -910,6 +920,7 @@ export default function SearchResultsPanel({
                   <div className="min-w-0">
                     <div className="break-words font-semibold text-slate-800">
                       {activity.activityName}
+                      {activity.isCurriculumActivity && <span className="ml-1 text-xs text-slate-500">Curriculum</span>}
                     </div>
 
                     <div className="mt-1 min-w-0 text-xs text-slate-500">
@@ -959,6 +970,7 @@ export default function SearchResultsPanel({
       <section className="w-full min-w-0 max-w-full rounded-xl bg-white p-4 shadow-sm sm:p-6 xl:sticky xl:top-24 xl:max-h-[calc(100vh-7rem)] xl:self-start xl:overflow-y-auto">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-base font-bold text-slate-900">Activity Detail</h2>
+          {curriculumError && <p role="alert" className="text-xs text-red-700">Curriculum associations unavailable; refresh to retry filters.</p>}
 
           {selectedActivity && (
             <div className="ab3-detail-actions grid w-full min-w-0 max-w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-end">
@@ -967,6 +979,7 @@ export default function SearchResultsPanel({
                     onMessage={setDownloadMessage}
                   />
 
+              {selectedActivity.isCurriculumActivity && <AddToSessionButton activityId={selectedActivity.id} onMessage={setActionMessage}/>}
               <button
                 type="button"
                 onClick={handleCreateCopy}

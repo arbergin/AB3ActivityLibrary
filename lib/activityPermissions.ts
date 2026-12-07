@@ -31,6 +31,8 @@ export function canManageActivity(
     return false;
   }
 
+  // During pilot, official originals are read-only even for web administrators.
+  if (activity.isCurriculumActivity) return false;
   if (profile.role === "admin") {
     return true;
   }

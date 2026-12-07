@@ -10,7 +10,7 @@ import type { Activity } from "@/types/activity";
 function addPreviewUrl(row: SupabaseActivityRow): Activity {
   const activity = supabaseRowToActivity(row);
 
-  activity.previewDataUrl = getPublicActivityFileUrl(row.file_path || undefined);
+  activity.previewDataUrl = getPublicActivityFileUrl(row.file_path || undefined, row.file_bucket);
 
   return activity;
 }

@@ -190,6 +190,9 @@ export type Activity = {
   hidden: boolean;
   visibility: ActivityVisibility;
   clubId?: string | null;
+  isCurriculumActivity?: boolean;
+  curriculumTemplateKey?: string;
+  copiedFromActivityId?: string;
   activitySource?: "import" | "create";
   creatorState?: ActivityCreatorState;
   fileName?: string;

@@ -33,6 +33,8 @@ type SearchFiltersProps = {
   searchMessage: string;
 };
 
+import {getCurriculumAssociations, type CurriculumAssociation} from "@/lib/curriculumDatabase";
+
 export default function SearchFilters({
   filters,
   onFiltersChange,
@@ -70,6 +72,12 @@ export default function SearchFilters({
     };
   }, []);
 
+  const [curriculumRows,setCurriculumRows]=useState<CurriculumAssociation[]>([]);
+  const [curriculumError,setCurriculumError]=useState(false);
+  useEffect(()=>{let active=true; getCurriculumAssociations().then(rows=>{if(active)setCurriculumRows(rows)}).catch(()=>{if(active)setCurriculumError(true)});return()=>{active=false}},[]);
+  const curriculumFields = [
+    ["curriculum","Curriculum"], ["ageGroup","Age Group"], ["proficiency","Proficiency"], ["competencyArea","Competency Area"], ["competency","Competency"]
+  ] as const;
   const { fieldLocationOptions, gamePhaseOptions, categoryOptions } =
     dropdownOptions;
 
@@ -102,6 +110,14 @@ export default function SearchFilters({
 
       </div>
 
+      <details className="mt-4 rounded-lg border p-3">
+        <summary className="cursor-pointer font-semibold">Curriculum Filters</summary>
+        {curriculumError && <p role="alert" className="text-sm text-red-700">Unable to load curriculum filter options. Refresh to retry.</p>}
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="grid gap-1 text-sm">Activity Source<select className="rounded border p-2" value={filters.activitySource||""} onChange={e=>updateFilter("activitySource",e.target.value)}><option value="">All Activities</option><option value="curriculum">Curriculum Activities</option><option value="regular">Non-Curriculum Activities</option></select></label>
+          {curriculumFields.map(([key,label])=><label className="grid gap-1 text-sm" key={key}>{label}<select className="min-w-0 rounded border p-2" value={filters[key]||""} onChange={e=>updateFilter(key,e.target.value)}><option value="">All</option>{[...new Set(curriculumRows.map(row=>row[key]))].sort().map(value=><option key={value} value={value}>{key==="curriculum"?curriculumRows.find(row=>row.curriculum===value)?.curriculumName:value}</option>)}</select></label>)}
+        </div>
+      </details>
       <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <label className="grid min-w-0 gap-2">
           <span className="text-sm font-semibold text-slate-700">

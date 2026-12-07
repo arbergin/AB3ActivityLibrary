@@ -370,6 +370,7 @@ export async function POST(request: NextRequest) {
         await supabaseAdmin
           .from("activities")
           .select("id, activity_name, created_by, updated_at")
+          .eq("is_curriculum_activity", false)
           .eq("id", incomingLibraryActivityId)
           .eq("created_by", createdBy)
           .maybeSingle();
@@ -471,6 +472,7 @@ export async function POST(request: NextRequest) {
           await supabaseAdmin
             .from("activities")
             .update(updateValue)
+            .eq("is_curriculum_activity", false)
             .eq("id", incomingLibraryActivityId)
             .eq("created_by", createdBy)
             .select("*")
