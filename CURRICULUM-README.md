@@ -73,3 +73,6 @@ Changed files: `lib/curriculumU10Technical.json`, `lib/curriculumU10GameIntellig
 
 ## U8 Intermediate redesign
 All 150 U8 templates replaced with competency-specific, age-appropriate playing environments, preserving template IDs and existing mappings. U10 redesign and all other ages retained byte-for-byte. Optional aerial/thigh exploration is unopposed with gentle service; chest control is not a U8 requirement. No heading.
+
+## U9 Intermediate redesign
+All 150 U9 templates (105 technical and 45 game intelligence) replaced with age-appropriate competency-specific training designs. Existing IDs, competency mappings, U8 and U10 designs, and other ages preserved. Exact native layout signatures and activity names checked against the U8/U10 designs; shared training concepts are still intentional. Chest control is optional, gentle and unopposed, not a required milestone. No heading.
