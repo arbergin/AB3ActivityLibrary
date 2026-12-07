@@ -76,3 +76,6 @@ All 150 U8 templates replaced with competency-specific, age-appropriate playing 
 
 ## U9 Intermediate redesign
 All 150 U9 templates (105 technical and 45 game intelligence) replaced with age-appropriate competency-specific training designs. Existing IDs, competency mappings, U8 and U10 designs, and other ages preserved. Exact native layout signatures and activity names checked against the U8/U10 designs; shared training concepts are still intentional. Chest control is optional, gentle and unopposed, not a required milestone. No heading.
+
+## U11 Intermediate redesign
+Replaced 150 templates across 50 competencies; existing IDs and competency mappings retained. Compared exact diagram signatures and names against 450 redesigned U8–U10 activities. Other ages unchanged. No heading in service activities; use safe, controlled feeds. Exact uniqueness is not a measure of pedagogical quality.
