@@ -2,12 +2,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import {useEffect,useState} from "react";
-import {curriculumHref,developmentCurriculum,type CurriculumCatalogEntry} from "@/lib/curriculumCatalog";
+import {curriculumHref,type CurriculumCatalogEntry} from "@/lib/curriculumCatalog";
 import {getPublishedCurricula,getCurriculumAssociations} from "@/lib/curriculumDatabase";
 export default function CurriculumCatalogClient(){
  const [curricula,setCurricula]=useState<CurriculumCatalogEntry[]>([]);
  const [status,setStatus]=useState("Loading curricula…");
- useEffect(()=>{let active=true; async function load(){try{const rows=await getPublishedCurricula();const associations=await getCurriculumAssociations();if(!active)return;setCurricula(rows.map(c=>{const links=associations.filter(a=>a.curriculum===c.slug);return {slug:c.slug,title:c.name,description:c.description,icon:"/curriculum.svg",stats:c.slug===developmentCurriculum.slug&&!c.use_database_activities?developmentCurriculum.stats:[{label:"Age groups",value:String(new Set(links.map(a=>a.ageGroup)).size)},{label:"Competency areas",value:String(new Set(links.map(a=>a.competencyArea)).size)},{label:"Training activities",value:String(new Set(links.map(a=>a.activityId)).size)}]};}));setStatus(rows.length?"":"No published curricula.");}catch{if(active)setStatus("Unable to load curricula. Refresh to retry.");}}void load();return()=>{active=false};},[]);
+ useEffect(()=>{let active=true; async function load(){try{const rows=await getPublishedCurricula();const associations=await getCurriculumAssociations();if(!active)return;setCurricula(rows.map(c=>{const links=associations.filter(a=>a.curriculum===c.slug);return {slug:c.slug,title:c.name,description:c.description,icon:"/curriculum.svg",stats:[{label:"Age groups",value:String(new Set(links.map(a=>a.ageGroup)).size)},{label:"Competency areas",value:String(new Set(links.map(a=>a.competencyArea)).size)},{label:"Training activities",value:String(new Set(links.map(a=>a.activityId)).size)}]};}));setStatus(rows.length?"":"No published curricula.");}catch{if(active)setStatus("Unable to load curricula. Refresh to retry.");}}void load();return()=>{active=false};},[]);
  return <>{status&&<p role="status">{status}</p>}
           <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
             {curricula.map((curriculum) => (

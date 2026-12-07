@@ -2,9 +2,8 @@
 import {useEffect,useState} from "react";
 import Link from "next/link";
 import ActivityCreator from "@/components/ActivityCreator";
-import {createCurriculumDraft} from "@/lib/curriculumDraft";
 import {getSupabaseActivityById} from "@/lib/supabaseActivities";
-import {getPublishedCurricula,getPublishedCurriculumActivities} from "@/lib/curriculumDatabase";
+import {getPublishedCurriculumActivities} from "@/lib/curriculumDatabase";
 import type {Activity} from "@/types/activity";
 
 export default function CurriculumDraftCreator({templateId}:{templateId:string}) {
@@ -19,10 +18,6 @@ export default function CurriculumDraftCreator({templateId}:{templateId:string})
         const state=structuredClone(source.creatorState);
         if("schemaVersion" in state)state.clientActivityId=crypto.randomUUID();
         setDraft({...source,id:crypto.randomUUID(),createdBy:"",hidden:false,visibility:"private",clubId:null,isCurriculumActivity:false,curriculumTemplateKey:undefined,copiedFromActivityId:source.id,creatorState:state,fileName:undefined,fileType:undefined,previewDataUrl:undefined,createdAt:undefined,updatedAt:undefined});
-      }else if(!isUuid && (await getPublishedCurricula()).some(c=>c.slug==="u8-u13-development"&&!c.use_database_activities)){
-        const {curriculumActivityGroups}=await import("@/lib/curriculumActivities");
-        const template=curriculumActivityGroups.flatMap(g=>g.activities).find(a=>a.id===templateId);
-        if(active){if(template)setDraft(createCurriculumDraft(template));else setError("Official activity not available.");}
       }else if(active)setError("Official activity not available.");
     }catch{if(active)setError("Unable to load activity. Refresh and try again.");}}
     void load();return()=>{active=false};
