@@ -81,6 +81,21 @@ export default function SearchFilters({
   const { fieldLocationOptions, gamePhaseOptions, categoryOptions } =
     dropdownOptions;
 
+  // Count active criteria even when the corresponding section is collapsed.
+  const advancedFilterCount = [
+    filters.fieldLocation,
+    filters.positionsInvolved,
+    filters.numberOfPlayers,
+    filters.activityDetails,
+  ].filter(value => Boolean(value?.trim())).length
+    + Number(myActivitiesOnly)
+    + Number(Boolean(onHasActivityDetailsOnlyChange && hasActivityDetailsOnly))
+    + Number(Boolean(onNoActivityDetailsOnlyChange && noActivityDetailsOnly));
+  const curriculumFilterCount = [
+    filters.activitySource,
+    ...curriculumFields.map(([key]) => filters[key]),
+  ].filter(value => Boolean(value?.trim())).length;
+
   function updateFilter(field: keyof SearchFilterValues, value: string) {
     onFiltersChange({
       ...filters,
@@ -110,14 +125,6 @@ export default function SearchFilters({
 
       </div>
 
-      <details className="mt-4 rounded-lg border p-3">
-        <summary className="cursor-pointer font-semibold">Curriculum Filters</summary>
-        {curriculumError && <p role="alert" className="text-sm text-red-700">Unable to load curriculum filter options. Refresh to retry.</p>}
-        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <label className="grid gap-1 text-sm">Activity Source<select className="rounded border p-2" value={filters.activitySource||""} onChange={e=>updateFilter("activitySource",e.target.value)}><option value="">All Activities</option><option value="curriculum">Curriculum Activities</option><option value="regular">Non-Curriculum Activities</option></select></label>
-          {curriculumFields.map(([key,label])=><label className="grid gap-1 text-sm" key={key}>{label}<select className="min-w-0 rounded border p-2" value={filters[key]||""} onChange={e=>updateFilter(key,e.target.value)}><option value="">All</option>{[...new Set(curriculumRows.map(row=>row[key]))].sort().map(value=><option key={value} value={value}>{key==="curriculum"?curriculumRows.find(row=>row.curriculum===value)?.curriculumName:value}</option>)}</select></label>)}
-        </div>
-      </details>
       <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <label className="grid min-w-0 gap-2">
           <span className="text-sm font-semibold text-slate-700">
@@ -131,26 +138,6 @@ export default function SearchFilters({
             placeholder="Search by name"
             className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900"
           />
-        </label>
-
-        <label className="grid min-w-0 gap-2">
-          <span className="text-sm font-semibold text-slate-700">
-            Field Location
-          </span>
-          <select
-            value={filters.fieldLocation}
-            onChange={(event) =>
-              updateFilter("fieldLocation", event.target.value)
-            }
-            className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900"
-          >
-            <option value="">Any field location</option>
-            {fieldLocationOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
         </label>
 
         <label className="grid min-w-0 gap-2">
@@ -186,91 +173,113 @@ export default function SearchFilters({
             ))}
           </select>
         </label>
-
-        <label className="grid min-w-0 gap-2">
-          <span className="text-sm font-semibold text-slate-700">
-            Positions Involved
-          </span>
-          <input
-            value={filters.positionsInvolved}
-            onChange={(event) =>
-              updateFilter("positionsInvolved", event.target.value)
-            }
-            placeholder="Example: 6, 8, 10"
-            className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900"
-          />
-        </label>
-
-        <label className="grid min-w-0 gap-2">
-          <span className="text-sm font-semibold text-slate-700">
-            Number of Players
-          </span>
-          <input
-            type="text"
-            value={filters.numberOfPlayers}
-            onChange={(event) =>
-              updateFilter("numberOfPlayers", event.target.value)
-            }
-            placeholder="Example: 8, 6-10, 8+, <12"
-            className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900"
-          />
-        </label>
       </div>
 
-      <label className="mt-4 grid gap-2">
-        <span className="text-sm font-semibold text-slate-700">
-          Activity Details
-        </span>
-        <input
-          value={filters.activityDetails}
-          onChange={(event) =>
-            updateFilter("activityDetails", event.target.value)
-          }
-          placeholder="Search activity details"
-          className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900"
-        />
-      </label>
-
-      <div className="mt-4 grid min-w-0 grid-cols-2 items-start gap-2 sm:flex sm:flex-wrap sm:gap-3">
-          <label className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-2 py-2 text-xs font-semibold text-slate-700 sm:px-4 sm:text-sm col-start-1 row-start-1">
-            <input
-              type="checkbox"
-              checked={myActivitiesOnly}
+      <details className="mt-4 rounded-lg border p-3">
+        <summary className="cursor-pointer font-semibold text-slate-700">Advanced Search{advancedFilterCount > 0 ? ` (${advancedFilterCount})` : ""}</summary>
+        <div className="mt-3 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <label className="grid min-w-0 gap-2">
+            <span className="text-sm font-semibold text-slate-700">
+              Field Location
+            </span>
+            <select
+              value={filters.fieldLocation}
               onChange={(event) =>
-                onMyActivitiesOnlyChange(event.target.checked)
+                updateFilter("fieldLocation", event.target.value)
               }
-              className="h-4 w-4 shrink-0"
-            />
-            My Activities Only
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900"
+            >
+              <option value="">Any field location</option>
+              {fieldLocationOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
           </label>
-          {onHasActivityDetailsOnlyChange && (
-            <label className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-2 py-2 text-xs font-semibold text-slate-700 sm:px-4 sm:text-sm col-start-2 row-start-1">
+
+          <label className="grid min-w-0 gap-2">
+            <span className="text-sm font-semibold text-slate-700">
+              Positions Involved
+            </span>
+            <input
+              value={filters.positionsInvolved}
+              onChange={(event) =>
+                updateFilter("positionsInvolved", event.target.value)
+              }
+              placeholder="Example: 6, 8, 10"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900"
+            />
+          </label>
+
+          <label className="grid min-w-0 gap-2">
+            <span className="text-sm font-semibold text-slate-700">
+              Number of Players
+            </span>
+            <input
+              type="text"
+              value={filters.numberOfPlayers}
+              onChange={(event) =>
+                updateFilter("numberOfPlayers", event.target.value)
+              }
+              placeholder="Example: 8, 6-10, 8+, <12"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900"
+            />
+          </label>
+        </div>
+        <label className="mt-4 grid gap-2">
+          <span className="text-sm font-semibold text-slate-700">
+            Activity Details
+          </span>
+          <input
+            value={filters.activityDetails}
+            onChange={(event) =>
+              updateFilter("activityDetails", event.target.value)
+            }
+            placeholder="Search activity details"
+            className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-slate-900"
+          />
+        </label>
+
+        <div className="mt-4 grid min-w-0 grid-cols-2 items-start gap-2 sm:flex sm:flex-wrap sm:gap-3">
+            <label className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-2 py-2 text-xs font-semibold text-slate-700 sm:px-4 sm:text-sm col-start-1 row-start-1">
               <input
                 type="checkbox"
-                checked={hasActivityDetailsOnly ?? false}
+                checked={myActivitiesOnly}
                 onChange={(event) =>
-                  onHasActivityDetailsOnlyChange(event.target.checked)
+                  onMyActivitiesOnlyChange(event.target.checked)
                 }
                 className="h-4 w-4 shrink-0"
               />
-              Has Activity Details
+              My Activities Only
             </label>
-          )}
-          {onNoActivityDetailsOnlyChange && (
-            <label className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-2 py-2 text-xs font-semibold text-slate-700 sm:px-4 sm:text-sm col-start-2 row-start-2">
-              <input
-                type="checkbox"
-                checked={noActivityDetailsOnly ?? false}
-                onChange={(event) => onNoActivityDetailsOnlyChange(event.target.checked)}
-                className="h-4 w-4 shrink-0"
-              />
-              No Activity Details
-            </label>
-          )}
-        </div>
+            {onHasActivityDetailsOnlyChange && (
+              <label className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-2 py-2 text-xs font-semibold text-slate-700 sm:px-4 sm:text-sm col-start-2 row-start-1">
+                <input
+                  type="checkbox"
+                  checked={hasActivityDetailsOnly ?? false}
+                  onChange={(event) =>
+                    onHasActivityDetailsOnlyChange(event.target.checked)
+                  }
+                  className="h-4 w-4 shrink-0"
+                />
+                Has Activity Details
+              </label>
+            )}
+            {onNoActivityDetailsOnlyChange && (
+              <label className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-2 py-2 text-xs font-semibold text-slate-700 sm:px-4 sm:text-sm col-start-2 row-start-2">
+                <input
+                  type="checkbox"
+                  checked={noActivityDetailsOnly ?? false}
+                  onChange={(event) => onNoActivityDetailsOnlyChange(event.target.checked)}
+                  className="h-4 w-4 shrink-0"
+                />
+                No Activity Details
+              </label>
+            )}
+          </div>
 
-      <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
-        <label className="grid w-full min-w-0 gap-2 sm:w-64">
+        <label className="mt-4 grid w-full min-w-0 gap-2 sm:w-64">
           <span className="text-sm font-semibold text-slate-700">Sort By</span>
           <select
             value={sortValue}
@@ -289,6 +298,18 @@ export default function SearchFilters({
             <option value="playersHighToLow">Players High to Low</option>
           </select>
         </label>
+      </details>
+
+      <details className="mt-4 rounded-lg border p-3">
+        <summary className="cursor-pointer font-semibold text-slate-700">Curriculum Search{curriculumFilterCount > 0 ? ` (${curriculumFilterCount})` : ""}</summary>
+        {curriculumError && <p role="alert" className="text-sm text-red-700">Unable to load curriculum filter options. Refresh to retry.</p>}
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="grid gap-1 text-sm">Activity Source<select className="rounded border p-2" value={filters.activitySource||""} onChange={e=>updateFilter("activitySource",e.target.value)}><option value="">All Activities</option><option value="curriculum">Curriculum Activities</option><option value="regular">Non-Curriculum Activities</option></select></label>
+          {curriculumFields.map(([key,label])=><label className="grid gap-1 text-sm" key={key}>{label}<select className="min-w-0 rounded border p-2" value={filters[key]||""} onChange={e=>updateFilter(key,e.target.value)}><option value="">All</option>{[...new Set(curriculumRows.map(row=>row[key]))].sort().map(value=><option key={value} value={value}>{key==="curriculum"?curriculumRows.find(row=>row.curriculum===value)?.curriculumName:value}</option>)}</select></label>)}
+        </div>
+      </details>
+      <div className="mt-6 flex flex-wrap items-center justify-end gap-4">
+
 
         <div className="flex flex-wrap gap-3">
           <button
