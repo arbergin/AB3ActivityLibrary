@@ -43,3 +43,12 @@ export async function getCompetencyActivities(id:string):Promise<Activity[]> {
  if(error)throw error;
  return (data||[]).map(raw=>{const row=(raw as unknown as {activities:SupabaseActivityRow}).activities;return {...supabaseRowToActivity(row),previewDataUrl:getPublicActivityFileUrl(row.file_path||undefined,row.file_bucket)};});
 }
+
+// Generic curricula may define competencies before any activity is associated.
+export async function getCurriculumCompetencyIndex(slug:string):Promise<CurriculumCompetency[]> {
+ const rows:CurriculumCompetency[]=[];
+ for(let offset=0;;offset+=200){
+  const {data,error}=await supabase.from('curriculum_competencies').select('*,curriculums!inner(slug,is_published)').eq('curriculums.slug',slug).eq('curriculums.is_published',true).order('sort_order').order('id').range(offset,offset+199);
+  if(error)throw error;rows.push(...((data||[]) as CurriculumCompetency[]));if(!data||data.length<200)return rows;
+ }
+}

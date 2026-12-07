@@ -351,10 +351,12 @@ export default function ActivityMetadataForm({
       positionsInvolved: positionsInvolved.trim(),
       numberOfPlayers: numberOfPlayers ? Number(numberOfPlayers) : "",
       activityDetails: activityDetails.trim(),
+      isCurriculumActivity: initialActivity?.isCurriculumActivity,
+      curriculumTemplateKey: initialActivity?.curriculumTemplateKey,
       copiedFromActivityId: initialActivity?.copiedFromActivityId || initialMetadata?.copiedFromActivityId,
       createdBy: initialActivity?.createdBy || "Coach User",
       hidden: initialActivity?.hidden || false,
-      visibility,
+      visibility: initialActivity?.isCurriculumActivity ? "everyone" : visibility,
       clubId: visibility === "club" ? initialActivity?.clubId || null : null,
       // Keep an existing activity's original source when editing on the web.
       activitySource: initialActivity?.activitySource ?? mode,
@@ -382,10 +384,10 @@ export default function ActivityMetadataForm({
         updatedAt: savedSupabaseActivity.updatedAt,
       };
 
-      if (isEditMode) {
-        updateStoredActivity(savedActivity);
-      } else {
-        saveStoredActivity(savedActivity);
+      // Official originals must never be treated as browser-only activities.
+      if (!initialActivity?.isCurriculumActivity) {
+        if (isEditMode) updateStoredActivity(savedActivity);
+        else saveStoredActivity(savedActivity);
       }
 
       initialMetadataSnapshotRef.current = currentMetadataSnapshot;
@@ -397,6 +399,11 @@ export default function ActivityMetadataForm({
         router.push(`/activity/${savedSupabaseActivity.id}`);
       }
     } catch (error) {
+      if (initialActivity?.isCurriculumActivity) {
+        setFormError(error instanceof Error ? error.message : (error as {message?:string})?.message || "Official activity save failed.");
+        setSaveMessage("");
+        return;
+      }
       console.error("Supabase save failed. Saving locally instead.", error);
 
       if (isEditMode) {
@@ -439,7 +446,7 @@ export default function ActivityMetadataForm({
   }
 
   function handleClearForm() {
-    setVisibility(mode === "create" && hasClub ? "club" : "private");
+    setVisibility(initialActivity?.isCurriculumActivity ? "everyone" : mode === "create" && hasClub ? "club" : "private");
     setActivityName("");
     setFieldLocation("");
     setGamePhase("");
@@ -651,7 +658,7 @@ export default function ActivityMetadataForm({
               onChange={(event) =>
                 setVisibility(event.target.value as ActivityVisibility)
               }
-              disabled={isSaving || !hasLoadedProfile}
+              disabled={isSaving || !hasLoadedProfile || !!initialActivity?.isCurriculumActivity}
               required
               className="rounded-lg border border-slate-300 px-3 py-2"
             >

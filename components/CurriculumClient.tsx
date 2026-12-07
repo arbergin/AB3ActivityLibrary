@@ -124,8 +124,9 @@ export default function CurriculumClient() {
     } catch { /* Selection still works without storage. */ }
   }, [selectionLoaded, age, levelIndex, areaName]);
   const [backupGroups,setBackupGroups]=useState<CurriculumActivityGroup[]>([]);
+  const [catalogInfo,setCatalogInfo]=useState<{name:string;description:string}|null>(null);
   const [catalogStatus,setCatalogStatus]=useState<"loading"|"published"|"unavailable"|"error">("loading");
-  useEffect(()=>{let active=true;getPublishedCurricula().then(async rows=>{const catalog=rows.find(c=>c.slug==="u8-u13-development");if(!active)return;setCatalogStatus(catalog?"published":"unavailable");if(catalog&&!catalog.use_database_activities){const backup=await import("@/lib/curriculumActivities");if(active)setBackupGroups(backup.curriculumActivityGroups);}}).catch(()=>{if(active)setCatalogStatus("error");});return()=>{active=false};},[]);
+  useEffect(()=>{let active=true;getPublishedCurricula().then(async rows=>{const catalog=rows.find(c=>c.slug==="u8-u13-development");if(!active)return;setCatalogInfo(catalog?{name:catalog.name,description:catalog.description}:null);setCatalogStatus(catalog?"published":"unavailable");if(catalog&&!catalog.use_database_activities){const backup=await import("@/lib/curriculumActivities");if(active)setBackupGroups(backup.curriculumActivityGroups);}}).catch(()=>{if(active)setCatalogStatus("error");});return()=>{active=false};},[]);
   const ageIndex = data.ages.indexOf(age);
   const area = data.areas.find(a => a.name === areaName) ?? data.areas[0];
   const level = levels[levelIndex];
@@ -142,6 +143,7 @@ export default function CurriculumClient() {
   const matrixRows=dbRows.length?dbRows.map(c=>age==="U13"?[c.competency_name,c.domain,c.proficiency_evidence]:[c.competency_name,c.domain,c.milestone,c.proficiency_evidence]):referenceRows;
   if(catalogStatus!=="published")return <p role="status" className="rounded-xl bg-white p-4">{catalogStatus==="loading"?"Loading curriculum…":catalogStatus==="unavailable"?"This curriculum is not published.":"Unable to load curriculum. Refresh to retry."}</p>;
   return <div className="min-w-0 space-y-5">
+    <div className="rounded-xl bg-[#0d2140] p-5 text-white sm:p-6"><h1 className="text-3xl font-bold">{catalogInfo?.name}</h1><p className="mt-2 text-slate-200">Technical and game intelligence development • U8–U13</p><p className="mt-1 text-sm text-slate-300">{catalogInfo?.description}</p></div>
     <section className="rounded-xl bg-white p-4 shadow-sm sm:p-6">
       <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">Age group</h2>
       <TabButtons items={data.ages} selected={age} onSelect={setAge} label="Age group" />

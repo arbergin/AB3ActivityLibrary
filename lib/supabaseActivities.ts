@@ -439,6 +439,26 @@ export async function updateSupabaseActivity(
     throw new Error("Cannot update Supabase activity because the ID is not a UUID.");
   }
 
+  // Check the persisted identity, not caller-controlled flags, before touching Storage.
+  const {data: existing,error: lookupError}=await supabase.from("activities").select("is_curriculum_activity,created_by,hidden,file_bucket").eq("id",activity.id).single();
+  if(lookupError)throw lookupError;
+  if(existing.is_curriculum_activity){
+    const {data:{user}}=await supabase.auth.getUser();
+    if(!user)throw new Error("Administrator access required.");
+    const {data:profile,error:roleError}=await supabase.from("profiles").select("role").eq("id",user.id).single();
+    if(roleError||profile?.role!=="admin")throw new Error("Administrator access required.");
+    if(!isDataUrl(activity.previewDataUrl))throw new Error("Official activity requires a new PNG preview.");
+    const blob=dataUrlToBlob(activity.previewDataUrl!);
+    if(blob.type!=="image/png"||blob.size>3145728)throw new Error("Official preview must be a PNG under 3 MB.");
+    const path=`admin/${activity.id}/${crypto.randomUUID()}.png`;
+    const {error:uploadError}=await supabase.storage.from("curriculum-activity-files").upload(path,blob,{contentType:"image/png",upsert:false});
+    if(uploadError)throw uploadError;
+    const values=activityToSupabaseUpdate({...activity,createdBy:existing.created_by,hidden:existing.hidden,visibility:"everyone",clubId:null},path);
+    const {data,error}=await supabase.from("activities").update({...values,file_bucket:"curriculum-activity-files",file_type:"image/png"}).eq("id",activity.id).eq("is_curriculum_activity",true).select("*").single();
+    if(error)throw new Error(`Official update failed; new preview ${path} may remain. ${error.message}`);
+    const row=data as SupabaseActivityRow;
+    return {...supabaseRowToActivity(row),previewDataUrl:getPublicActivityFileUrl(row.file_path||undefined,row.file_bucket)};
+  }
   const activityWithClub: Activity = {
     ...activity,
     clubId: await resolveActivityClubId(activity),

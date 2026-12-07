@@ -931,6 +931,7 @@ export default function SettingsPage() {
           </div>
 
           <div className="grid gap-6">
+            {isAdmin && <section className="rounded-xl bg-white p-6 shadow-sm"><h3 className="text-xl font-bold">Curriculum Administration</h3><p className="my-2 text-sm text-slate-600">Manage curricula, competencies and official activities.</p><Link className="inline-block rounded-lg bg-[#0d2140] px-4 py-2 font-semibold text-white" href="/settings/curricula">Manage Curricula</Link></section>}
             <section className="rounded-xl bg-white p-6 shadow-sm">
               <h3 className="text-xl font-bold">Account</h3>
 
