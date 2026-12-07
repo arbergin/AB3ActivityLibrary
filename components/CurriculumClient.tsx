@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useState } from "react";
+import CurriculumPdfExport from "@/components/CurriculumPdfExport";
 import CurriculumActivities from "@/components/CurriculumActivities";
 import {getPublishedCurricula,getCurriculumCompetencies, type CurriculumCompetency} from "@/lib/curriculumDatabase";
 import data from "@/lib/curriculumData.json";
@@ -31,7 +32,7 @@ function ReferenceTable({ headers, rows, databaseRows = [] }: { headers: string[
   const hasDomain = headers[1] === "Domain";
   return <>
     {/* Phones and smaller tablets: preserve every value without narrow columns. */}
-    <ul className="m-0 grid min-w-0 list-none gap-3 p-0 lg:hidden" aria-label={headers[0]}>
+    <ul className="m-0 grid min-w-0 list-none gap-3 p-0 lg:hidden ab3-reference-mobile" aria-label={headers[0]}>
       {rows.map((r, i) => <li key={i} className="min-w-0 rounded-lg border border-slate-200 bg-white p-3 text-sm leading-relaxed [overflow-wrap:break-word]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-slate-200 pb-2">
           <h3 className="min-w-0 text-base font-bold text-[#0d2140]">{caret(r)}{r[0]}</h3>
@@ -47,7 +48,7 @@ function ReferenceTable({ headers, rows, databaseRows = [] }: { headers: string[
       </li>)}
     </ul>
     {/* Desktop and larger tablets: retain the original comparison grid. */}
-    <div className="hidden w-full min-w-0 overflow-x-auto rounded-lg border border-slate-200 lg:block">
+    <div className="hidden w-full min-w-0 overflow-x-auto rounded-lg border border-slate-200 lg:block ab3-reference-desktop">
       <table className="w-full border-collapse text-left text-sm [overflow-wrap:break-word]">
         <thead className="bg-[#0d2140] text-white"><tr>{headers.map(h => <th key={h} scope="col" className="px-3 py-3 font-semibold">{h}</th>)}</tr></thead>
         <tbody>{rows.map((r,i) => <Fragment key={i}><tr className="border-t border-slate-200 odd:bg-white even:bg-slate-50">{r.map((c,j) => <td key={j} className="px-3 py-3 align-top text-slate-700">{j === 0 && caret(r)}{c}</td>)}</tr>{expanded === rowKey(r) && canExpand(r) && <tr className="border-t border-slate-200"><td colSpan={headers.length} className="p-0">{activityPanel(r)}</td></tr>}</Fragment>)}</tbody>
@@ -133,12 +134,20 @@ export default function CurriculumClient() {
   const selectionKey=JSON.stringify([age,level.name,areaName]);
   useEffect(()=>{let active=true;getCurriculumCompetencies("u8-u13-development",age,level.name,areaName).then(rows=>{if(active)setDbState({key:selectionKey,rows,error:false});}).catch(()=>{if(active)setDbState({key:selectionKey,rows:[],error:true});});return()=>{active=false};},[age,level.name,areaName,selectionKey]);
   const dbRows=dbState.key===selectionKey?dbState.rows:[];
-  const referenceRows = age === "U13" ? area.u13.map(r => [r.name, r.kind, level.range.map(i => (r.kind === "Technical" ? data.technicalScale : data.decisionScale)[i][1]).join("; ")]) : area.rows.map(r => [r.name, r.kind, r.targets[ageIndex], level.range.map(i => (r.kind === "Technical" ? data.technicalScale : data.decisionScale)[i][1]).join("; ")]);
-
-  const matrixRows=dbRows.length?dbRows.map(c=>age==="U13"?[c.competency_name,c.domain,c.proficiency_evidence]:[c.competency_name,c.domain,c.milestone,c.proficiency_evidence]):referenceRows;
+  const matrixFor=(name:string,rows:CurriculumCompetency[])=>{
+    const selected=data.areas.find(a=>a.name===name)??area;
+    const referenceRows=age==="U13"?selected.u13.map(r=>[r.name,r.kind,level.range.map(i=>(r.kind==="Technical"?data.technicalScale:data.decisionScale)[i][1]).join("; ")]):selected.rows.map(r=>[r.name,r.kind,r.targets[ageIndex],level.range.map(i=>(r.kind==="Technical"?data.technicalScale:data.decisionScale)[i][1]).join("; ")]);
+    return {headers:age==="U13"?["Incoming U13 competency","Domain","Proficiency evidence"]:["Competency","Domain","Age milestone","Proficiency evidence"],rows:rows.length?rows.map(c=>age==="U13"?[c.competency_name,c.domain,c.proficiency_evidence]:[c.competency_name,c.domain,c.milestone,c.proficiency_evidence]):referenceRows};
+  };
+  const matrixRows=matrixFor(areaName,dbRows).rows;
+  const areaReferences=(name:string,expand=false)=><>
+    {name === "Receiving" && <details open={expand||undefined} className="mt-4 rounded-lg border border-slate-200 p-3"><summary className="cursor-pointer font-semibold">Receiving pressure cues and assessment evidence</summary><div className="mt-3 space-y-4"><ReferenceTable headers={["Pressure cue","Possible response"]} rows={data.pressureCues}/><ReferenceTable headers={["Observation","Evidence of success"]} rows={data.receivingEvidence}/><p className="text-sm text-slate-600">These are possible solutions, not automatic rules. Heading is separate and subject to applicable age-specific rules.</p></div></details>}
+    {name === "Game Intelligence" && <details open={expand||undefined} className="mt-4 rounded-lg border border-slate-200 p-3"><summary className="cursor-pointer font-semibold">Visual cues and decisions</summary><div className="mt-3"><ReferenceTable headers={["What the player sees","Potential decision","Introduce"]} rows={data.visualCues.filter(r => Number(r[2].slice(1)) <= Number(age.slice(1)))}/></div></details>}
+  </>;
+  const exportContext=<div className="rounded-lg bg-slate-50 p-3 text-sm text-slate-700"><p><strong>{age} — {progression[1]}:</strong> {progression[2]}</p><p><strong>Game Intelligence:</strong> {intelligence[2]} · {intelligence[3]}</p><p className="mt-2">{level.practice}</p></div>;
   if(catalogStatus!=="published")return <p role="status" className="rounded-xl bg-white p-4">{catalogStatus==="loading"?"Loading curriculum…":catalogStatus==="unavailable"?"This curriculum is not published.":"Unable to load curriculum. Refresh to retry."}</p>;
   return <div className="min-w-0 space-y-5">
-    <div className="rounded-xl bg-[#0d2140] p-5 text-white sm:p-6"><h1 className="text-3xl font-bold">{catalogInfo?.name}</h1><p className="mt-2 text-slate-200">Technical and game intelligence development • U8–U13</p><p className="mt-1 text-sm text-slate-300">{catalogInfo?.description}</p></div>
+    <div className="flex flex-wrap items-start justify-between gap-4 rounded-xl bg-[#0d2140] p-5 text-white sm:p-6"><div className="min-w-0 flex-1"><h1 className="text-3xl font-bold">{catalogInfo?.name}</h1><p className="mt-2 text-slate-200">Technical and game intelligence development • U8–U13</p><p className="mt-1 text-sm text-slate-300">{catalogInfo?.description}</p></div><CurriculumPdfExport slug="u8-u13-development" name={catalogInfo?.name??"U8–U13 Development Curriculum"} description={catalogInfo?.description??""} age={age} level={level.name} area={areaName} areas={data.areas.map(a=>a.name)} matrixFor={matrixFor} context={exportContext} renderAreaReference={name=>areaReferences(name,true)} areaReferenceSelector="#curriculum-area-references" referenceSelector="#curriculum-development-reference" ready={dbState.key===selectionKey&&!dbState.error}/></div>
     <section className="rounded-xl bg-white p-4 shadow-sm sm:p-6">
       <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">Age group</h2>
       <TabButtons items={data.ages} selected={age} onSelect={setAge} label="Age group" />
@@ -167,10 +176,9 @@ export default function CurriculumClient() {
       {dbState.key!==selectionKey && <p role="status" className="text-sm text-slate-500">Loading competencies…</p>}
       {dbState.key===selectionKey && dbState.error && <p role="alert" className="text-sm text-amber-800">Database unavailable. Showing development reference; refresh to retry.</p>}
       <ReferenceTable key={`${age}-${level.name}-${areaName}`} databaseRows={dbRows} headers={age === "U13" ? ["Incoming U13 competency", "Domain", "Proficiency evidence"] : ["Competency", "Domain", "Age milestone", "Proficiency evidence"]} rows={matrixRows} />
-      {areaName === "Receiving" && <details className="mt-4 rounded-lg border border-slate-200 p-3"><summary className="cursor-pointer font-semibold">Receiving pressure cues and assessment evidence</summary><div className="mt-3 space-y-4"><ReferenceTable headers={["Pressure cue","Possible response"]} rows={data.pressureCues}/><ReferenceTable headers={["Observation","Evidence of success"]} rows={data.receivingEvidence}/><p className="text-sm text-slate-600">These are possible solutions, not automatic rules. Heading is separate and subject to applicable age-specific rules.</p></div></details>}
-      {areaName === "Game Intelligence" && <details className="mt-4 rounded-lg border border-slate-200 p-3"><summary className="cursor-pointer font-semibold">Visual cues and decisions</summary><div className="mt-3"><ReferenceTable headers={["What the player sees","Potential decision","Introduce"]} rows={data.visualCues.filter(r => Number(r[2].slice(1)) <= Number(age.slice(1)))}/></div></details>}
+      <div id="curriculum-area-references">{areaReferences(areaName)}</div>
     </section>
-    <section className="rounded-xl bg-white p-4 shadow-sm sm:p-6">
+    <section id="curriculum-development-reference" className="rounded-xl bg-white p-4 shadow-sm sm:p-6">
       <h2 className="text-xl font-bold">Development reference</h2>
       {age !== "U13" && <><details className="mt-3 rounded-lg border border-slate-200 p-3"><summary className="cursor-pointer font-semibold">{age} technical milestones</summary><MilestoneReference lines={data.technicalPages[ageKey]} technical /></details><details className="mt-3 rounded-lg border border-slate-200 p-3"><summary className="cursor-pointer font-semibold">{age} game intelligence milestones</summary><MilestoneReference lines={data.gamePages[ageKey]} technical={false} /></details><details className="mt-3 rounded-lg border border-slate-200 p-3"><summary className="cursor-pointer font-semibold">Illustrative technical benchmarks</summary><div className="mt-3"><ReferenceTable headers={["Assessment",age]} rows={data.benchmarks.map(r => [r[0],r[ageIndex+1]])}/><p className="mt-2 text-sm text-slate-600">Illustrative only; not validated age-specific norms. Prioritize game observations.</p></div></details></>}
       <details className="mt-3 rounded-lg border border-slate-200 p-3"><summary className="cursor-pointer font-semibold">Technical and decision-making assessment scales</summary><div className="mt-3 space-y-4"><ReferenceTable headers={["Technical level","Description"]} rows={data.technicalScale}/><ReferenceTable headers={["Decision-making level","Description"]} rows={data.decisionScale}/><p className="text-sm text-slate-600">Illustrative end-of-season technical target: {data.assessmentTargets[ageIndex]} / 5. Evaluate decisions separately from execution.</p></div></details>
