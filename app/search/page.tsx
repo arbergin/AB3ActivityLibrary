@@ -5,7 +5,7 @@ import SearchPageClient from "@/components/SearchPageClient";
 export default function SearchPage() {
   return (
     <ProtectedPage>
-      <main className="flex w-full min-w-0 min-h-screen flex-col text-slate-900">
+      <main className="ab3-search-page flex w-full min-w-0 min-h-screen flex-col text-slate-900">
         <AppHeader />
 
         <div

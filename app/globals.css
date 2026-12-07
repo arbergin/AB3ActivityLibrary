@@ -79,3 +79,8 @@ body > main, body > #__next, main {
   .ab3-detail-actions > div > button { width: 100%; justify-content: center; }
   .ab3-download-menu { width: auto; min-width: 0; max-width: calc(100vw - 2rem); }
 }
+
+/* Preserve viewport sticky positioning on the search page on mobile. */
+@media (max-width: 1023px) {
+  html:has(.ab3-search-page), body:has(.ab3-search-page) { overflow-x: clip; }
+}
