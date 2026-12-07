@@ -1,7 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
 import AddToSessionButton from "@/components/AddToSessionButton";
-import ActivityDownloadButton from "@/components/ActivityDownloadButton";
 import ActivityDetailsMarkdown from "@/components/ActivityDetailsMarkdown";
 import {getCompetencyActivities} from "@/lib/curriculumDatabase";
 import type {Activity} from "@/types/activity";
@@ -19,11 +18,14 @@ export default function CurriculumActivities({ competency, competencyId }: {comp
     {error && <p role="alert" className="text-sm text-amber-800">Could not check database activities. Refresh to retry.</p>}
     {!loading && !error && !records.length && <p>No published activities yet.</p>}
     {records.map((record,i)=>{return <article key={record.id} className="min-w-0 rounded-lg border border-slate-200 bg-white p-4">
-      <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-        <h4 className="min-w-0 text-lg font-bold text-[#0d2140]">{i+1}. {record.activityName}</h4>
-        <div className="flex min-w-0 flex-col items-start gap-1 sm:items-end">
-          <div className="flex flex-wrap gap-2"><Link href={`/activity/${record.id}`} className="text-sm underline self-center">Official Curriculum</Link><ActivityDownloadButton activity={record}/><AddToSessionButton activityId={record.id}/></div>
-          <Link href={`/create/curriculum/${record.id}`} className="inline-flex rounded-lg bg-[#0d2140] px-4 py-2 text-sm font-semibold text-white hover:bg-[#19365c]">Edit/Save Activity</Link>
+      <div className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <h4 className="min-w-0 flex-1 basis-[220px] text-lg font-bold text-[#0d2140]">{i+1}. {record.activityName}</h4>
+        <div className="flex min-w-0 max-w-full flex-col items-start gap-1 sm:ml-auto sm:items-end">
+          <div className="flex max-w-full flex-wrap items-center gap-2 sm:justify-end">
+            <Link href={`/activity/${record.id}`} className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-[#0d2140] bg-white px-3 text-sm font-semibold text-[#0d2140] hover:bg-slate-50">Open</Link>
+            <AddToSessionButton activityId={record.id} compact/>
+            <Link href={`/create/curriculum/${record.id}`} className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-[#0d2140] bg-[#0d2140] px-3 text-sm font-semibold text-white hover:bg-[#19365c]">Edit/Save Activity</Link>
+          </div>
           <p className="text-xs text-slate-500 sm:text-right">Opens a new editable copy. Nothing is saved until you save it.</p>
         </div>
       </div>

@@ -10,9 +10,9 @@ import {
 } from "@/lib/teamPlanning";
 import { emptySessionDetails } from "@/lib/sessionTactics";
 
-type Props = { activityId: string; onMessage?: (message: string) => void };
+type Props = { activityId: string; onMessage?: (message: string) => void; compact?: boolean };
 
-export default function AddToSessionButton({ activityId, onMessage }: Props) {
+export default function AddToSessionButton({ activityId, onMessage, compact = false }: Props) {
   const [open, setOpen] = useState(false);
   const [sessions, setSessions] = useState<PlanningTeam[]>([]);
   const [search, setSearch] = useState("");
@@ -72,7 +72,7 @@ export default function AddToSessionButton({ activityId, onMessage }: Props) {
 
   const matching = sessions.filter(s => s.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
   return <>
-    <button type="button" onClick={() => { setAddedTo(null); setError(""); setCreating(false); setSearch(""); setOpen(true); }} className="rounded-lg border border-[#0d2140] bg-white px-3 py-1.5 text-sm font-semibold text-[#0d2140] hover:bg-slate-50">
+    <button type="button" onClick={() => { setAddedTo(null); setError(""); setCreating(false); setSearch(""); setOpen(true); }} className={compact ? "inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-[#0d2140] bg-white px-3 text-sm font-semibold text-[#0d2140] hover:bg-slate-50" : "rounded-lg border border-[#0d2140] bg-white px-3 py-1.5 text-sm font-semibold text-[#0d2140] hover:bg-slate-50"}>
       Add to Session
     </button>
     {open && <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/60 p-4" onMouseDown={e => { if (e.target === e.currentTarget && !busy) setOpen(false); }}>
