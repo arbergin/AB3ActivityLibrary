@@ -85,3 +85,11 @@ Replaced 150 templates across 50 competencies; existing IDs and competency mappi
 
 ## U13 Intermediate redesign
 Replaced 75 templates across 25 competencies; existing IDs and competency mappings retained. Compared exact diagram signatures and names against 750 redesigned U8–U12 activities. Other ages unchanged. No heading in service activities; use safe, controlled feeds. Exact uniqueness is not a measure of pedagogical quality.
+
+
+## Curriculum catalog
+
+- `/curriculum` is the protected curriculum landing page and remains the destination of the home tile and header navigation.
+- `/curriculum/u8-u13-development` contains the existing development curriculum and its unchanged activity templates.
+- `lib/curriculumCatalog.ts` lists curricula and their display metadata. Add a catalog entry and matching route for future curricula. Counts are display metadata and should be updated when content expands.
+- The existing session storage selection key and draft creation route are unchanged. Draft return links lead back to the development curriculum.

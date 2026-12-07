@@ -255,7 +255,7 @@ export default function AppHeader() {
               <Link
                 key={href}
                 href={href}
-                aria-current={pathname === href ? "page" : undefined}
+                aria-current={pathname === href ? "page" : href === "/curriculum" && pathname?.startsWith("/curriculum/") ? "location" : undefined}
                 className="whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-semibold text-white/90 transition hover:bg-white/10 hover:text-white xl:px-3"
               >
                 {href === "/" ? <HomeIcon /> : label}
@@ -327,9 +327,9 @@ export default function AppHeader() {
               <Link
                 key={href}
                 href={href}
-                aria-current={pathname === href ? "page" : undefined}
+                aria-current={pathname === href ? "page" : href === "/curriculum" && pathname?.startsWith("/curriculum/") ? "location" : undefined}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`rounded-lg px-4 py-3 text-sm font-semibold ${pathname === href ? "bg-white/20 text-white" : "bg-white/5 text-white/90 hover:bg-white/10"}`}
+                className={`rounded-lg px-4 py-3 text-sm font-semibold ${(pathname === href || (href === "/curriculum" && pathname?.startsWith("/curriculum/"))) ? "bg-white/20 text-white" : "bg-white/5 text-white/90 hover:bg-white/10"}`}
               >
                 {label}
               </Link>
