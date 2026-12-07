@@ -1,0 +1,15 @@
+"use client";
+import {useEffect,useState} from 'react';
+import Link from 'next/link';
+import CurriculumActivities from './CurriculumActivities';
+import {getPublishedCurricula,getCurriculumAssociations,getCurriculumCompetencies,type PublishedCurriculum,type CurriculumAssociation,type CurriculumCompetency} from '@/lib/curriculumDatabase';
+export default function GenericCurriculumClient({slug}:{slug:string}){
+ const [catalog,setCatalog]=useState<PublishedCurriculum|null>(null),[links,setLinks]=useState<CurriculumAssociation[]>([]),[message,setMessage]=useState('Loading curriculum…');
+ const [age,setAge]=useState(''),[level,setLevel]=useState(''),[area,setArea]=useState(''),[rows,setRows]=useState<CurriculumCompetency[]>([]),[open,setOpen]=useState('');
+ useEffect(()=>{let active=true;Promise.all([getPublishedCurricula(),getCurriculumAssociations()]).then(([cs,ls])=>{if(!active)return;const c=cs.find(x=>x.slug===slug);const matches=ls.filter(x=>x.curriculum===slug);setCatalog(c||null);setLinks(matches);setAge('');setLevel('');setArea('');setMessage(c?'':'Curriculum not available.');}).catch(()=>{if(active)setMessage('Unable to load curriculum.');});return()=>{active=false};},[slug]);
+ const ages=Array.from(new Set(links.map(x=>x.ageGroup))),selectedAge=ages.includes(age)?age:ages[0]||'';
+ const levels=Array.from(new Set(links.filter(x=>x.ageGroup===selectedAge).map(x=>x.proficiency))),selectedLevel=levels.includes(level)?level:levels[0]||'';
+ const areas=Array.from(new Set(links.filter(x=>x.ageGroup===selectedAge&&x.proficiency===selectedLevel).map(x=>x.competencyArea))),selectedArea=areas.includes(area)?area:areas[0]||'';
+ useEffect(()=>{let active=true;setRows([]);setOpen('');if(selectedAge&&selectedLevel&&selectedArea)getCurriculumCompetencies(slug,selectedAge,selectedLevel,selectedArea).then(r=>{if(active){setRows(r);setMessage('');}}).catch(()=>{if(active)setMessage('Unable to load competencies.');});return()=>{active=false};},[slug,selectedAge,selectedLevel,selectedArea]);
+ return <div className="space-y-4"><Link href="/curriculum" className="underline">← Back to Curricula</Link>{message&&<p role="status">{message}</p>}{catalog&&<><h1 className="text-3xl font-bold">{catalog.name}</h1><p>{catalog.description}</p><div className="flex flex-wrap gap-4">{[{label:'Age',items:ages,value:selectedAge,set:setAge},{label:'Proficiency',items:levels,value:selectedLevel,set:setLevel},{label:'Area',items:areas,value:selectedArea,set:setArea}].map(x=><label key={x.label}>{x.label} <select className="rounded border p-2" value={x.value} onChange={e=>x.set(e.target.value)}>{x.items.map(v=><option key={v}>{v}</option>)}</select></label>)}</div>{!links.length&&<p>No published activities yet.</p>}{rows.map(c=><section key={c.id} className="rounded bg-white p-4"><button className="font-bold" aria-expanded={open===c.id} onClick={()=>setOpen(open===c.id?'':c.id)}>{open===c.id?'▼':'▶'} {c.competency_name}</button><p>{c.milestone}</p><p>{c.proficiency_evidence}</p>{open===c.id&&<CurriculumActivities activities={[]} competency={c.competency_name} competencyId={c.id}/>}</section>)}</>}</div>;
+}

@@ -7,7 +7,7 @@ export type CurriculumAssociation = {activityId:string; curriculum:string; curri
 export async function getCurriculumAssociations():Promise<CurriculumAssociation[]> {
   const result:CurriculumAssociation[]=[];
   for(let offset=0;;offset+=250){
-    const {data,error}=await supabase.from("curriculum_activities").select("activity_id,curriculum_competencies!inner(age_group,proficiency_level,competency_area,competency_name,curriculums!inner(slug,name,is_published))").eq("curriculum_competencies.curriculums.is_published",true).order("id").range(offset,offset+249);
+    const {data,error}=await supabase.from("curriculum_activities").select("activity_id,activities!inner(hidden),curriculum_competencies!inner(age_group,proficiency_level,competency_area,competency_name,curriculums!inner(slug,name,is_published))").eq("curriculum_competencies.curriculums.is_published",true).eq("activities.hidden",false).order("id").range(offset,offset+249);
     if(error) throw error;
     for(const raw of data||[]){
       const row=raw as unknown as {activity_id:string;curriculum_competencies:{age_group:string;proficiency_level:string;competency_area:string;competency_name:string;curriculums:{slug:string;name:string}}};
@@ -26,4 +26,20 @@ export async function getPublishedCurriculumActivities(templateIds:string[]):Pro
  const {data,error}=await supabase.from("activities").select("*").eq("is_curriculum_activity",true).eq("hidden",false).in("curriculum_template_key",templateIds.map(id=>`${developmentSlug}/${id}`));
  if(error)throw error;
  return ((data||[]) as SupabaseActivityRow[]).map(row=>({...supabaseRowToActivity(row),previewDataUrl:getPublicActivityFileUrl(row.file_path||undefined,row.file_bucket)}));
+}
+
+export type CurriculumCompetency = {id:string; curriculum_id:string; competency_name:string; competency_area:string; age_group:string; proficiency_level:string; domain:string; milestone:string; proficiency_evidence:string; sort_order:number};
+export type PublishedCurriculum = {id:string; slug:string; name:string; description:string; sort_order:number; use_database_activities?:boolean};
+export async function getPublishedCurricula():Promise<PublishedCurriculum[]> {
+ const {data,error}=await supabase.from('curriculums').select('*').eq('is_published',true).order('sort_order').order('id');
+ if(error)throw error; return (data||[]) as PublishedCurriculum[];
+}
+export async function getCurriculumCompetencies(slug:string,age:string,level:string,area:string):Promise<CurriculumCompetency[]> {
+ const {data,error}=await supabase.from('curriculum_competencies').select('*,curriculums!inner(slug,is_published)').eq('curriculums.slug',slug).eq('curriculums.is_published',true).eq('age_group',age).eq('proficiency_level',level).eq('competency_area',area).order('sort_order').order('id');
+ if(error)throw error; return (data||[]) as CurriculumCompetency[];
+}
+export async function getCompetencyActivities(id:string):Promise<Activity[]> {
+ const {data,error}=await supabase.from('curriculum_activities').select('sort_order,activities!inner(*)').eq('curriculum_competency_id',id).eq('activities.hidden',false).eq('activities.is_curriculum_activity',true).order('sort_order').order('id');
+ if(error)throw error;
+ return (data||[]).map(raw=>{const row=(raw as unknown as {activities:SupabaseActivityRow}).activities;return {...supabaseRowToActivity(row),previewDataUrl:getPublicActivityFileUrl(row.file_path||undefined,row.file_bucket)};});
 }

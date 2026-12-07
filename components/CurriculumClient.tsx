@@ -2,7 +2,8 @@
 
 import { Fragment, useEffect, useState } from "react";
 import CurriculumActivities from "@/components/CurriculumActivities";
-import { curriculumActivityGroups, type CurriculumActivityGroup } from "@/lib/curriculumActivities";
+import type { CurriculumActivityGroup } from "@/lib/curriculumDraft";
+import {getPublishedCurricula,getCurriculumCompetencies, type CurriculumCompetency} from "@/lib/curriculumDatabase";
 import data from "@/lib/curriculumData.json";
 
 const levels = [
@@ -17,15 +18,18 @@ function TabButtons({ items, selected, onSelect, label }: { items: string[]; sel
   </div>;
 }
 
-function ReferenceTable({ headers, rows, expandable = [] }: { headers: string[]; rows: string[][]; expandable?: CurriculumActivityGroup[] }) {
+function ReferenceTable({ headers, rows, expandable = [], databaseRows = [] }: { headers: string[]; rows: string[][]; expandable?: CurriculumActivityGroup[]; databaseRows?: CurriculumCompetency[] }) {
   // Only one competency opens at a time, keeping the matrix compact and limiting preview rendering.
   const [expanded, setExpanded] = useState<string | null>(null);
   const groupFor = (r: string[]) => expandable.find(g => g.competency === r[0] && (((g.age === "U13" || g.milestone === r[2]) && (g.domain ?? "Game intelligence") === r[1]) || (["U8", "U9", "U10", "U11", "U12"].includes(g.age) && r[0] === "Combination play" && r[1] === "Technical")));
+  const dbFor = (r:string[]) => databaseRows.find(c=>c.competency_name===r[0] && c.domain===r[1]);
+  const canExpand = (r:string[]) => dbFor(r) || groupFor(r);
   const rowKey = (r: string[]) => JSON.stringify(r.slice(0, 3));
-  const caret = (r: string[]) => groupFor(r) && <button type="button" aria-label={`${expanded === rowKey(r) ? "Collapse" : "Expand"} ${r[0]} activities`} aria-expanded={expanded === rowKey(r)} onClick={() => setExpanded(v => v === rowKey(r) ? null : rowKey(r))} className="mr-1 inline-flex h-5 w-4 shrink-0 items-center justify-center align-middle rounded-md text-[#0d2140] hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0d2140]"><span aria-hidden="true" className="inline-block text-sm leading-none">{expanded === rowKey(r) ? "▼" : "▶"}</span></button>;
+  const caret = (r: string[]) => canExpand(r) && <button type="button" aria-label={`${expanded === rowKey(r) ? "Collapse" : "Expand"} ${r[0]} activities`} aria-expanded={expanded === rowKey(r)} onClick={() => setExpanded(v => v === rowKey(r) ? null : rowKey(r))} className="mr-1 inline-flex h-5 w-4 shrink-0 items-center justify-center align-middle rounded-md text-[#0d2140] hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0d2140]"><span aria-hidden="true" className="inline-block text-sm leading-none">{expanded === rowKey(r) ? "▼" : "▶"}</span></button>;
   const activityPanel = (r: string[]) => {
     const group = groupFor(r);
-    return group && expanded === rowKey(r) ? <CurriculumActivities activities={group.activities} competency={group.competency}/> : null;
+    const db=dbFor(r);
+    return (db || group) && expanded === rowKey(r) ? <CurriculumActivities key={db?.id||rowKey(r)} activities={group?.activities||[]} competency={r[0]} competencyId={db?.id}/> : null;
   };
   const hasDomain = headers[1] === "Domain";
   return <>
@@ -42,14 +46,14 @@ function ReferenceTable({ headers, rows, expandable = [] }: { headers: string[];
             <dd className="mt-0.5 text-slate-700">{c}</dd>
           </div>)}
         </dl>
-        {expanded === rowKey(r) && groupFor(r) && <div className="mt-3">{activityPanel(r)}</div>}
+        {expanded === rowKey(r) && canExpand(r) && <div className="mt-3">{activityPanel(r)}</div>}
       </li>)}
     </ul>
     {/* Desktop and larger tablets: retain the original comparison grid. */}
     <div className="hidden w-full min-w-0 overflow-x-auto rounded-lg border border-slate-200 lg:block">
       <table className="w-full border-collapse text-left text-sm [overflow-wrap:break-word]">
         <thead className="bg-[#0d2140] text-white"><tr>{headers.map(h => <th key={h} scope="col" className="px-3 py-3 font-semibold">{h}</th>)}</tr></thead>
-        <tbody>{rows.map((r,i) => <Fragment key={i}><tr className="border-t border-slate-200 odd:bg-white even:bg-slate-50">{r.map((c,j) => <td key={j} className="px-3 py-3 align-top text-slate-700">{j === 0 && caret(r)}{c}</td>)}</tr>{expanded === rowKey(r) && groupFor(r) && <tr className="border-t border-slate-200"><td colSpan={headers.length} className="p-0">{activityPanel(r)}</td></tr>}</Fragment>)}</tbody>
+        <tbody>{rows.map((r,i) => <Fragment key={i}><tr className="border-t border-slate-200 odd:bg-white even:bg-slate-50">{r.map((c,j) => <td key={j} className="px-3 py-3 align-top text-slate-700">{j === 0 && caret(r)}{c}</td>)}</tr>{expanded === rowKey(r) && canExpand(r) && <tr className="border-t border-slate-200"><td colSpan={headers.length} className="p-0">{activityPanel(r)}</td></tr>}</Fragment>)}</tbody>
       </table>
     </div>
   </>;
@@ -119,15 +123,24 @@ export default function CurriculumClient() {
       window.sessionStorage.setItem("ab3.curriculum.selection.v1", JSON.stringify({ age, levelIndex, areaName }));
     } catch { /* Selection still works without storage. */ }
   }, [selectionLoaded, age, levelIndex, areaName]);
+  const [backupGroups,setBackupGroups]=useState<CurriculumActivityGroup[]>([]);
+  const [catalogStatus,setCatalogStatus]=useState<"loading"|"published"|"unavailable"|"error">("loading");
+  useEffect(()=>{let active=true;getPublishedCurricula().then(async rows=>{const catalog=rows.find(c=>c.slug==="u8-u13-development");if(!active)return;setCatalogStatus(catalog?"published":"unavailable");if(catalog&&!catalog.use_database_activities){const backup=await import("@/lib/curriculumActivities");if(active)setBackupGroups(backup.curriculumActivityGroups);}}).catch(()=>{if(active)setCatalogStatus("error");});return()=>{active=false};},[]);
   const ageIndex = data.ages.indexOf(age);
   const area = data.areas.find(a => a.name === areaName) ?? data.areas[0];
   const level = levels[levelIndex];
-  const expandable = curriculumActivityGroups.filter(g => g.age === age && g.proficiency === level.name && (["U8", "U9", "U10", "U11", "U12", "U13"].includes(age) || g.area === areaName));
+  const expandable = backupGroups.filter(g => g.age === age && g.proficiency === level.name && (["U8", "U9", "U10", "U11", "U12", "U13"].includes(age) || g.area === areaName));
   const progression = data.progression[ageIndex];
   const intelligence = data.intelligenceProgression[ageIndex];
   const ageKey = age as keyof typeof data.technicalPages;
-  const matrixRows = age === "U13" ? area.u13.map(r => [r.name, r.kind, level.range.map(i => (r.kind === "Technical" ? data.technicalScale : data.decisionScale)[i][1]).join("; ")]) : area.rows.map(r => [r.name, r.kind, r.targets[ageIndex], level.range.map(i => (r.kind === "Technical" ? data.technicalScale : data.decisionScale)[i][1]).join("; ")]);
+  const [dbState,setDbState]=useState<{key:string;rows:CurriculumCompetency[];error:boolean}>({key:"",rows:[],error:false});
+  const selectionKey=JSON.stringify([age,level.name,areaName]);
+  useEffect(()=>{let active=true;getCurriculumCompetencies("u8-u13-development",age,level.name,areaName).then(rows=>{if(active)setDbState({key:selectionKey,rows,error:false});}).catch(()=>{if(active)setDbState({key:selectionKey,rows:[],error:true});});return()=>{active=false};},[age,level.name,areaName,selectionKey]);
+  const dbRows=dbState.key===selectionKey?dbState.rows:[];
+  const referenceRows = age === "U13" ? area.u13.map(r => [r.name, r.kind, level.range.map(i => (r.kind === "Technical" ? data.technicalScale : data.decisionScale)[i][1]).join("; ")]) : area.rows.map(r => [r.name, r.kind, r.targets[ageIndex], level.range.map(i => (r.kind === "Technical" ? data.technicalScale : data.decisionScale)[i][1]).join("; ")]);
 
+  const matrixRows=dbRows.length?dbRows.map(c=>age==="U13"?[c.competency_name,c.domain,c.proficiency_evidence]:[c.competency_name,c.domain,c.milestone,c.proficiency_evidence]):referenceRows;
+  if(catalogStatus!=="published")return <p role="status" className="rounded-xl bg-white p-4">{catalogStatus==="loading"?"Loading curriculum…":catalogStatus==="unavailable"?"This curriculum is not published.":"Unable to load curriculum. Refresh to retry."}</p>;
   return <div className="min-w-0 space-y-5">
     <section className="rounded-xl bg-white p-4 shadow-sm sm:p-6">
       <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">Age group</h2>
@@ -154,7 +167,9 @@ export default function CurriculumClient() {
       <TabButtons items={data.areas.map(a => a.name)} selected={areaName} onSelect={setAreaName} label="Competency area" />
       <h2 className="mb-2 mt-5 text-xl font-bold">{age} · {level.name} · {area.name}</h2>
       <p className="mb-4 text-sm text-slate-600">{age === "U13" ? "Incoming U13 expectations grouped by competency; the source does not define a separate U13 matrix." : "Age-group milestones from the development framework. Proficiency changes the expected execution or decision context, not the underlying age target."}</p>
-      <ReferenceTable key={`${age}-${level.name}-${areaName}`} expandable={expandable} headers={age === "U13" ? ["Incoming U13 competency", "Domain", "Proficiency evidence"] : ["Competency", "Domain", "Age milestone", "Proficiency evidence"]} rows={matrixRows} />
+      {dbState.key!==selectionKey && <p role="status" className="text-sm text-slate-500">Loading competencies…</p>}
+      {dbState.key===selectionKey && dbState.error && <p role="alert" className="text-sm text-amber-800">Database unavailable. Showing development reference; refresh to retry.</p>}
+      <ReferenceTable key={`${age}-${level.name}-${areaName}`} expandable={expandable} databaseRows={dbRows} headers={age === "U13" ? ["Incoming U13 competency", "Domain", "Proficiency evidence"] : ["Competency", "Domain", "Age milestone", "Proficiency evidence"]} rows={matrixRows} />
       {areaName === "Receiving" && <details className="mt-4 rounded-lg border border-slate-200 p-3"><summary className="cursor-pointer font-semibold">Receiving pressure cues and assessment evidence</summary><div className="mt-3 space-y-4"><ReferenceTable headers={["Pressure cue","Possible response"]} rows={data.pressureCues}/><ReferenceTable headers={["Observation","Evidence of success"]} rows={data.receivingEvidence}/><p className="text-sm text-slate-600">These are possible solutions, not automatic rules. Heading is separate and subject to applicable age-specific rules.</p></div></details>}
       {areaName === "Game Intelligence" && <details className="mt-4 rounded-lg border border-slate-200 p-3"><summary className="cursor-pointer font-semibold">Visual cues and decisions</summary><div className="mt-3"><ReferenceTable headers={["What the player sees","Potential decision","Introduce"]} rows={data.visualCues.filter(r => Number(r[2].slice(1)) <= Number(age.slice(1)))}/></div></details>}
     </section>

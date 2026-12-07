@@ -96,3 +96,6 @@ Replaced 75 templates across 25 competencies; existing IDs and competency mappin
 
 ## Phase 3 pilot
 See separate Phase 3 deployment SQL and README. Published database records replace matching JSON templates; remaining templates stay intact. Official web activities are copy-only during pilot, including for administrators.
+
+## Phase 5 database cutover
+Deploy this website before running the separate Phase 5 activation SQL. The catalog and selected competency records use Supabase. Activity records are fetched by competency UUID and association order when expanded. `curriculums.use_database_activities` switches the existing development curriculum from the transitional JSON fallback to database-only activity retrieval. Prior to activation, the original JSON templates are lazy-loaded as a backup; after activation, they are retained in source but not loaded by the normal Curriculum screen. Development references and Beginner/Advanced reference matrices remain unchanged. Generic published curricula use `/curriculum/[slug]`; the established U8–U13 page retains its layout. Official edit/copy, search, sessions, download and storage protections introduced in Phase 3 remain unchanged. See the separate Phase 5 SQL package README for execution and acceptance testing.
