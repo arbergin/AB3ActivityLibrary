@@ -1,5 +1,6 @@
 "use client";
 
+import { hasGreenPitch, printerFriendlyLine } from "@/lib/printerFriendly";
 import { fillStripedShape } from "@/lib/shapeStripeFill";
 import { GIFEncoder, applyPalette, quantize } from "gifenc";
 import type {
@@ -264,7 +265,7 @@ async function loadImage(source: string, cache: Map<string, HTMLImageElement>) {
   return image;
 }
 
-function drawPitch(context: CanvasRenderingContext2D, pitch: Pitch) {
+function drawPitch(context: CanvasRenderingContext2D, pitch: Pitch, printerFriendly = false) {
   const isTilted =
     pitch.background === "pitchGreenTilted" ||
     pitch.background === "pitchWhiteTilted";
@@ -286,7 +287,7 @@ function drawPitch(context: CanvasRenderingContext2D, pitch: Pitch) {
     gradient.addColorStop(1, "#ffffff");
   }
 
-  context.fillStyle = gradient;
+  context.fillStyle = printerFriendly ? "#ffffff" : gradient;
   context.fillRect(0, 0, WIDTH, HEIGHT);
 
   if (isGreen) {
@@ -303,7 +304,7 @@ function drawPitch(context: CanvasRenderingContext2D, pitch: Pitch) {
   if (!isBlank) {
     const x = (value: number) => (value / 100) * WIDTH;
     const y = (value: number) => (value / 133.333333) * HEIGHT;
-    const lineColor = isGreen ? "#ffffff" : "#111827";
+    const lineColor = printerFriendly ? "#000000" : isGreen ? "#ffffff" : "#111827";
 
     context.strokeStyle = lineColor;
     context.fillStyle = lineColor;
@@ -925,7 +926,8 @@ async function drawAsset(
 async function renderFrame(
   activity: Activity,
   frame: ActivityCreatorFrame,
-  cache: Map<string, HTMLImageElement>
+  cache: Map<string, HTMLImageElement>,
+  printerFriendly = false
 ) {
   if (!activity.creatorState) {
     throw new Error("This activity does not contain animation data.");
@@ -940,7 +942,12 @@ async function renderFrame(
     throw new Error("The browser could not create an animation canvas.");
   }
 
-  const pitch = getPitch(activity.creatorState);
+  const originalPitch = getPitch(activity.creatorState);
+  const print = printerFriendly && hasGreenPitch(activity.creatorState);
+  const pitch: Pitch = print ? {
+    ...originalPitch,
+    background: originalPitch.background === "greenBlank" ? "whiteBlank" : originalPitch.background === "pitchGreenTilted" ? "pitchWhiteTilted" : "pitchWhite",
+  } : originalPitch;
   const isGreenPitch =
     pitch.background === "pitchGreen" ||
     pitch.background === "pitchGreenTilted" ||
@@ -961,8 +968,8 @@ async function renderFrame(
   context.rotate((pitch.rotationDegrees * Math.PI) / 180);
   context.scale(pitch.zoom, pitch.zoom);
 
-  drawPitch(context, pitch);
-  frame.lines.forEach((line) => drawLine(context, line));
+  drawPitch(context, pitch, print);
+  frame.lines.forEach((line) => drawLine(context, print ? printerFriendlyLine(line) : line));
 
   const settings = getSettings(activity.creatorState);
   for (const object of frame.objects) {
@@ -987,9 +994,10 @@ async function renderFrame(
  * with imported activities. */
 export async function renderActivityFramePreview(
   activity: Activity,
-  frame: ActivityCreatorFrame
+  frame: ActivityCreatorFrame,
+  printerFriendly = false
 ): Promise<string> {
-  const canvas = await renderFrame(activity, frame, new Map<string, HTMLImageElement>());
+  const canvas = await renderFrame(activity, frame, new Map<string, HTMLImageElement>(), printerFriendly);
   return canvas.toDataURL("image/png");
 }
 

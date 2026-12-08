@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Activity } from "@/types/activity";
-import { getActivityCreatorFrameCount } from "@/lib/activityCreatorFrames";
+import { hasGreenPitch, PRINTER_FRIENDLY_KEY } from "@/lib/printerFriendly";
+import { getActiveActivityCreatorFrame, getActivityCreatorFrameCount } from "@/lib/activityCreatorFrames";
 import {
+  renderActivityFramePreview,
   downloadActivityAnimationAsGif,
   downloadActivityAnimationAsMp4,
 } from "@/lib/activityAnimationExport";
@@ -17,6 +19,7 @@ type Props = {
 };
 
 type ExportType =
+  | "png"
   | "pdf-full"
   | "pdf-half"
   | "pdf-half-landscape-front"
@@ -77,6 +80,20 @@ export default function ActivityDownloadButton({
   className = "",
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
+  const [printerFriendly, setPrinterFriendly] = useState(false);
+  const canPrintFriendly = hasGreenPitch(activity.creatorState);
+  const canDownloadPng = Boolean(activity.creatorState || (activity.fileType === "image/png" && activity.previewDataUrl));
+
+  function readPrinterPreference() {
+    try { setPrinterFriendly(window.localStorage.getItem(PRINTER_FRIENDLY_KEY) === "true"); }
+    catch { /* browser storage may be unavailable */ }
+  }
+
+  function changePrinterPreference(checked: boolean) {
+    setPrinterFriendly(checked);
+    try { window.localStorage.setItem(PRINTER_FRIENDLY_KEY, String(checked)); }
+    catch { /* continue with this menu's preference */ }
+  }
   const [activeExport, setActiveExport] = useState<ExportType | null>(null);
   const [pendingAnimationExport, setPendingAnimationExport] =
     useState<AnimationExportType | null>(null);
@@ -193,20 +210,46 @@ export default function ActivityDownloadButton({
     onMessage?.("");
 
     try {
-      if (type === "pdf-full") {
-        await downloadActivityAsPdf(activity, "full-page");
+      const print = canPrintFriendly && printerFriendly && type !== "gif" && type !== "mp4";
+      let exportActivity = activity;
+      if (print) {
+        const frame = getActiveActivityCreatorFrame(activity.creatorState);
+        if (!frame) throw new Error("No editable diagram is available for printer-friendly export.");
+        const previewDataUrl = await renderActivityFramePreview(activity, frame, true);
+        exportActivity = { ...activity, previewDataUrl, fileType: "image/png" };
+      }
+      if (type === "png") {
+        let source = exportActivity.previewDataUrl;
+        if (!source || exportActivity.fileType !== "image/png") {
+          const frame = getActiveActivityCreatorFrame(activity.creatorState);
+          if (!frame) throw new Error("No PNG diagram is available.");
+          source = await renderActivityFramePreview(activity, frame);
+        }
+        const response = await fetch(source);
+        if (!response.ok) throw new Error("The PNG could not be downloaded.");
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${activity.activityName.replace(/[^a-z0-9_-]+/gi, "_") || "activity"}${print ? "_printer_friendly" : ""}.png`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        onMessage?.("PNG export download started.");
+      } else if (type === "pdf-full") {
+        await downloadActivityAsPdf(exportActivity, "full-page");
         onMessage?.("Full-page PDF export download started.");
       } else if (type === "pdf-half") {
-        await downloadActivityAsPdf(activity, "half-page");
+        await downloadActivityAsPdf(exportActivity, "half-page");
         onMessage?.("Half-page PDF export download started.");
       } else if (type === "pdf-half-landscape-front") {
-        await downloadActivityAsPdf(activity, "half-page-landscape-front");
+        await downloadActivityAsPdf(exportActivity, "half-page-landscape-front");
         onMessage?.("Landscape half-page front PDF export download started.");
       } else if (type === "pdf-half-landscape-front-back") {
-        await downloadActivityAsPdf(activity, "half-page-landscape-front-back");
+        await downloadActivityAsPdf(exportActivity, "half-page-landscape-front-back");
         onMessage?.("Landscape half-page front-and-back PDF export download started.");
       } else if (type === "pdf-quarter") {
-        await downloadActivityAsPdf(activity, "quarter-page");
+        await downloadActivityAsPdf(exportActivity, "quarter-page");
         onMessage?.("Quarter-page PDF export download started.");
       } else if (type === "gif") {
         await downloadActivityAnimationAsGif(
@@ -236,6 +279,7 @@ export default function ActivityDownloadButton({
         type === "pdf-half-landscape-front-back" ||
         type === "pdf-quarter"
           ? "The PDF export could not be created."
+          : type === "png" ? "The PNG could not be created."
           : type === "gif"
             ? "The GIF animation could not be created."
             : "The MP4 animation could not be created.";
@@ -251,6 +295,7 @@ export default function ActivityDownloadButton({
   }
 
   const exportLabel =
+    activeExport === "png" ? "Preparing PNG..." :
     activeExport === "pdf-full"
       ? "Preparing Full PDF..."
       : activeExport === "pdf-half"
@@ -267,6 +312,7 @@ export default function ActivityDownloadButton({
               : "Download";
 
   const exportOptions: { type: ExportType; label: string }[] = [
+    ...(canDownloadPng ? [{type: "png" as const, label: "PNG Export"}] : []),
     {
       type: "pdf-full",
       label: "PDF Export - Full Page",
@@ -308,7 +354,7 @@ export default function ActivityDownloadButton({
           type="button"
           ref={triggerRef}
           onClick={() => {
-            if (!isOpen) setMenuPosition(null);
+            if (!isOpen) { setMenuPosition(null); readPrinterPreference(); }
             setIsOpen((current) => !current);
           }}
           disabled={Boolean(activeExport)}
@@ -327,6 +373,12 @@ export default function ActivityDownloadButton({
             style={menuPosition}
             className="fixed z-[100] box-border overflow-y-auto overflow-x-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-xl"
           >
+            {canPrintFriendly && (
+              <label className="flex cursor-pointer items-center gap-2 border-b border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700">
+                <input type="checkbox" checked={printerFriendly} onChange={event => changePrinterPreference(event.target.checked)} className="h-4 w-4 accent-[#0d2140]" />
+                Printer Friendly
+              </label>
+            )}
             {exportOptions.map((option) => (
               <button
                 key={option.type}
