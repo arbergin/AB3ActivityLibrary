@@ -55,6 +55,8 @@ export default function SettingsPage() {
 
   const [userProfiles, setUserProfiles] = useState<UserProfile[]>([]);
   const [isLoadingUsers, setIsLoadingUsers] = useState(false);
+  const [lastLogins, setLastLogins] = useState<Record<string, string | null>>({});
+  const [lastLoginUnavailable, setLastLoginUnavailable] = useState(false);
   const [isUpdatingPermissionUserId, setIsUpdatingPermissionUserId] = useState<string | undefined>(undefined);
   const [isUpdatingRoleUserId, setIsUpdatingRoleUserId] = useState<
     string | undefined
@@ -144,6 +146,21 @@ export default function SettingsPage() {
         nextEditingNames[userProfile.id] = userProfile.name || "";
       });
       setEditingUserNames(nextEditingNames);
+      try {
+        const token = await getAccessToken();
+        if (!token) throw new Error("Missing session");
+        const response = await fetch("/api/admin/user-last-logins", {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: "no-store",
+        });
+        if (!response.ok) throw new Error("Unable to retrieve last logins");
+        const result = await response.json() as { lastLogins: Record<string, string | null> };
+        setLastLogins(result.lastLogins);
+        setLastLoginUnavailable(false);
+      } catch {
+        setLastLogins({});
+        setLastLoginUnavailable(true);
+      }
     } catch (error) {
       console.error("Unable to load user management list.", error);
       setUserManagementMessage(
@@ -1204,7 +1221,7 @@ export default function SettingsPage() {
                       <div>Change Role</div>
                       <div>Password</div>
                       <div>Actions</div>
-                      <div>Updated</div>
+                      <div>Last Login</div>
                     </div>
 
                     {isLoadingUsers ? (
@@ -1436,15 +1453,14 @@ export default function SettingsPage() {
                             </div>
 
                             <div className="min-w-0 break-words text-slate-600">
-                              {userProfile.updated_at
-                                ? new Date(
-                                    userProfile.updated_at
-                                  ).toLocaleDateString(undefined, {
-                                    year: "numeric",
-                                    month: "short",
-                                    day: "numeric",
-                                  })
-                                : "—"}
+                              {lastLoginUnavailable || !Object.prototype.hasOwnProperty.call(lastLogins, userProfile.id)
+                                ? "Unavailable"
+                                : lastLogins[userProfile.id] === null
+                                  ? "Never logged in"
+                                  : new Date(lastLogins[userProfile.id]!).toLocaleString(undefined, {
+                                      year: "numeric", month: "short", day: "numeric",
+                                      hour: "numeric", minute: "2-digit",
+                                    })}
                             </div>
                           </div>
                         );
