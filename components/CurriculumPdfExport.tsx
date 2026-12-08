@@ -7,6 +7,7 @@ import { supabase } from '@/lib/supabaseClient';
 import { getCurrentUserProfile } from '@/lib/userProfile';
 import { getCurriculumCompetencies, getCompetencyActivities, type CurriculumCompetency } from '@/lib/curriculumDatabase';
 import { CurriculumActivityCards } from './CurriculumActivities';
+import {splitCategoryGuidance} from '@/lib/curriculumLayout';
 import type { Activity } from '@/types/activity';
 
 type Scope = 'current' | 'area' | 'age';
@@ -84,7 +85,7 @@ function PrintContent({props,groups,matrix,activities,refs,scope}:{props:Props;g
     {groups.map(group=><section key={group.area}>
       <h2 className="pdf-area-title">{props.categoryOnly?group.area:`${props.age} · ${props.level} · ${group.area}`}</h2>
       {matrix&&!props.categoryOnly&&<table><thead><tr>{group.matrix.headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{group.matrix.rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody></table>}
-      {activities&&group.activities.map(({competency,records})=><CurriculumActivityCards key={competency.id} competency={competency.competency_name} records={records} print/>)}
+      {activities&&group.activities.map(({competency,records})=>{const guidance=props.categoryOnly?splitCategoryGuidance(competency.milestone):null;return <div key={competency.id}>{guidance&&<section className="my-3"><h3 className="font-semibold">{guidance.heading}</h3><p className="whitespace-pre-line">{guidance.body}</p></section>}<CurriculumActivityCards competency={competency.competency_name} records={records} print/></div>;})}
       {refs&&scope!=='current'&&props.renderAreaReference&&<div className="pdf-reference">{props.renderAreaReference(group.area)}</div>}
     </section>)}
     <div id="pdf-extra-references" className="pdf-reference"/>

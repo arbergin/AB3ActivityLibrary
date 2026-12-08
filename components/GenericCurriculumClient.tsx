@@ -4,9 +4,19 @@ import Link from 'next/link';
 import CurriculumActivities from './CurriculumActivities';
 import CurriculumPdfExport from './CurriculumPdfExport';
 import CategoryOnlyCurriculumClient from './CategoryOnlyCurriculumClient';
+import {isCategoryOnlyCurriculum} from '@/lib/curriculumLayout';
 import {getPublishedCurricula,getCurriculumCompetencyIndex,getCurriculumCompetencies,type PublishedCurriculum,type CurriculumCompetency} from '@/lib/curriculumDatabase';
 export default function GenericCurriculumClient({slug}:{slug:string}){
- return slug==='coaching-transitions'?<CategoryOnlyCurriculumClient slug={slug}/>:<TabbedCurriculumClient slug={slug}/>;
+ return <GenericCurriculumLayout key={slug} slug={slug}/>;
+}
+function GenericCurriculumLayout({slug}:{slug:string}){
+ const knownFlat=isCategoryOnlyCurriculum(slug);
+ const [flat,setFlat]=useState<boolean|null>(knownFlat?true:null);
+ const [failed,setFailed]=useState(false);
+ useEffect(()=>{if(knownFlat)return;let active=true;getCurriculumCompetencyIndex(slug).then(rows=>{if(active)setFlat(isCategoryOnlyCurriculum(slug,rows));}).catch(()=>{if(active)setFailed(true);});return()=>{active=false};},[slug,knownFlat]);
+ if(failed)return <p role="alert">Unable to load curriculum. Refresh to retry.</p>;
+ if(flat===null)return <p role="status">Loading curriculum…</p>;
+ return flat?<CategoryOnlyCurriculumClient slug={slug}/>:<TabbedCurriculumClient slug={slug}/>;
 }
 function TabbedCurriculumClient({slug}:{slug:string}){
  const [catalog,setCatalog]=useState<PublishedCurriculum|null>(null),[links,setLinks]=useState<CurriculumCompetency[]>([]),[message,setMessage]=useState('Loading curriculum…');

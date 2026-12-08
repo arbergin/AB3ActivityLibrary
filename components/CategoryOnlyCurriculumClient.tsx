@@ -3,6 +3,7 @@ import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import CurriculumActivities from './CurriculumActivities';
 import CurriculumPdfExport from './CurriculumPdfExport';
+import {splitCategoryGuidance} from '@/lib/curriculumLayout';
 import {getPublishedCurricula,getCurriculumCompetencyIndex,type PublishedCurriculum,type CurriculumCompetency} from '@/lib/curriculumDatabase';
 
 export default function CategoryOnlyCurriculumClient({slug}:{slug:string}) {
@@ -37,9 +38,14 @@ export default function CategoryOnlyCurriculumClient({slug}:{slug:string}) {
      <button type="button" className="flex w-full items-center gap-2 px-4 py-4 text-left text-base font-semibold text-[#0d2140] hover:bg-slate-50 focus-visible:outline focus-visible:outline-2" aria-expanded={!!expanded[c.id]} aria-controls={`category-${c.id}`} onClick={()=>setExpanded(old=>({...old,[c.id]:!old[c.id]}))}>
       <span aria-hidden="true" className="text-sm">{expanded[c.id]?'▼':'▶'}</span><span>{c.competency_name}</span>
      </button>
-     <div id={`category-${c.id}`} hidden={!expanded[c.id]}>{expanded[c.id]&&<CurriculumActivities competency={c.competency_name} competencyId={c.id}/>}</div>
+     <div id={`category-${c.id}`} hidden={!expanded[c.id]}>{expanded[c.id]&&<><CategoryGuidance text={c.milestone}/><CurriculumActivities competency={c.competency_name} competencyId={c.id}/></>}</div>
     </section>)}
    </div>
   </>}
  </div>;
+}
+
+function CategoryGuidance({text}:{text:string}){
+ const guidance=splitCategoryGuidance(text);if(!guidance)return null;
+ return <details className="m-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 sm:m-4"><summary className="cursor-pointer font-semibold text-[#0d2140]">{guidance.heading}</summary><p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700">{guidance.body}</p></details>;
 }

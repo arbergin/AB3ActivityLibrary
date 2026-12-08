@@ -34,6 +34,7 @@ type SearchFiltersProps = {
 };
 
 import {getCurriculumAssociations, type CurriculumAssociation} from "@/lib/curriculumDatabase";
+import {isCategoryOnlyCurriculum} from "@/lib/curriculumLayout";
 
 export default function SearchFilters({
   filters,
@@ -77,6 +78,7 @@ export default function SearchFilters({
   const [curriculumRows,setCurriculumRows]=useState<CurriculumAssociation[]>([]);
   const [curriculumError,setCurriculumError]=useState(false);
   useEffect(()=>{let active=true; getCurriculumAssociations().then(rows=>{if(active)setCurriculumRows(rows)}).catch(()=>{if(active)setCurriculumError(true)});return()=>{active=false}},[]);
+  const flatCurriculum=isCategoryOnlyCurriculum(filters.curriculum||"",curriculumRows.filter(r=>r.curriculum===filters.curriculum));
   const curriculumFields = [
     ["curriculum","Curriculum"], ["ageGroup","Age Group"], ["proficiency","Proficiency"], ["competencyArea","Competency Area"], ["competency","Competency"]
   ] as const;
@@ -102,7 +104,7 @@ export default function SearchFilters({
     onFiltersChange({
       ...filters,
       [field]: value,
-      ...(field==="curriculum"&&value==="coaching-transitions"?{ageGroup:"",proficiency:"",competencyArea:"",competency:""}:{}),
+      ...(field==="curriculum"&&value!==filters.curriculum?{ageGroup:"",proficiency:"",competencyArea:"",competency:""}:{}),
     });
   }
 
@@ -313,7 +315,7 @@ export default function SearchFilters({
         {curriculumError && <p role="alert" className="text-sm text-red-700">Unable to load curriculum filter options. Refresh to retry.</p>}
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <label className="grid gap-1 text-sm">Activity Source<select className="rounded border p-2" value={filters.activitySource||""} onChange={e=>updateFilter("activitySource",e.target.value)}><option value="">All Activities</option><option value="curriculum">Curriculum Activities</option><option value="regular">Non-Curriculum Activities</option></select></label>
-          {curriculumFields.filter(([key])=>filters.curriculum!=="coaching-transitions"||!["ageGroup","proficiency","competency"].includes(key)).map(([key,label])=><label className="grid gap-1 text-sm" key={key}>{filters.curriculum==="coaching-transitions"&&key==="competencyArea"?"Category":label}<select className="min-w-0 rounded border p-2" value={filters[key]||""} onChange={e=>updateFilter(key,e.target.value)}><option value="">All</option>{[...new Set(curriculumRows.filter(row=>!filters.curriculum||key==="curriculum"||row.curriculum===filters.curriculum).map(row=>row[key]).filter(value=>value!=="Not Applicable"))].sort().map(value=><option key={value} value={value}>{key==="curriculum"?curriculumRows.find(row=>row.curriculum===value)?.curriculumName:value}</option>)}</select></label>)}
+          {curriculumFields.filter(([key])=>!flatCurriculum||!["ageGroup","proficiency","competency"].includes(key)).map(([key,label])=><label className="grid gap-1 text-sm" key={key}>{flatCurriculum&&key==="competencyArea"?"Category":label}<select className="min-w-0 rounded border p-2" value={filters[key]||""} onChange={e=>updateFilter(key,e.target.value)}><option value="">All</option>{[...new Set(curriculumRows.filter(row=>!filters.curriculum||key==="curriculum"||row.curriculum===filters.curriculum).map(row=>row[key]).filter(value=>value!=="Not Applicable"))].sort().map(value=><option key={value} value={value}>{key==="curriculum"?curriculumRows.find(row=>row.curriculum===value)?.curriculumName:value}</option>)}</select></label>)}
         </div>
       </div>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
