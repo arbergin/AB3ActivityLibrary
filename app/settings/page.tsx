@@ -1197,7 +1197,7 @@ export default function SettingsPage() {
                   )}
 
                   <div className="relative mt-5 overflow-visible rounded-lg border border-slate-200">
-                    <div className="hidden 2xl:grid 2xl:grid-cols-7 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700">
+                    <div className="hidden 2xl:grid 2xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1.65fr)_minmax(0,1.05fr)_minmax(0,1.15fr)_minmax(0,0.95fr)_minmax(0,0.55fr)_minmax(0,0.8fr)] gap-3 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700">
                       <div>Name / Edit</div>
                       <div>Email / Role</div>
                       <div>Club</div>
@@ -1224,10 +1224,10 @@ export default function SettingsPage() {
                         return (
                           <div
                             key={userProfile.id}
-                            className="relative grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-7 items-center border-t border-slate-200 px-4 py-4 text-sm"
+                            className="relative grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1.65fr)_minmax(0,1.05fr)_minmax(0,1.15fr)_minmax(0,0.95fr)_minmax(0,0.55fr)_minmax(0,0.8fr)] items-center border-t border-slate-200 px-4 py-4 text-sm"
                           >
-                            <div className="grid gap-2">
-                              <div className="flex gap-2">
+                            <div className="grid min-w-0 gap-2">
+                              <div className="flex min-w-0 flex-col items-start gap-2">
                                 <input
                                   type="text"
                                   value={
@@ -1244,7 +1244,7 @@ export default function SettingsPage() {
                                   disabled={
                                     isUpdatingNameUserId === userProfile.id
                                   }
-                                  className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 disabled:bg-slate-100"
+                                  className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 disabled:bg-slate-100"
                                   placeholder="User name"
                                 />
 
@@ -1271,17 +1271,17 @@ export default function SettingsPage() {
                               )}
                             </div>
 
-                            <div className="grid gap-2 break-words text-slate-700">
-                              <div>{userProfile.email}</div>
+                            <div className="grid min-w-0 gap-2 text-slate-700">
+                              <div className="min-w-0 [overflow-wrap:anywhere]">{userProfile.email}</div>
                               <div><RoleBadge role={userProfile.role} /></div>
                             </div>
 
-                            <div>
+                            <div className="min-w-0">
                               <select
                                 value={userProfile.club_id || ""}
                                 onChange={(event) => handleClubChange(userProfile.id, event.target.value)}
                                 disabled={isUpdatingClubUserId === userProfile.id}
-                                className="w-full rounded-lg border border-slate-300 px-3 py-2 disabled:bg-slate-100"
+                                className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 disabled:bg-slate-100"
                               >
                                 <option value="">No Club</option>
                                 {clubs.map((club) => (
@@ -1290,7 +1290,7 @@ export default function SettingsPage() {
                               </select>
                             </div>
 
-                            <div>
+                            <div className="min-w-0">
                               <select
                                 value={userProfile.role}
                                 disabled={isCurrentUser || isUpdating}
@@ -1300,7 +1300,7 @@ export default function SettingsPage() {
                                     event.target.value as UserRole
                                   )
                                 }
-                                className="w-full rounded-lg border border-slate-300 px-3 py-2 disabled:bg-slate-100 disabled:text-slate-500"
+                                className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 disabled:bg-slate-100 disabled:text-slate-500"
                               >
                                 <option value="user">user</option>
                                 <option value="admin">admin</option>
@@ -1323,7 +1323,7 @@ export default function SettingsPage() {
                               </label>
                             </div>
 
-                            <div className="relative grid justify-items-start gap-2">
+                            <div className="relative grid min-w-0 justify-items-start gap-2">
                               {userProfile.must_change_password ? (
                                 <span className="rounded-full bg-red-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-red-700">
                                   Required
@@ -1424,7 +1424,7 @@ export default function SettingsPage() {
                                 )}
                             </div>
 
-                            <div className="flex flex-wrap gap-2">
+                            <div className="flex min-w-0 flex-wrap gap-2">
                               <button
                                 type="button"
                                 onClick={() => openDeleteUser(userProfile.id)}
@@ -1435,7 +1435,7 @@ export default function SettingsPage() {
                               </button>
                             </div>
 
-                            <div className="text-slate-600">
+                            <div className="min-w-0 break-words text-slate-600">
                               {userProfile.updated_at
                                 ? new Date(
                                     userProfile.updated_at
