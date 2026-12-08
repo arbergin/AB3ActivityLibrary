@@ -7,7 +7,7 @@ import {getPublishedCurricula,getCurriculumAssociations} from "@/lib/curriculumD
 export default function CurriculumCatalogClient(){
  const [curricula,setCurricula]=useState<CurriculumCatalogEntry[]>([]);
  const [status,setStatus]=useState("Loading curricula…");
- useEffect(()=>{let active=true; async function load(){try{const rows=await getPublishedCurricula();const associations=await getCurriculumAssociations();if(!active)return;setCurricula(rows.map(c=>{const links=associations.filter(a=>a.curriculum===c.slug);return {slug:c.slug,title:c.name,description:c.description,icon:"/curriculum.svg",stats:[{label:"Age groups",value:String(new Set(links.map(a=>a.ageGroup)).size)},{label:"Competency areas",value:String(new Set(links.map(a=>a.competencyArea)).size)},{label:"Training activities",value:String(new Set(links.map(a=>a.activityId)).size)}]};}));setStatus(rows.length?"":"No published curricula.");}catch{if(active)setStatus("Unable to load curricula. Refresh to retry.");}}void load();return()=>{active=false};},[]);
+ useEffect(()=>{let active=true; async function load(){try{const rows=await getPublishedCurricula();const associations=await getCurriculumAssociations();if(!active)return;setCurricula(rows.map(c=>{const links=associations.filter(a=>a.curriculum===c.slug);return {slug:c.slug,title:c.name,description:c.description,icon:"/curriculum.svg",stats:c.slug==="coaching-transitions"?[{label:"Categories",value:String(new Set(links.map(a=>a.competencyArea)).size)},{label:"Training activities",value:String(new Set(links.map(a=>a.activityId)).size)}]:[{label:"Age groups",value:String(new Set(links.map(a=>a.ageGroup)).size)},{label:"Competency areas",value:String(new Set(links.map(a=>a.competencyArea)).size)},{label:"Training activities",value:String(new Set(links.map(a=>a.activityId)).size)}]};}));setStatus(rows.length?"":"No published curricula.");}catch{if(active)setStatus("Unable to load curricula. Refresh to retry.");}}void load();return()=>{active=false};},[]);
  return <>{status&&<p role="status">{status}</p>}
           <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
             {curricula.map((curriculum) => (
@@ -22,7 +22,7 @@ export default function CurriculumCatalogClient(){
                   </div>
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-1 h-5 w-5 shrink-0 text-slate-500 transition group-hover:translate-x-0.5"><path d="m9 18 6-6-6-6" /></svg>
                 </div>
-                <dl className="mt-5 grid grid-cols-3 gap-2 border-t border-slate-200 pt-4 sm:gap-4">
+                <dl className={`mt-5 grid ${curriculum.stats.length===2?"grid-cols-2":"grid-cols-3"} gap-2 border-t border-slate-200 pt-4 sm:gap-4`}>
                   {curriculum.stats.map(({label,value}) => (
                     <div key={label} className="min-w-0">
                       <dt className="text-xs text-slate-500 sm:text-sm">{label}</dt>

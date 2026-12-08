@@ -3,8 +3,12 @@ import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import CurriculumActivities from './CurriculumActivities';
 import CurriculumPdfExport from './CurriculumPdfExport';
+import CategoryOnlyCurriculumClient from './CategoryOnlyCurriculumClient';
 import {getPublishedCurricula,getCurriculumCompetencyIndex,getCurriculumCompetencies,type PublishedCurriculum,type CurriculumCompetency} from '@/lib/curriculumDatabase';
 export default function GenericCurriculumClient({slug}:{slug:string}){
+ return slug==='coaching-transitions'?<CategoryOnlyCurriculumClient slug={slug}/>:<TabbedCurriculumClient slug={slug}/>;
+}
+function TabbedCurriculumClient({slug}:{slug:string}){
  const [catalog,setCatalog]=useState<PublishedCurriculum|null>(null),[links,setLinks]=useState<CurriculumCompetency[]>([]),[message,setMessage]=useState('Loading curriculum…');
  const [age,setAge]=useState(''),[level,setLevel]=useState(''),[area,setArea]=useState(''),[rows,setRows]=useState<CurriculumCompetency[]>([]),[open,setOpen]=useState('');
  useEffect(()=>{let active=true;Promise.all([getPublishedCurricula(),getCurriculumCompetencyIndex(slug)]).then(([cs,ls])=>{if(!active)return;const c=cs.find(x=>x.slug===slug);const matches=ls;setCatalog(c||null);setLinks(matches);setAge('');setLevel('');setArea('');setMessage(c?'':'Curriculum not available.');}).catch(()=>{if(active)setMessage('Unable to load curriculum.');});return()=>{active=false};},[slug]);

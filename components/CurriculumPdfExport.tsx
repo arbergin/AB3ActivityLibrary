@@ -11,7 +11,7 @@ import type { Activity } from '@/types/activity';
 
 type Scope = 'current' | 'area' | 'age';
 type Matrix = {headers:string[];rows:string[][]};
-type Props = {slug:string; name:string; description:string; age:string; level:string; area:string; areas:string[]; matrixFor:(area:string,rows:CurriculumCompetency[])=>Matrix; context?:ReactNode; renderAreaReference?:(area:string)=>ReactNode; referenceSelector?:string; areaReferenceSelector?:string; ready?:boolean};
+type Props = {slug:string; name:string; description:string; age:string; level:string; area:string; areas:string[]; matrixFor:(area:string,rows:CurriculumCompetency[])=>Matrix; context?:ReactNode; renderAreaReference?:(area:string)=>ReactNode; referenceSelector?:string; areaReferenceSelector?:string; ready?:boolean; categoryOnly?:boolean};
 type Group = {area:string;matrix:Matrix;activities:{competency:CurriculumCompetency;records:Activity[]}[]};
 
 async function authorize(){
@@ -79,11 +79,11 @@ html,body { margin:0!important; width:auto!important; max-width:none!important; 
 
 function PrintContent({props,groups,matrix,activities,refs,scope}:{props:Props;groups:Group[];matrix:boolean;activities:boolean;refs:boolean;scope:Scope}){
   return <div id="curriculum-pdf">
-    <header className="pdf-title"><div style={{display:"flex",alignItems:"center",gap:12}}><img src="/AB3Icon.png" alt="AB3" style={{width:40,height:40,objectFit:"contain"}}/><div><h1>{props.name}</h1><p>{props.age} · {props.level}{scope!=='age'?` · ${props.area}`:''}</p><p>{props.description}</p></div></div></header>
+    <header className="pdf-title"><div style={{display:"flex",alignItems:"center",gap:12}}><img src="/AB3Icon.png" alt="AB3" style={{width:40,height:40,objectFit:"contain"}}/><div><h1>{props.name}</h1>{!props.categoryOnly&&<p>{props.age} · {props.level}{scope!=='age'?` · ${props.area}`:''}</p>}<p>{props.description}</p></div></div></header>
     {props.context}
     {groups.map(group=><section key={group.area}>
-      <h2 className="pdf-area-title">{props.age} · {props.level} · {group.area}</h2>
-      {matrix&&<table><thead><tr>{group.matrix.headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{group.matrix.rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody></table>}
+      <h2 className="pdf-area-title">{props.categoryOnly?group.area:`${props.age} · ${props.level} · ${group.area}`}</h2>
+      {matrix&&!props.categoryOnly&&<table><thead><tr>{group.matrix.headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{group.matrix.rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody></table>}
       {activities&&group.activities.map(({competency,records})=><CurriculumActivityCards key={competency.id} competency={competency.competency_name} records={records} print/>)}
       {refs&&scope!=='current'&&props.renderAreaReference&&<div className="pdf-reference">{props.renderAreaReference(group.area)}</div>}
     </section>)}
@@ -98,7 +98,7 @@ export default function CurriculumPdfExport(props:Props){
   useEffect(()=>{let active=true;const check=()=>getCurrentUserProfile().then(p=>{if(active)setAdmin(p?.role==='admin'&&!p.must_change_password)}).catch(()=>{if(active)setAdmin(false)});void check();const {data:{subscription}}=supabase.auth.onAuthStateChange(()=>{setAdmin(false);window.setTimeout(()=>{if(active)void check()},0)});return()=>{active=false;subscription.unsubscribe()}},[]);
   async function exportPdf(){
     if(busy||!admin||props.ready===false)return;
-    if(!matrix&&!activities&&!(refs&&(props.referenceSelector||props.renderAreaReference))){setError('Select at least one section to include.');return;}
+    if((!matrix||props.categoryOnly)&&!activities&&!(refs&&(props.referenceSelector||props.renderAreaReference))){setError('Select at least one section to include.');return;}
     // Open synchronously from the click to avoid popup blocking, but put no data in it until authorized.
     const popup=window.open('','_blank');
     if(!popup){setError('Allow pop-ups for AB3 Activity Library and try again.');return;}
@@ -112,10 +112,11 @@ export default function CurriculumPdfExport(props:Props){
       const developmentReference=refs?captureReference(props.referenceSelector,scope!=='current'):null;
       await authorize();
       const groups:Group[]=[];
-      for(const area of scope==='age'?props.areas:[props.area]){
+      for(const area of (props.categoryOnly||scope==='age')?props.areas:[props.area]){
         if(popup.closed)throw new Error('PDF preview was closed.');
         const rows=await getCurriculumCompetencies(props.slug,props.age,props.level,area);
         const selected=activities?rows.filter(c=>scope!=='current'||expanded.has(c.id)):[];
+        if(props.categoryOnly&&scope==='current'&&!selected.length)continue;
         const records:Group['activities']=[];
         // Small batches avoid issuing hundreds of simultaneous requests.
         for(let i=0;i<selected.length;i+=4){
@@ -125,10 +126,10 @@ export default function CurriculumPdfExport(props:Props){
         }
         groups.push({area,matrix:props.matrixFor(area,rows),activities:records});
       }
-      if(activities&&!matrix&&!(refs&&(props.referenceSelector||props.renderAreaReference))&&!groups.some(g=>g.activities.some(a=>a.records.length)))throw new Error('No activities to export. Expand a competency or select all activities in the area.');
+      if(activities&&(!matrix||props.categoryOnly)&&!(refs&&(props.referenceSelector||props.renderAreaReference))&&!groups.some(g=>g.activities.some(a=>a.records.length)))throw new Error('No activities to export. Expand a competency or select all activities in the area.');
       await authorize();
       if(popup.closed)throw new Error('PDF preview was closed.');
-      doc.title=`${props.name} - ${props.age} - ${props.level}${scope==='age'?'':` - ${props.area}`}`;
+      doc.title=props.categoryOnly?props.name:`${props.name} - ${props.age} - ${props.level}${scope==='age'?'':` - ${props.area}`}`;
       doc.documentElement.lang='en';doc.documentElement.className=document.documentElement.className;
       const styleLoads:Promise<void>[]=[];
       document.querySelectorAll('link[rel="stylesheet"],style').forEach(node=>{
@@ -166,11 +167,11 @@ export default function CurriculumPdfExport(props:Props){
     <button type="button" disabled={props.ready===false||busy} onClick={()=>{setOpen(v=>!v);setError('')}} aria-expanded={open} className="rounded-lg border border-white bg-white px-4 py-2 text-sm font-semibold text-[#0d2140] shadow-sm disabled:opacity-50">Download PDF ▾</button>
     {open&&<div className="fixed inset-x-4 top-24 z-40 mt-2 max-h-[calc(100dvh-8rem)] overflow-y-auto sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:w-[340px] sm:max-h-[75vh] space-y-3 rounded-xl border border-slate-200 bg-white p-4 text-sm shadow-lg" role="group" aria-label="Curriculum PDF options">
       <h3 className="font-bold">Download Curriculum PDF</h3>
-      <label className="block">Export scope<select disabled={busy} className="mt-1 w-full rounded border border-slate-300 p-2" value={scope} onChange={e=>setScope(e.target.value as Scope)}><option value="current">Current view (expanded activities)</option><option value="area">Selected competency area — all activities</option><option value="age">Selected age and proficiency — all areas</option></select></label>
-      <fieldset disabled={busy} className="space-y-1"><legend className="font-semibold">Include</legend><label className="block"><input type="checkbox" checked={matrix} onChange={e=>setMatrix(e.target.checked)}/> Competency matrix</label><label className="block"><input type="checkbox" checked={activities} onChange={e=>setActivities(e.target.checked)}/> Activity diagrams and instructions</label>{(props.referenceSelector||props.renderAreaReference)&&<label className="block"><input type="checkbox" checked={refs} onChange={e=>setRefs(e.target.checked)}/> Development references</label>}</fieldset>
+      <label className="block">Export scope<select disabled={busy} className="mt-1 w-full rounded border border-slate-300 p-2" value={scope} onChange={e=>setScope(e.target.value as Scope)}><option value="current">Current view (expanded activities)</option>{!props.categoryOnly&&<option value="area">Selected competency area — all activities</option>}<option value="age">{props.categoryOnly?"All categories — all activities":"Selected age and proficiency — all areas"}</option></select></label>
+      <fieldset disabled={busy} className="space-y-1"><legend className="font-semibold">Include</legend>{!props.categoryOnly&&<label className="block"><input type="checkbox" checked={matrix} onChange={e=>setMatrix(e.target.checked)}/> Competency matrix</label>}<label className="block"><input type="checkbox" checked={activities} onChange={e=>setActivities(e.target.checked)}/> Activity diagrams and instructions</label>{(props.referenceSelector||props.renderAreaReference)&&<label className="block"><input type="checkbox" checked={refs} onChange={e=>setRefs(e.target.checked)}/> Development references</label>}</fieldset>
       <div className="grid grid-cols-2 gap-2"><label>Paper size<select disabled={busy} className="mt-1 w-full rounded border border-slate-300 p-2" value={paper} onChange={e=>setPaper(e.target.value)}><option value="letter">US Letter</option><option value="A4">A4</option><option value="legal">US Legal</option></select></label><label>Orientation<select disabled={busy} className="mt-1 w-full rounded border border-slate-300 p-2" value={orientation} onChange={e=>setOrientation(e.target.value)}><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></label></div>
       <button type="button" disabled={busy} onClick={()=>void exportPdf()} className="w-full rounded-lg bg-[#0d2140] px-3 py-2 font-semibold text-white disabled:opacity-50">{busy?'Preparing PDF…':'Open PDF Preview'}</button>
-      <p className="text-xs text-slate-600">Current view includes activities only from expanded competencies. Choose Print / Save as PDF in the preview to save the file.</p>
+      <p className="text-xs text-slate-600">Current view includes activities only from expanded {props.categoryOnly?"categories":"competencies"}. Choose Print / Save as PDF in the preview to save the file.</p>
       {error&&<p role="alert" className="text-red-700">{error}</p>}
     </div>}
   </div>;
