@@ -1,0 +1,3757 @@
+{
+  "title": "AB3 Recommended Development Plans — review draft",
+  "level": "Intermediate",
+  "weeks": 8,
+  "practice_duration_minutes": 90,
+  "plan_logic": {
+    "once_weekly": "Practice 1 each week",
+    "twice_weekly": "Practice 1 and Practice 2 each week"
+  },
+  "status": "Review draft: exact IDs and increasing player counts validated; selections are competency- and rules-based with targeted manual review, not a full manual audit of all diagrams and rules.",
+  "sessions": [
+    {
+      "age_group": "U8",
+      "week": 1,
+      "practice": 1,
+      "weekly_theme": "Ball familiarity and dribbling",
+      "practice_focus": "Dribbling",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Use inside, outside and sole; keep the ball within reach of either foot.",
+      "coaching_points": "- Use soft touches when turning inside a small area.\n- Look for an empty island before moving.",
+      "guided_question": "- Where can you put your ball to keep it safe?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "cbd71888-303c-4847-858c-179c2965daf9",
+          "curriculum_template_key": "u8-u13-development/u8-i-02-2",
+          "activity_name": "Open Door Chase",
+          "number_of_players": 2
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "6d24c644-6894-4537-8019-1e5452255b86",
+          "curriculum_template_key": "u8-u13-development/u8-i-01-2",
+          "activity_name": "Three Little Islands — Ball Shelter",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "4cdbb388-1f9e-4759-839e-33aa6c496086",
+          "curriculum_template_key": "u8-u13-development/u8-i-02-3",
+          "activity_name": "Dribble to the Safe Beach",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 1,
+      "practice": 2,
+      "weekly_theme": "Ball familiarity and dribbling",
+      "practice_focus": "Ball mastery",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Use inside, outside and sole; keep the ball within reach of either foot.",
+      "coaching_points": "- Use soft touches when turning inside a small area.\n- Look for an empty island before moving.",
+      "guided_question": "- Where can you put your ball to keep it safe?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "cbd71888-303c-4847-858c-179c2965daf9",
+          "curriculum_template_key": "u8-u13-development/u8-i-02-2",
+          "activity_name": "Open Door Chase",
+          "number_of_players": 2
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "6d24c644-6894-4537-8019-1e5452255b86",
+          "curriculum_template_key": "u8-u13-development/u8-i-01-2",
+          "activity_name": "Three Little Islands — Ball Shelter",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "dfa17a71-19b4-43d2-8e23-6e4bef268569",
+          "curriculum_template_key": "u8-u13-development/u8-i-01-3",
+          "activity_name": "Gate Hunt Teams",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 2,
+      "practice": 1,
+      "weekly_theme": "Beating a defender",
+      "practice_focus": "1v1 attacking",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Encourage a change of direction and acceleration; praise attempts even when unsuccessful.",
+      "coaching_points": "- Use a feint when opponent blocks your path.\n- Keep the ball close enough to change direction.",
+      "guided_question": "- Can you beat the defender on either side?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "9cb439fd-a5ed-42c0-8305-24bfbd4e0d79",
+          "curriculum_template_key": "u8-u13-development/u8-i-03-1",
+          "activity_name": "Two Doors — Beat the Gatekeeper",
+          "number_of_players": 2
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "dedd940f-e897-4a27-8cf1-0ff9a4466233",
+          "curriculum_template_key": "u8-u13-development/u8-i-03-3",
+          "activity_name": "Twin Mini-Pitch Duels",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "73a07b20-a4cb-4e88-94f5-b4b1034949d3",
+          "curriculum_template_key": "u8-u13-development/u8-i-11-3",
+          "activity_name": "Forward Beach Game",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 2,
+      "practice": 2,
+      "weekly_theme": "Beating a defender",
+      "practice_focus": "Dribbling",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Encourage a change of direction and acceleration; praise attempts even when unsuccessful.",
+      "coaching_points": "- Use a feint when opponent blocks your path.\n- Keep the ball close enough to change direction.",
+      "guided_question": "- Can you beat the defender on either side?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "cbd71888-303c-4847-858c-179c2965daf9",
+          "curriculum_template_key": "u8-u13-development/u8-i-02-2",
+          "activity_name": "Open Door Chase",
+          "number_of_players": 2
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "dedd940f-e897-4a27-8cf1-0ff9a4466233",
+          "curriculum_template_key": "u8-u13-development/u8-i-03-3",
+          "activity_name": "Twin Mini-Pitch Duels",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "4cdbb388-1f9e-4759-839e-33aa6c496086",
+          "curriculum_template_key": "u8-u13-development/u8-i-02-3",
+          "activity_name": "Dribble to the Safe Beach",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 3,
+      "practice": 1,
+      "weekly_theme": "Turning and shielding",
+      "practice_focus": "Turning",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Try a pullback, inside cut or outside cut; look before turning.",
+      "coaching_points": "- Check behind before receiving.\n- Use a small turn away from the red player's side.",
+      "guided_question": "- When is it safer to pass back instead of turn?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "da5692be-df85-497a-af66-7fd8fc692e2c",
+          "curriculum_template_key": "u8-u13-development/u8-i-05-1",
+          "activity_name": "Treasure Keepers",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "86079044-4625-4835-8360-b0d30f031141",
+          "curriculum_template_key": "u8-u13-development/u8-i-04-3",
+          "activity_name": "Back-to-Front Turn Targets",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "d3ce26b0-ce52-4906-abf1-a49a3f2602a8",
+          "curriculum_template_key": "u8-u13-development/u8-i-07-3",
+          "activity_name": "Keep It or Score — Two Side Helpers",
+          "number_of_players": 8
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 3,
+      "practice": 2,
+      "weekly_theme": "Turning and shielding",
+      "practice_focus": "Shielding",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Place your body between opponent and ball without pushing; keep knees soft.",
+      "coaching_points": "- Use your body to protect before choosing the next action.\n- See a friend before red arrives.",
+      "guided_question": "- When can a pass help you protect the ball?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "5058c09c-0e1f-4f8f-8fea-fb4a408cb561",
+          "curriculum_template_key": "u8-u13-development/u8-i-04-2",
+          "activity_name": "Turn Away From the Tagger",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "e848a66d-df91-4291-b225-c3fcb56c31ed",
+          "curriculum_template_key": "u8-u13-development/u8-i-05-3",
+          "activity_name": "Keep It With a Side Friend",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "d3ce26b0-ce52-4906-abf1-a49a3f2602a8",
+          "curriculum_template_key": "u8-u13-development/u8-i-07-3",
+          "activity_name": "Keep It or Score — Two Side Helpers",
+          "number_of_players": 8
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 4,
+      "practice": 1,
+      "weekly_theme": "Passing accurately",
+      "practice_focus": "Passing",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Plant the support foot beside the ball; use inside of foot and gentle accurate weight.",
+      "coaching_points": "- Use gentle accurate passes through open space.\n- See whether your friend's path is clear before kicking.",
+      "guided_question": "- What can you do if red is in the window?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "99fa66fd-677d-4ecc-bb6e-620e6bdeec3f",
+          "curriculum_template_key": "u8-u13-development/u8-i-10-2",
+          "activity_name": "Two Friends, One Defender, Two Ways",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "ddf51594-caed-4163-ac37-ec8cda23efdc",
+          "curriculum_template_key": "u8-u13-development/u8-i-08-3",
+          "activity_name": "Pass Through the Middle Window",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "74e4a1ef-7520-4555-86eb-21c164cb1466",
+          "curriculum_template_key": "u8-u13-development/u8-i-10-3",
+          "activity_name": "Choose Pass or Carry — Wide Friends",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 4,
+      "practice": 2,
+      "weekly_theme": "Passing accurately",
+      "practice_focus": "Passing decisions",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Look for an open teammate and an open route; allow either solution.",
+      "coaching_points": "- Look at both friends before choosing.\n- Pass softly to the one without red in the way.",
+      "guided_question": "- Which friend can you see clearly?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "99fa66fd-677d-4ecc-bb6e-620e6bdeec3f",
+          "curriculum_template_key": "u8-u13-development/u8-i-10-2",
+          "activity_name": "Two Friends, One Defender, Two Ways",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "653eb0c4-af0e-4f23-8499-3b7b1634f629",
+          "curriculum_template_key": "u8-u13-development/u8-i-10-1",
+          "activity_name": "Find the Friend Gate",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "74e4a1ef-7520-4555-86eb-21c164cb1466",
+          "curriculum_template_key": "u8-u13-development/u8-i-10-3",
+          "activity_name": "Choose Pass or Carry — Wide Friends",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 5,
+      "practice": 1,
+      "weekly_theme": "Receiving and first touch",
+      "practice_focus": "Receiving",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Move into the ball's path, soften the foot and keep the ball playable.",
+      "coaching_points": "- Keep first touch close and turn toward free grass.\n- Use either foot when useful.",
+      "guided_question": "- Where can your next touch go?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "02164058-d61e-432e-9abd-ea9c265faab4",
+          "curriculum_template_key": "u8-u13-development/u8-i-18-3",
+          "activity_name": "End-Zone Run and Receive",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "39262c72-54fe-4af5-9ff5-291889cb3fb7",
+          "curriculum_template_key": "u8-u13-development/u8-i-13-3",
+          "activity_name": "Receive and Drive to a Gate",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "1a0cc525-ec60-4520-935b-3837e63102b5",
+          "curriculum_template_key": "u8-u13-development/u8-i-44-3",
+          "activity_name": "Four-Gate Look-Up Game",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 5,
+      "practice": 2,
+      "weekly_theme": "Receiving and first touch",
+      "practice_focus": "Receiving into space",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Notice the defender before contact; explore moving the ball away rather than toward them.",
+      "coaching_points": "- First look for red's side, then choose touch direction.\n- Keep ball close if red is near.",
+      "guided_question": "- Can you receive toward the open door instead of red?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "02164058-d61e-432e-9abd-ea9c265faab4",
+          "curriculum_template_key": "u8-u13-development/u8-i-18-3",
+          "activity_name": "End-Zone Run and Receive",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "82e32845-d5ae-4434-b686-2e6374bef964",
+          "curriculum_template_key": "u8-u13-development/u8-i-23-3",
+          "activity_name": "Control Toward a Free Door",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "b36199cf-648d-4238-a277-9040a6f7611a",
+          "curriculum_template_key": "u8-u13-development/u8-i-38-3",
+          "activity_name": "See the Far Goal",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 6,
+      "practice": 1,
+      "weekly_theme": "Shooting and finishing",
+      "practice_focus": "Shooting",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Use instep or inside, support foot beside ball; balance and aim toward goal.",
+      "coaching_points": "- Plant beside ball and balance before kicking.\n- Aim at goal instead of trying to hit hard.",
+      "guided_question": "- Where should your standing foot go?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "ca0852fa-7db2-44f4-8081-4f56ca84d5f7",
+          "curriculum_template_key": "u8-u13-development/u8-i-39-3",
+          "activity_name": "Two Goals — Choose Your Finish",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "3180246e-1922-4922-84bd-d63cd0b11ab8",
+          "curriculum_template_key": "u8-u13-development/u8-i-39-1",
+          "activity_name": "Stationary Strike Carousel",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "b36199cf-648d-4238-a277-9040a6f7611a",
+          "curriculum_template_key": "u8-u13-development/u8-i-38-3",
+          "activity_name": "See the Far Goal",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 6,
+      "practice": 2,
+      "weekly_theme": "Shooting and finishing",
+      "practice_focus": "First-time finishing",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Move feet to meet a slow rolling ball; strike safely with instep or inside.",
+      "coaching_points": "- Adjust feet to rolling ball before swinging.\n- Aim gently at goal rather than hit hard.",
+      "guided_question": "- When is the ball close enough to strike?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "ca0852fa-7db2-44f4-8081-4f56ca84d5f7",
+          "curriculum_template_key": "u8-u13-development/u8-i-39-3",
+          "activity_name": "Two Goals — Choose Your Finish",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "ae8dac33-bf71-4e91-8726-fa32e0abd4db",
+          "curriculum_template_key": "u8-u13-development/u8-i-37-1",
+          "activity_name": "Roll and Tap Into Goal",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "b36199cf-648d-4238-a277-9040a6f7611a",
+          "curriculum_template_key": "u8-u13-development/u8-i-38-3",
+          "activity_name": "See the Far Goal",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 7,
+      "practice": 1,
+      "weekly_theme": "Individual defending",
+      "practice_focus": "1v1 defending",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Approach under control and try to regain the ball without kicking the opponent.",
+      "coaching_points": "- Bend knees and take small steps near carrier.\n- Wait for an exposed ball rather than kick wildly.",
+      "guided_question": "- When is the ball close enough to win?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "02879c2d-c708-4109-923f-36b557ed60a6",
+          "curriculum_template_key": "u8-u13-development/u8-i-40-2",
+          "activity_name": "Side Approach Duel",
+          "number_of_players": 2
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "5b9a6712-bc00-49af-83e2-b5f690343e7b",
+          "curriculum_template_key": "u8-u13-development/u8-i-40-3",
+          "activity_name": "Two Separate Defender Stations",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "88b2fe77-48d8-4524-853a-df2815926110",
+          "curriculum_template_key": "u8-u13-development/u8-i-50-3",
+          "activity_name": "Four-Goal Switch Jobs",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 7,
+      "practice": 2,
+      "weekly_theme": "Individual defending",
+      "practice_focus": "Defensive pressure",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Recognize who has the ball; approach safely and slow near them.",
+      "coaching_points": "- Approach the player who has possession.\n- If friend is already close, do not chase into them.",
+      "guided_question": "- Which red player should approach the ball?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "02879c2d-c708-4109-923f-36b557ed60a6",
+          "curriculum_template_key": "u8-u13-development/u8-i-40-2",
+          "activity_name": "Side Approach Duel",
+          "number_of_players": 2
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "1f1fc69e-ce9d-4e8b-859c-619a429bc09c",
+          "curriculum_template_key": "u8-u13-development/u8-i-41-3",
+          "activity_name": "Close the Goal Road",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "d4f41d81-5bed-4a66-a6e1-2f8c0bd2bb6d",
+          "curriculum_template_key": "u8-u13-development/u8-i-42-3",
+          "activity_name": "Protect Your Home — End Zones",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 8,
+      "practice": 1,
+      "weekly_theme": "Playing with teammates",
+      "practice_focus": "Supporting movement",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Spread out from the ball carrier to make an easy passing option.",
+      "coaching_points": "- Step out from behind red to show for ball.\n- Keep distance so carrier has room.",
+      "guided_question": "- Can your friend see you from where they stand?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "655177d8-aba9-4dd1-9ab8-18dc6405fa9f",
+          "curriculum_template_key": "u8-u13-development/u8-i-45-2",
+          "activity_name": "Helper on the Wall",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "68b6dadd-25fd-42bc-9c70-fcf8fab9c752",
+          "curriculum_template_key": "u8-u13-development/u8-i-46-2",
+          "activity_name": "Find a Passing Window",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "19f35543-63d4-4cd0-9afb-0daf610af5f6",
+          "curriculum_template_key": "u8-u13-development/u8-i-46-3",
+          "activity_name": "Side Helper Spread-Out Game",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U8",
+      "week": 8,
+      "practice": 2,
+      "weekly_theme": "Playing with teammates",
+      "practice_focus": "Numerical advantages",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Spread out from the ball carrier to make an easy passing option.",
+      "coaching_points": "- Step out from behind red to show for ball.\n- Keep distance so carrier has room.",
+      "guided_question": "- Can your friend see you from where they stand?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "655177d8-aba9-4dd1-9ab8-18dc6405fa9f",
+          "curriculum_template_key": "u8-u13-development/u8-i-45-2",
+          "activity_name": "Helper on the Wall",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "68b6dadd-25fd-42bc-9c70-fcf8fab9c752",
+          "curriculum_template_key": "u8-u13-development/u8-i-46-2",
+          "activity_name": "Find a Passing Window",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "a15dfb6e-f7ec-4964-bedd-71f7fc8f090c",
+          "curriculum_template_key": "u8-u13-development/u8-i-45-3",
+          "activity_name": "Find a Friend in a Real Game",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 1,
+      "practice": 1,
+      "weekly_theme": "Dribbling with awareness",
+      "practice_focus": "Dribbling",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop dribbling (change of speed): Recognize which line is open before choosing speed and direction.",
+      "coaching_points": "- Recognize which line is open before choosing speed and direction.\n- Slow down if a defender blocks the path; accelerate when a lane opens.",
+      "guided_question": "- Which line was hardest for the defender to protect?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "44789da8-444e-462c-a726-c663aca8f114",
+          "curriculum_template_key": "u8-u13-development/u9-tech-02-2",
+          "activity_name": "Chase From the Bend",
+          "number_of_players": 2
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "94b4d879-3f40-4383-9cbc-31b22bfd71aa",
+          "curriculum_template_key": "u8-u13-development/u9-tech-02-3",
+          "activity_name": "Three Finish Lines",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "f9497721-0c35-4c48-a8fd-67ed301e3066",
+          "curriculum_template_key": "u8-u13-development/u9-i-01-3",
+          "activity_name": "Side Doors and Central Goal",
+          "number_of_players": 8
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 1,
+      "practice": 2,
+      "weekly_theme": "Dribbling with awareness",
+      "practice_focus": "Spatial awareness",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop spatial awareness (move into space): Move into a space that is useful to the ball carrier, not simply empty.",
+      "coaching_points": "- Move into a space that is useful to the ball carrier, not simply empty.\n- Look up after passing and find a new corner.",
+      "guided_question": "- Which corner could you use if your current one is blocked?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "44789da8-444e-462c-a726-c663aca8f114",
+          "curriculum_template_key": "u8-u13-development/u9-tech-02-2",
+          "activity_name": "Chase From the Bend",
+          "number_of_players": 2
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "63803554-a011-4494-949f-0ae247e093a1",
+          "curriculum_template_key": "u8-u13-development/u9-i-01-2",
+          "activity_name": "Empty Corner Switch",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "f9497721-0c35-4c48-a8fd-67ed301e3066",
+          "curriculum_template_key": "u8-u13-development/u9-i-01-3",
+          "activity_name": "Side Doors and Central Goal",
+          "number_of_players": 8
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 2,
+      "practice": 1,
+      "weekly_theme": "Attacking 1v1",
+      "practice_focus": "1v1 attacking",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop 1v1 attacking (basic feints): Use a feint that suits the space available on each flank.",
+      "coaching_points": "- Use a feint that suits the space available on each flank.\n- Accelerate past the defender's shoulder rather than into them.",
+      "guided_question": "- Which side was easier to attack and why?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "861507ec-4d73-46a4-b5ee-d72b04d89653",
+          "curriculum_template_key": "u8-u13-development/u9-tech-03-2",
+          "activity_name": "Corner Server Duel",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "4c61aa52-f573-4268-b82a-9ab7b11b83eb",
+          "curriculum_template_key": "u8-u13-development/u9-tech-03-3",
+          "activity_name": "Two Flank Challenges",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "c74d4b40-cf00-4dcc-83ef-755bedcd20bf",
+          "curriculum_template_key": "u8-u13-development/u9-i-06-3",
+          "activity_name": "Diagonal Routes to the End Target",
+          "number_of_players": 8
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 2,
+      "practice": 2,
+      "weekly_theme": "Attacking 1v1",
+      "practice_focus": "Dribbling",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop dribbling (change of speed): Recognize which line is open before choosing speed and direction.",
+      "coaching_points": "- Recognize which line is open before choosing speed and direction.\n- Slow down if a defender blocks the path; accelerate when a lane opens.",
+      "guided_question": "- Which line was hardest for the defender to protect?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "861507ec-4d73-46a4-b5ee-d72b04d89653",
+          "curriculum_template_key": "u8-u13-development/u9-tech-03-2",
+          "activity_name": "Corner Server Duel",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "94b4d879-3f40-4383-9cbc-31b22bfd71aa",
+          "curriculum_template_key": "u8-u13-development/u9-tech-02-3",
+          "activity_name": "Three Finish Lines",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "f09b6f26-90c0-42a9-a70f-ad396e793b9b",
+          "curriculum_template_key": "u8-u13-development/u9-i-04-3",
+          "activity_name": "The Neutral or the Near Goal",
+          "number_of_players": 7
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 3,
+      "practice": 1,
+      "weekly_theme": "Receiving away from pressure",
+      "practice_focus": "Receiving away from pressure",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop receiving away from pressure (touch away from one side): Take touch away from defender only if it remains playable and creates a useful next action.",
+      "coaching_points": "- Take touch away from defender only if it remains playable and creates a useful next action.\n- Scan early to identify free lane.",
+      "guided_question": "- When was it better to pass back instead of touching away?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "afc92d23-4f9a-4f9f-9af0-df0db75195f2",
+          "curriculum_template_key": "u8-u13-development/u9-tech-18-2",
+          "activity_name": "Receive and Escape Around the Post",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "499f9a85-b85c-4f8b-ac5a-170b0da1e4db",
+          "curriculum_template_key": "u8-u13-development/u9-tech-18-3",
+          "activity_name": "Touch Into the Wide Lane",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "47d575e3-156e-4fe8-8b4d-52e73c7f56a1",
+          "curriculum_template_key": "u8-u13-development/u9-tech-04-3",
+          "activity_name": "Turn to the Opposite Target",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 3,
+      "practice": 2,
+      "weekly_theme": "Receiving away from pressure",
+      "practice_focus": "Turning",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop turning (multiple turns): Scan the opposite target before receiving.",
+      "coaching_points": "- Scan the opposite target before receiving.\n- Protect the ball when turning is not safe.",
+      "guided_question": "- What told you that you could turn?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "499f9a85-b85c-4f8b-ac5a-170b0da1e4db",
+          "curriculum_template_key": "u8-u13-development/u9-tech-18-3",
+          "activity_name": "Touch Into the Wide Lane",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "47d575e3-156e-4fe8-8b4d-52e73c7f56a1",
+          "curriculum_template_key": "u8-u13-development/u9-tech-04-3",
+          "activity_name": "Turn to the Opposite Target",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "7c26597c-7e00-46f8-a236-cc5d10dc83dd",
+          "curriculum_template_key": "u8-u13-development/u9-tech-09-3",
+          "activity_name": "Wide-Deep Support Game",
+          "number_of_players": 8
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 4,
+      "practice": 1,
+      "weekly_theme": "Passing and supporting",
+      "practice_focus": "Passing",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop passing (accuracy): Look at passing lane before committing to pass.",
+      "coaching_points": "- Look at passing lane before committing to pass.\n- Strike with enough weight to reach teammate but not force through defender.",
+      "guided_question": "- How could your teammate help you find a more accurate pass?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "46e64cb6-a454-4531-8cf5-f6f1982e8d5d",
+          "curriculum_template_key": "u8-u13-development/u9-i-07-2",
+          "activity_name": "Pass and Run Past the Outside Marker",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "13595271-2f04-4402-b0c8-f7d941f2dd88",
+          "curriculum_template_key": "u8-u13-development/u9-tech-06-2",
+          "activity_name": "Passing Across the Moving Screen",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "393da64c-ca03-42c8-8403-146da171c57c",
+          "curriculum_template_key": "u8-u13-development/u9-i-05-3",
+          "activity_name": "Move With the Changing Ball",
+          "number_of_players": 7
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 4,
+      "practice": 2,
+      "weekly_theme": "Passing and supporting",
+      "practice_focus": "Supporting movement",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop supporting movement (passing angle): A supporting teammate need not always run forward.",
+      "coaching_points": "- A supporting teammate need not always run forward.\n- Adjust position to offer an angle the defender cannot block easily.",
+      "guided_question": "- When was a pass behind the ball helpful?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "46e64cb6-a454-4531-8cf5-f6f1982e8d5d",
+          "curriculum_template_key": "u8-u13-development/u9-i-07-2",
+          "activity_name": "Pass and Run Past the Outside Marker",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "86151b73-1f5d-4d65-877e-1d2be137964d",
+          "curriculum_template_key": "u8-u13-development/u9-i-05-2",
+          "activity_name": "Support Behind the Ball Carrier",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "393da64c-ca03-42c8-8403-146da171c57c",
+          "curriculum_template_key": "u8-u13-development/u9-i-05-3",
+          "activity_name": "Move With the Changing Ball",
+          "number_of_players": 7
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 5,
+      "practice": 1,
+      "weekly_theme": "Recognizing 2v1 opportunities",
+      "practice_focus": "Numerical advantages",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop numerical advantages (recognize 2v1): Locate new helper before deciding how to attack.",
+      "coaching_points": "- Locate new helper before deciding how to attack.\n- Recognize when defender cannot cover both players.",
+      "guided_question": "- Who was available to help you and where?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "f79304c4-5774-4a67-921d-f45ff92c3936",
+          "curriculum_template_key": "u8-u13-development/u9-i-02-1",
+          "activity_name": "Two Friends Through the Gap",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "77eadc2b-342a-4b30-859e-fa3e10e3d099",
+          "curriculum_template_key": "u8-u13-development/u9-i-02-2",
+          "activity_name": "Join From the Passing Bench",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "303578ff-4731-44aa-bf87-e766906c3787",
+          "curriculum_template_key": "u8-u13-development/u9-i-02-3",
+          "activity_name": "A Helper Behind Each Goal",
+          "number_of_players": 8
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 5,
+      "practice": 2,
+      "weekly_theme": "Recognizing 2v1 opportunities",
+      "practice_focus": "Passing decisions",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop numerical advantages (recognize 2v1): Locate new helper before deciding how to attack.",
+      "coaching_points": "- Locate new helper before deciding how to attack.\n- Recognize when defender cannot cover both players.",
+      "guided_question": "- Who was available to help you and where?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "7b0d8f09-ffd5-482b-83b5-88ecb3efc8c1",
+          "curriculum_template_key": "u8-u13-development/u9-i-04-1",
+          "activity_name": "Carry or Send Through the Fork",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "77eadc2b-342a-4b30-859e-fa3e10e3d099",
+          "curriculum_template_key": "u8-u13-development/u9-i-02-2",
+          "activity_name": "Join From the Passing Bench",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "f09b6f26-90c0-42a9-a70f-ad396e793b9b",
+          "curriculum_template_key": "u8-u13-development/u9-i-04-3",
+          "activity_name": "The Neutral or the Near Goal",
+          "number_of_players": 7
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 6,
+      "practice": 1,
+      "weekly_theme": "Finishing",
+      "practice_focus": "Shooting",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop shooting (moving ball): Read direction of return pass and arrive balanced.",
+      "coaching_points": "- Read direction of return pass and arrive balanced.\n- Choose an early shot only if ball and angle allow it.",
+      "guided_question": "- When did you need to control before shooting?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "0b081923-590c-4be2-b4f1-f0f4224befa8",
+          "curriculum_template_key": "u8-u13-development/u9-tech-32-2",
+          "activity_name": "Return Pass Finish With a Chaser",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "5e459654-692a-4cb2-aabf-8130b682305f",
+          "curriculum_template_key": "u8-u13-development/u9-tech-33-2",
+          "activity_name": "Chase the Rebound Pass",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "a656a463-0d8d-4828-a98a-2e3a82ac0786",
+          "curriculum_template_key": "u8-u13-development/u9-tech-33-3",
+          "activity_name": "Alternating End Attacks",
+          "number_of_players": 8
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 6,
+      "practice": 2,
+      "weekly_theme": "Finishing",
+      "practice_focus": "First-time finishing",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop first-time finishing (finish simple moving feed): Time final step with ball speed and plant foot alongside moving ball.",
+      "coaching_points": "- Time final step with ball speed and plant foot alongside moving ball.\n- Keep body balanced over shot.",
+      "guided_question": "- When were you ready to strike first time?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "c28d3ab5-da99-4923-aff1-566f96506ccf",
+          "curriculum_template_key": "u8-u13-development/u9-i-04-2",
+          "activity_name": "Shoot Now or Use the Side Partner",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "7bc1cd08-8d71-4a84-a4ea-5f9f6da03269",
+          "curriculum_template_key": "u8-u13-development/u9-tech-32-1",
+          "activity_name": "Roll Across the Shooting Spot",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "a656a463-0d8d-4828-a98a-2e3a82ac0786",
+          "curriculum_template_key": "u8-u13-development/u9-tech-33-3",
+          "activity_name": "Alternating End Attacks",
+          "number_of_players": 8
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 7,
+      "practice": 1,
+      "weekly_theme": "Defending 1v1",
+      "practice_focus": "1v1 defending",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop 1v1 defending (balanced approach): Stay low and on the balls of your feet.",
+      "coaching_points": "- Stay low and on the balls of your feet.\n- Use small adjustment steps to follow a change of direction.",
+      "guided_question": "- How can you slow the attacker without tackling immediately?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "a5c28b4a-5905-4743-a25d-218eebe21847",
+          "curriculum_template_key": "u8-u13-development/u9-i-11-1",
+          "activity_name": "Close Down the Dribble Gate",
+          "number_of_players": 2
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "88063df1-66c7-44f1-b530-af2be3ac6f6f",
+          "curriculum_template_key": "u8-u13-development/u9-tech-34-3",
+          "activity_name": "Guard the End Stripe",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "af980942-a526-4de2-9845-0788756f0311",
+          "curriculum_template_key": "u8-u13-development/u9-i-12-3",
+          "activity_name": "Goal Protector and Pressing Partner Game",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 7,
+      "practice": 2,
+      "weekly_theme": "Defending 1v1",
+      "practice_focus": "Defensive pressure",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop defensive pressure (press vs. delay): Watch first touch while approaching rather than running in blindly.",
+      "coaching_points": "- Watch first touch while approaching rather than running in blindly.\n- Stay between ball and goal if you cannot win ball safely.",
+      "guided_question": "- What told you the ball was ready to be won?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "a5c28b4a-5905-4743-a25d-218eebe21847",
+          "curriculum_template_key": "u8-u13-development/u9-i-11-1",
+          "activity_name": "Close Down the Dribble Gate",
+          "number_of_players": 2
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "a710173c-0302-4f85-87e0-c3b29cf6d32b",
+          "curriculum_template_key": "u8-u13-development/u9-i-11-2",
+          "activity_name": "Press the Different Service",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "e958d0ba-9576-4fa0-94dd-035f4381325b",
+          "curriculum_template_key": "u8-u13-development/u9-i-11-3",
+          "activity_name": "Protect the Middle, Press the Side",
+          "number_of_players": 6
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 8,
+      "practice": 1,
+      "weekly_theme": "Transitions",
+      "practice_focus": "Attacking transition",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop attacking transition (look toward goal): First look toward goal after winning possession.",
+      "coaching_points": "- First look toward goal after winning possession.\n- Teammates move to offer immediate forward and safe support options.",
+      "guided_question": "- What forward option appeared as soon as you won the ball?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "d665576b-595a-4b13-b2c1-b33433a9a170",
+          "curriculum_template_key": "u8-u13-development/u9-i-15-2",
+          "activity_name": "Partner Recovery With Two Routes",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "30f85109-e074-4699-82cd-d6aae43bf0bd",
+          "curriculum_template_key": "u8-u13-development/u9-i-14-2",
+          "activity_name": "Turnover Relay Into the Next Half",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "ad4fc5ca-62be-4ca4-a967-bef98f2fc283",
+          "curriculum_template_key": "u8-u13-development/u9-i-14-3",
+          "activity_name": "Counter to the Open Side Goal",
+          "number_of_players": 7
+        }
+      ]
+    },
+    {
+      "age_group": "U9",
+      "week": 8,
+      "practice": 2,
+      "weekly_theme": "Transitions",
+      "practice_focus": "Defensive transition",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop defensive transition (react): When ball is lost, switch from attacking to defending immediately.",
+      "coaching_points": "- When ball is lost, switch from attacking to defending immediately.\n- Notice whether your teammate is already chasing ball and protect other route.",
+      "guided_question": "- What should you do if your teammate is already near the ball?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "db7d7634-66f9-44d7-bdfd-9ff6382d154b",
+          "curriculum_template_key": "u8-u13-development/u9-i-15-1",
+          "activity_name": "Recover to Your Home Line",
+          "number_of_players": 2
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "d665576b-595a-4b13-b2c1-b33433a9a170",
+          "curriculum_template_key": "u8-u13-development/u9-i-15-2",
+          "activity_name": "Partner Recovery With Two Routes",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "ad4fc5ca-62be-4ca4-a967-bef98f2fc283",
+          "curriculum_template_key": "u8-u13-development/u9-i-14-3",
+          "activity_name": "Counter to the Open Side Goal",
+          "number_of_players": 7
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 1,
+      "practice": 1,
+      "weekly_theme": "Scanning and spatial awareness",
+      "practice_focus": "Scanning",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Check both shoulders to locate pressure before the ball arrives.",
+      "coaching_points": "- Check both shoulders to locate the next target and nearby pressure. Reposition between passes rather than turning blindly.",
+      "guided_question": "- Which target could you find without taking another touch?\n- When was it safer to protect the ball?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "533a0304-e1d9-48d5-ab97-1d69d46d4525",
+          "curriculum_template_key": "u8-u13-development/u10-i-space-2",
+          "activity_name": "Connected Squares — Leave the Crowded Side",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "06b5a169-7bea-4ae4-89eb-dba3ad210f6c",
+          "curriculum_template_key": "u8-u13-development/u10-tech-1-3",
+          "activity_name": "360-Degree Target Game — Know Your Next Side",
+          "number_of_players": 10
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "57d900c5-cca6-4cf7-9f6e-09ddd4135961",
+          "curriculum_template_key": "u8-u13-development/u10-i-scanning-3",
+          "activity_name": "Rotating Corner Targets — Check Beyond the Ball",
+          "number_of_players": 12
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 1,
+      "practice": 2,
+      "weekly_theme": "Scanning and spatial awareness",
+      "practice_focus": "Spatial awareness",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Use space and change the point of attack in a directional game.",
+      "coaching_points": "- Look beyond immediate pressure; preserve far-side width.\n- Move the ball or dribble toward the space the opponent leaves.",
+      "guided_question": "- Which goal was easier to attack and why?\n- When did changing sides create an advantage?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "533a0304-e1d9-48d5-ab97-1d69d46d4525",
+          "curriculum_template_key": "u8-u13-development/u10-i-space-2",
+          "activity_name": "Connected Squares — Leave the Crowded Side",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "890b8ad2-9573-489a-95bf-077027dc1c82",
+          "curriculum_template_key": "u8-u13-development/u10-i-space-3",
+          "activity_name": "5v5 — Four Goals, Two Routes",
+          "number_of_players": 10
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "57d900c5-cca6-4cf7-9f6e-09ddd4135961",
+          "curriculum_template_key": "u8-u13-development/u10-i-scanning-3",
+          "activity_name": "Rotating Corner Targets — Check Beyond the Ball",
+          "number_of_players": 12
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 2,
+      "practice": 1,
+      "weekly_theme": "Attacking 1v1",
+      "practice_focus": "1v1 attacking",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Beat a defender following an angled reception rather than a straight dribble-in.",
+      "coaching_points": "- Open the body when possible; use the first touch to threaten either side.\n- Accelerate past the defender before shooting.",
+      "guided_question": "- Which first touch gave you both options?\n- How did the defender’s angle affect your move?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "7468758f-1960-46c9-8ecf-acd8bb422e0b",
+          "curriculum_template_key": "u8-u13-development/u10-tech-34-1",
+          "activity_name": "Split-Gate Duel — Beat Either Shoulder",
+          "number_of_players": 2
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "cb35d653-4f39-4e03-b865-44ae78e50498",
+          "curriculum_template_key": "u8-u13-development/u10-tech-34-2",
+          "activity_name": "Side-Service Duels — Turn the Corner",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "3c73a19b-2f47-44d9-99d4-e1c00682aef8",
+          "curriculum_template_key": "u8-u13-development/u10-i-passing-lanes-2",
+          "activity_name": "Diagonal Passing Net — Through, Around or Back",
+          "number_of_players": 8
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 2,
+      "practice": 2,
+      "weekly_theme": "Attacking 1v1",
+      "practice_focus": "Passing decisions",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "See the defender between ball and teammate; do not pass through a closed lane.",
+      "coaching_points": "- Read whether lane is open, not just whether teammate is free; change angle if red screens.",
+      "guided_question": "- Which gate was open?\n- How could a sideways pass change that?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "8a5e8b3f-c583-49f7-9834-6c702af51581",
+          "curriculum_template_key": "u8-u13-development/u10-tech-33-2",
+          "activity_name": "Two-Exit Channel — Chase and Escape",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "b19812c3-cd05-4c97-bc66-c96fe41620c2",
+          "curriculum_template_key": "u8-u13-development/u10-i-passing-lanes-1",
+          "activity_name": "Two-Window Screen — Recognize the Passing Lane",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "3c73a19b-2f47-44d9-99d4-e1c00682aef8",
+          "curriculum_template_key": "u8-u13-development/u10-i-passing-lanes-2",
+          "activity_name": "Diagonal Passing Net — Through, Around or Back",
+          "number_of_players": 8
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 3,
+      "practice": 1,
+      "weekly_theme": "Directional first touch",
+      "practice_focus": "Receiving away from pressure",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Scan and select the receiving foot and direction based on the defender.",
+      "coaching_points": "- Scan nearest red and far goal before receiving; first touch into available route, avoid turning into another defender.",
+      "guided_question": "- Which goal became available because of your touch?\n- When was one touch enough?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "e9edea5e-75d0-4de6-a055-ac7841e2a5fb",
+          "curriculum_template_key": "u8-u13-development/u10-tech-16-2",
+          "activity_name": "Pressure-to-Target End Game — Turn or Release",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "b1a0c661-9796-44ce-a761-d1675998fb0e",
+          "curriculum_template_key": "u8-u13-development/u10-tech-16-3",
+          "activity_name": "Four Goals, Three Channels — First Touch Away",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "1f0a2a8f-17f9-4a85-8ada-536552ed1350",
+          "curriculum_template_key": "u8-u13-development/u10-tech-10-3",
+          "activity_name": "Run and Receive — Continuous End-to-End",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 3,
+      "practice": 2,
+      "weekly_theme": "Directional first touch",
+      "practice_focus": "Receiving on the move",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Adjust running stride and speed to meet the pass.",
+      "coaching_points": "- Watch ball speed, adjust stride before contact and touch into the path ahead.",
+      "guided_question": "- When did you shorten your steps?\n- How much space did the next touch need?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "2a4fbec0-1992-4fb7-a942-441830b136be",
+          "curriculum_template_key": "u8-u13-development/u10-tech-10-2",
+          "activity_name": "Moving Relay Boxes — Receive Through the Seam",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "1ddb3a64-ee52-445a-b8ea-cc25f66a32fc",
+          "curriculum_template_key": "u8-u13-development/u10-tech-10-1",
+          "activity_name": "Staggered Running Gates — Match the Pass",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "d76ff559-4c8a-4de2-a3ca-adfc376bc656",
+          "curriculum_template_key": "u8-u13-development/u10-tech-11-3",
+          "activity_name": "Wide-to-Central End-Zone Game — Run Onto the Pass",
+          "number_of_players": 8
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 4,
+      "practice": 1,
+      "weekly_theme": "Supporting possession",
+      "practice_focus": "Supporting movement",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Anticipate where the next pass will go and support before it arrives.",
+      "coaching_points": "- Move at an angle and distance that helps carrier retain or penetrate; support after passing.",
+      "guided_question": "- Who could support the ball from behind?\n- How did the triangle change when ball switched sides?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "78b3bf28-84be-4cf8-87c7-3e2819513019",
+          "curriculum_template_key": "u8-u13-development/u10-tech-31-3",
+          "activity_name": "Target Box Passing Game — Find the Runner",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "2945572f-f425-4016-9ad3-406b0c512df3",
+          "curriculum_template_key": "u8-u13-development/u10-i-support-3",
+          "activity_name": "Shifting Support Diamond — Follow the Ball",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "17587e3d-3875-45f2-a012-fe50b22abc97",
+          "curriculum_template_key": "u8-u13-development/u10-i-width-depth-3",
+          "activity_name": "Four Goals and Wide Lanes — Stretch the Opponent",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 4,
+      "practice": 2,
+      "weekly_theme": "Supporting possession",
+      "practice_focus": "Passing",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Weight and direct passes to match a teammate’s movement.",
+      "coaching_points": "- Play into feet or space according to teammate's movement; adjust weight and timing, do not force penetration.",
+      "guided_question": "- Did the pass help your teammate keep moving?\n- When was a pass into feet better?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "e3f7bcfd-64f2-432b-bb9d-1e7a4e89ba35",
+          "curriculum_template_key": "u8-u13-development/u10-i-support-1",
+          "activity_name": "Moving Triangle Around a Screen — Change the Angle",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "78b3bf28-84be-4cf8-87c7-3e2819513019",
+          "curriculum_template_key": "u8-u13-development/u10-tech-31-3",
+          "activity_name": "Target Box Passing Game — Find the Runner",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "2515d7c0-61d4-41d2-a1e8-d7d30db32d26",
+          "curriculum_template_key": "u8-u13-development/u10-i-width-depth-2",
+          "activity_name": "Three-Channel Target Game — Stretch and Support",
+          "number_of_players": 9
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 5,
+      "practice": 1,
+      "weekly_theme": "Recognizing overloads",
+      "practice_focus": "Numerical advantages",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Exploit a 3v2 by reading both defenders.",
+      "coaching_points": "- Use width and support depth; recognize which defender commits and exploit free teammate or space before recovery.",
+      "guided_question": "- Where did the extra player create a useful advantage?\r\n- When did you need to change plan?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "cf2f793d-34cf-4f16-b90a-8f6f066aa7ed",
+          "curriculum_template_key": "u8-u13-development/u10-i-2v1-engage",
+          "activity_name": "Overload Waves — Read the Changing Numbers",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "b1914504-ef71-424a-a91f-7d370e52d4bf",
+          "curriculum_template_key": "u8-u13-development/u10-i-3v2-free-player",
+          "activity_name": "Recovering Defender Attack — Beat the Temporary 3v2",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "c7c3c56b-bc6a-4af6-afe5-b7ac438ba3e3",
+          "curriculum_template_key": "u8-u13-development/u10-i-4v4-neutral",
+          "activity_name": "Overload Zones — Transfer and Exploit the Free Side",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 5,
+      "practice": 2,
+      "weekly_theme": "Recognizing overloads",
+      "practice_focus": "Passing decisions",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Scan lanes and defenders before playing; recognize when a teammate is available but the path is not.",
+      "coaching_points": "- Scan lanes, weigh pass and anticipate whether defender can reach ball first; don't force a gate.",
+      "guided_question": "- What made a lane look open but unsafe?\n- Which backward pass created a better forward angle?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "9fc28abf-9c3d-44e3-9ef9-f860e31dba27",
+          "curriculum_template_key": "u8-u13-development/u10-i-combination-2",
+          "activity_name": "Third-Player Gate Link — Choose the Combination",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "3c73a19b-2f47-44d9-99d4-e1c00682aef8",
+          "curriculum_template_key": "u8-u13-development/u10-i-passing-lanes-2",
+          "activity_name": "Diagonal Passing Net — Through, Around or Back",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "a4485ff1-8d1a-44ee-8612-c135f3ba2de2",
+          "curriculum_template_key": "u8-u13-development/u10-i-combination-3",
+          "activity_name": "End-Wall Combination Game — Break Pressure Together",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 6,
+      "practice": 1,
+      "weekly_theme": "Combination play and finishing",
+      "practice_focus": "Combination play",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "See defender and runner before receiving; play the return only if lane is open.",
+      "coaching_points": "- Read defender's movement; support with useful angle and run after pass only when it creates a free route.",
+      "guided_question": "- Which player could become the third player?\n- How did the defender affect your choice?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "71333e3e-99ba-4116-a53c-6eac520b2e67",
+          "curriculum_template_key": "u8-u13-development/u10-tech-4-2",
+          "activity_name": "Cutback Channel — Arrive to Finish",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "9fc28abf-9c3d-44e3-9ef9-f860e31dba27",
+          "curriculum_template_key": "u8-u13-development/u10-i-combination-2",
+          "activity_name": "Third-Player Gate Link — Choose the Combination",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "5d6f84c4-66e4-4b6b-a534-64714ec82e3b",
+          "curriculum_template_key": "u8-u13-development/u10-tech-4-3",
+          "activity_name": "Two-Goal Attack — Shoot, Carry or Combine",
+          "number_of_players": 8
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 6,
+      "practice": 2,
+      "weekly_theme": "Combination play and finishing",
+      "practice_focus": "Shooting",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Finish with either foot after a purposeful touch or dribble.",
+      "coaching_points": "- Look at goal before receiving; prepare the ball for either-foot finish. Do not force a shot through a defender.",
+      "guided_question": "- When did the goal open up?\n- What made a pass better than a shot?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "71333e3e-99ba-4116-a53c-6eac520b2e67",
+          "curriculum_template_key": "u8-u13-development/u10-tech-4-2",
+          "activity_name": "Cutback Channel — Arrive to Finish",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "5d6f84c4-66e4-4b6b-a534-64714ec82e3b",
+          "curriculum_template_key": "u8-u13-development/u10-tech-4-3",
+          "activity_name": "Two-Goal Attack — Shoot, Carry or Combine",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "a4485ff1-8d1a-44ee-8612-c135f3ba2de2",
+          "curriculum_template_key": "u8-u13-development/u10-i-combination-3",
+          "activity_name": "End-Wall Combination Game — Break Pressure Together",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 7,
+      "practice": 1,
+      "weekly_theme": "Defensive pressure and support",
+      "practice_focus": "Defensive pressure",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "See the quality of pass and touch, receiver’s orientation and available cover.",
+      "coaching_points": "- Read press cues together; first defender approaches under control, others protect lanes. Avoid chasing individually.",
+      "guided_question": "- Was the ball actually available to win?\n- Who covered behind the pressing player?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "0359c046-9c19-4d1d-9d46-fffdd6de65bb",
+          "curriculum_template_key": "u8-u13-development/u10-i-pressing-2",
+          "activity_name": "Pressing Lane Trap — Guide Away From the Centre",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "af7e0406-4f0c-4487-ac59-b21d9981152c",
+          "curriculum_template_key": "u8-u13-development/u10-i-pressing-3",
+          "activity_name": "Pressing-Trigger Possession — Go Together or Hold",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "2d506eee-cd64-4790-a00e-3d99960854e6",
+          "curriculum_template_key": "u8-u13-development/u10-i-defensive-support-3",
+          "activity_name": "Central Shield Game — Pressure, Cover and Balance",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 7,
+      "practice": 2,
+      "weekly_theme": "Defensive pressure and support",
+      "practice_focus": "Defensive support",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Delay the carrier if outnumbered; protect the direct path to goal.",
+      "coaching_points": "- Keep defenders staggered instead of flat; cover most dangerous route, adjust as ball travels.",
+      "guided_question": "- Who protected the far goal?\n- How did your cover distance change as ball switched?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "33a60356-060b-48f1-ac63-689392f3c600",
+          "curriculum_template_key": "u8-u13-development/u10-i-defensive-support-1",
+          "activity_name": "Two-Defender Split Gate — Pressure and Cover",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "a21651e5-963d-4656-8724-00e14be07599",
+          "curriculum_template_key": "u8-u13-development/u10-i-defensive-support-2",
+          "activity_name": "Shifting Cover Line — Protect Two Goals",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "2d506eee-cd64-4790-a00e-3d99960854e6",
+          "curriculum_template_key": "u8-u13-development/u10-i-defensive-support-3",
+          "activity_name": "Central Shield Game — Pressure, Cover and Balance",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 8,
+      "practice": 1,
+      "weekly_theme": "Transitions",
+      "practice_focus": "Attacking transition",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Scan for forward options immediately when possession changes; teammates separate to provide outlets.",
+      "coaching_points": "- Scan on regain, identify which goal or teammate is available; use the advantage before defense sets, or secure if not.",
+      "guided_question": "- Which goal was free right after regain?\n- When did keeping the ball help your next attack?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "96c0971d-f4da-4b13-ac1c-49e893269f3b",
+          "curriculum_template_key": "u8-u13-development/u10-i-attacking-transition-2",
+          "activity_name": "Counterattack Waves — New Players Join",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "35c2e53f-5982-4326-b425-cc1e92fd5955",
+          "curriculum_template_key": "u8-u13-development/u10-i-attacking-transition-3",
+          "activity_name": "Multi-Directional Transition Game — Counter or Keep",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "cb26b04e-8b1f-45a5-ab52-f17f0bff26ed",
+          "curriculum_template_key": "u8-u13-development/u10-i-defensive-transition-3",
+          "activity_name": "Attack, Lose, Recover — Four-Goal Continuous Game",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U10",
+      "week": 8,
+      "practice": 2,
+      "weekly_theme": "Transitions",
+      "practice_focus": "Defensive transition",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "React immediately; recognize if teammates are close enough to support pressure.",
+      "coaching_points": "- Press together if ball can be won, otherwise block escape lanes and recover to far square.",
+      "guided_question": "- Who could help the first pressing player?\n- When did you need to protect the far gate instead?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "96c0971d-f4da-4b13-ac1c-49e893269f3b",
+          "curriculum_template_key": "u8-u13-development/u10-i-attacking-transition-2",
+          "activity_name": "Counterattack Waves — New Players Join",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "3a4407f5-c485-4e7d-bf30-2ff2624022e3",
+          "curriculum_template_key": "u8-u13-development/u10-i-defensive-transition-2",
+          "activity_name": "Two-Box Turnover — Counterpress the Local Area",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "cb26b04e-8b1f-45a5-ab52-f17f0bff26ed",
+          "curriculum_template_key": "u8-u13-development/u10-i-defensive-transition-3",
+          "activity_name": "Attack, Lose, Recover — Four-Goal Continuous Game",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 1,
+      "practice": 1,
+      "weekly_theme": "Scanning and body orientation",
+      "practice_focus": "Scanning",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop scanning (identify options): Scan behind and beyond nearest opponent to identify more than one next action.",
+      "coaching_points": "- Scan behind and beyond nearest opponent to identify more than one next action.\n- Recheck if defender or teammate moves during pass.",
+      "guided_question": "- Which option appeared after you moved away from the marker?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "ac8bbd6a-a3bf-4767-a27d-a2f6674c059a",
+          "curriculum_template_key": "u8-u13-development/u11-i-38-2",
+          "activity_name": "Hidden Outlet — Screen and Switch",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "4e8d0776-3cfb-4fd6-bd7d-68141746c84e",
+          "curriculum_template_key": "u8-u13-development/u11-i-44-2",
+          "activity_name": "Scan Beyond the Screen — Two Lines",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "fe8268d4-9d03-4b26-bc6d-dcaefda236e5",
+          "curriculum_template_key": "u8-u13-development/u11-i-38-3",
+          "activity_name": "Scan Before the Switch — Four Side Targets",
+          "number_of_players": 12
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 1,
+      "practice": 2,
+      "weekly_theme": "Scanning and body orientation",
+      "practice_focus": "Body orientation",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop body orientation (half-turn): Scan ball and opponents before adjusting body orientation.",
+      "coaching_points": "- Scan ball and opponents before adjusting body orientation.\n- Keep an open stance without sacrificing ball protection.",
+      "guided_question": "- What did you need to see to turn safely?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "ac8bbd6a-a3bf-4767-a27d-a2f6674c059a",
+          "curriculum_template_key": "u8-u13-development/u11-i-38-2",
+          "activity_name": "Hidden Outlet — Screen and Switch",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "902fef3b-f661-4900-a127-7832b9341656",
+          "curriculum_template_key": "u8-u13-development/u11-i-14-3",
+          "activity_name": "Facing Forward — Midfield Link Game",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "1678e6d3-2c16-45af-877a-31595bf97652",
+          "curriculum_template_key": "u8-u13-development/u11-i-44-3",
+          "activity_name": "Two Pictures — Possession or Goal",
+          "number_of_players": 11
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 2,
+      "practice": 1,
+      "weekly_theme": "Receiving under pressure",
+      "practice_focus": "Receiving away from pressure",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop shielding (active pressure): Use body to secure possession when trapped, then find a new passing angle.",
+      "coaching_points": "- Use body to secure possession when trapped, then find a new passing angle.\n- Teammates should move to provide release options.",
+      "guided_question": "- What helped you escape the corner without forcing a turn?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "9a3d3f4e-95b4-4ed9-ab47-7e5f0162211c",
+          "curriculum_template_key": "u8-u13-development/u11-i-23-2",
+          "activity_name": "Diagonal Exit Pockets",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "ca7f1dcc-3521-46b6-9b29-ed3202527785",
+          "curriculum_template_key": "u8-u13-development/u11-i-05-3",
+          "activity_name": "Corner Lock — Protect and Switch",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "a7a848da-896c-40cf-88cd-2918ce42e7d7",
+          "curriculum_template_key": "u8-u13-development/u11-i-23-3",
+          "activity_name": "Escape and Reverse — Pressure From Two Sides",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 2,
+      "practice": 2,
+      "weekly_theme": "Receiving under pressure",
+      "practice_focus": "Turning",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop turning (defender behind): Use a touch away from the defender's momentum to turn.",
+      "coaching_points": "- Use a touch away from the defender's momentum to turn.\n- Support in front and behind the pivot so a turn is not forced.",
+      "guided_question": "- When does your teammate's movement make a turn easier?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "9a3d3f4e-95b4-4ed9-ab47-7e5f0162211c",
+          "curriculum_template_key": "u8-u13-development/u11-i-23-2",
+          "activity_name": "Diagonal Exit Pockets",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "22f5387d-a152-44c6-a3ad-28442fc06e7c",
+          "curriculum_template_key": "u8-u13-development/u11-i-04-3",
+          "activity_name": "Central Pivot — Break the Screen",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "a7a848da-896c-40cf-88cd-2918ce42e7d7",
+          "curriculum_template_key": "u8-u13-development/u11-i-23-3",
+          "activity_name": "Escape and Reverse — Pressure From Two Sides",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 3,
+      "practice": 1,
+      "weekly_theme": "Unmarking and supporting",
+      "practice_focus": "Off-ball attacking",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop supporting movement (create space for others): Coordinate checking and stretching movements so one frees the other.",
+      "coaching_points": "- Coordinate checking and stretching movements so one frees the other.\n- Offer support at different heights; don't crowd the ball.",
+      "guided_question": "- Which run created space even though the runner never touched the ball?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "edd280a9-d447-4610-b420-4f0825d61df6",
+          "curriculum_template_key": "u8-u13-development/u11-i-46-2",
+          "activity_name": "Support Rotation — Vacate and Replace",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "a9ec6b8d-c4f2-4f6c-ba53-7335ffe0e98e",
+          "curriculum_template_key": "u8-u13-development/u11-i-46-3",
+          "activity_name": "Create Space for the Runner — End Zone",
+          "number_of_players": 10
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "0dbc8b01-9da6-4e53-8d6e-44071f951a28",
+          "curriculum_template_key": "u8-u13-development/u11-i-48-3",
+          "activity_name": "Late Runner — Two Defensive Lines",
+          "number_of_players": 11
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 3,
+      "practice": 2,
+      "weekly_theme": "Unmarking and supporting",
+      "practice_focus": "Supporting movement",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop supporting movement (create space for others): Support ahead, beside and behind while keeping useful distances.",
+      "coaching_points": "- Support ahead, beside and behind while keeping useful distances.\n- When you vacate an area, recognize who can use it next.",
+      "guided_question": "- How can two teammates avoid offering the same passing angle?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "3102f381-b687-4f4b-a21c-e493bbe4eea8",
+          "curriculum_template_key": "u8-u13-development/u11-i-18-2",
+          "activity_name": "Wide Lane or Inside Pocket",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "edd280a9-d447-4610-b420-4f0825d61df6",
+          "curriculum_template_key": "u8-u13-development/u11-i-46-2",
+          "activity_name": "Support Rotation — Vacate and Replace",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "a9ec6b8d-c4f2-4f6c-ba53-7335ffe0e98e",
+          "curriculum_template_key": "u8-u13-development/u11-i-46-3",
+          "activity_name": "Create Space for the Runner — End Zone",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 4,
+      "practice": 1,
+      "weekly_theme": "Numerical advantages",
+      "practice_focus": "Numerical advantages",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop numerical advantages (create overloads): Recognize where moving support creates local superiority rather than simply adding numbers.",
+      "coaching_points": "- Recognize where moving support creates local superiority rather than simply adding numbers.\n- Exploit overload before defender recovers.",
+      "guided_question": "- Where was your 2v1 before the neutral entered?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "3617129f-3346-40d9-bf5e-9d229b4da2aa",
+          "curriculum_template_key": "u8-u13-development/u11-i-45-1",
+          "activity_name": "Overlap on Demand — Create the 2v1",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "93738ded-e339-4684-ab87-2783b131a45c",
+          "curriculum_template_key": "u8-u13-development/u11-i-45-2",
+          "activity_name": "Join the Attack — Late Neutral",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "82fc0657-04c2-462b-8596-4f9489b6500a",
+          "curriculum_template_key": "u8-u13-development/u11-i-45-3",
+          "activity_name": "Overload the Weak Side — Four Goal Game",
+          "number_of_players": 12
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 4,
+      "practice": 2,
+      "weekly_theme": "Numerical advantages",
+      "practice_focus": "Passing decisions",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop passing decisions (break lines): Recognize whether the receiver can control beyond the press.",
+      "coaching_points": "- Recognize whether the receiver can control beyond the press.\n- Pass around the press if a direct line break is unsafe.",
+      "guided_question": "- Where is the next useful action after the line break?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "6b78fb8a-1fc8-4025-b84d-8f277ab98e1b",
+          "curriculum_template_key": "u8-u13-development/u11-i-10-1",
+          "activity_name": "Screened Gates — Find the Line Break",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "0b82658a-3520-4322-ab06-1fdeb459996e",
+          "curriculum_template_key": "u8-u13-development/u11-i-10-2",
+          "activity_name": "Pass Behind the Press — Offset Targets",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "2e04cb2f-90d9-4232-bb02-51a9d5964c9d",
+          "curriculum_template_key": "u8-u13-development/u11-i-10-3",
+          "activity_name": "Through or Around — Two Defensive Bands",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 5,
+      "practice": 1,
+      "weekly_theme": "Breaking defensive lines",
+      "practice_focus": "Penetration",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop penetration (break lines): Recognize when the checking player draws a defender away from a runner.",
+      "coaching_points": "- Recognize when the checking player draws a defender away from a runner.\n- Pass into space at the runner's speed, not at a fixed cone.",
+      "guided_question": "- Which movement created the gap behind the defender?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "026a0864-4119-447c-b91e-3aedadb3deae",
+          "curriculum_template_key": "u8-u13-development/u11-i-12-2",
+          "activity_name": "Inside-Out Triangle — Choose the Spare Player",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "afdea544-4fc2-4027-bd47-82ab4238c6e8",
+          "curriculum_template_key": "u8-u13-development/u11-i-11-2",
+          "activity_name": "Penetration With a Drop Runner",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "e4dcce49-95a3-480c-8ccd-d6ffdbad8884",
+          "curriculum_template_key": "u8-u13-development/u11-i-11-3",
+          "activity_name": "Break and Rebuild — Three-Layer Game",
+          "number_of_players": 12
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 5,
+      "practice": 2,
+      "weekly_theme": "Breaking defensive lines",
+      "practice_focus": "Combination play",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop combination play (third player): Offer a third-player angle outside the defender's line of sight.",
+      "coaching_points": "- Offer a third-player angle outside the defender's line of sight.\n- Recognize when the simple direct pass is already available.",
+      "guided_question": "- How did your position help the next player receive facing forward?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "fa6c5579-d4ed-45d9-bdea-e53269bdf67c",
+          "curriculum_template_key": "u8-u13-development/u11-i-12-1",
+          "activity_name": "Third Runner — Wall and Diagonal",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "026a0864-4119-447c-b91e-3aedadb3deae",
+          "curriculum_template_key": "u8-u13-development/u11-i-12-2",
+          "activity_name": "Inside-Out Triangle — Choose the Spare Player",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "0815d402-23d5-42aa-b102-7f433a4b0436",
+          "curriculum_template_key": "u8-u13-development/u11-i-12-3",
+          "activity_name": "Third-Man Exit — Split the Lines",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 6,
+      "practice": 1,
+      "weekly_theme": "Creating and finishing chances",
+      "practice_focus": "Shooting",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop shooting (under pressure): Recognize whether defender blocks near or far finishing angle.",
+      "coaching_points": "- Recognize whether defender blocks near or far finishing angle.\n- Use body deception or teammate movement to open a strike.",
+      "guided_question": "- Which action created a cleaner shot?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "dce6e2e3-c581-407c-86c7-08490f9ab433",
+          "curriculum_template_key": "u8-u13-development/u11-i-39-1",
+          "activity_name": "Recovery Arc — Finish Before the Block",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "5d066108-8a98-43cd-93a0-0dbc6639d291",
+          "curriculum_template_key": "u8-u13-development/u11-i-39-2",
+          "activity_name": "Two Angles, One Goal — Create the Shot",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "6c28c520-f7c6-4c3d-895a-4b482d5e6812",
+          "curriculum_template_key": "u8-u13-development/u11-i-39-3",
+          "activity_name": "Three-Goal Finishing Choice",
+          "number_of_players": 9
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 6,
+      "practice": 2,
+      "weekly_theme": "Creating and finishing chances",
+      "practice_focus": "First-time finishing",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop first-time finishing (finish varied feeds under pressure): Adjust stride and plant foot to strike moving ball accurately.",
+      "coaching_points": "- Adjust stride and plant foot to strike moving ball accurately.\n- Scan goal and defender before committing first-time shot.",
+      "guided_question": "- When did a control touch give a better finish?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "dce6e2e3-c581-407c-86c7-08490f9ab433",
+          "curriculum_template_key": "u8-u13-development/u11-i-39-1",
+          "activity_name": "Recovery Arc — Finish Before the Block",
+          "number_of_players": 3
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "4990537d-45f5-4b25-914f-c3eaa81bff40",
+          "curriculum_template_key": "u8-u13-development/u11-i-37-1",
+          "activity_name": "Finish From the Blind-Side Run",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "6c28c520-f7c6-4c3d-895a-4b482d5e6812",
+          "curriculum_template_key": "u8-u13-development/u11-i-39-3",
+          "activity_name": "Three-Goal Finishing Choice",
+          "number_of_players": 9
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 7,
+      "practice": 1,
+      "weekly_theme": "Pressure and cover",
+      "practice_focus": "Defensive pressure",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop defensive pressure (pressing triggers): Read receiver's orientation, pass pace and nearby support before stepping.",
+      "coaching_points": "- Read receiver's orientation, pass pace and nearby support before stepping.\n- When one presses, others close likely exits or cover goal.",
+      "guided_question": "- Which backward pass was a safe pressing opportunity?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "b07c9346-95e3-412b-a6f3-001912f8b2a6",
+          "curriculum_template_key": "u8-u13-development/u11-i-41-2",
+          "activity_name": "Touchline Pressing Trap",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "e7b0aaca-1246-47d2-959b-65bc080f372a",
+          "curriculum_template_key": "u8-u13-development/u11-i-41-3",
+          "activity_name": "Pressing Signals — Back Pass Game",
+          "number_of_players": 10
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "14e88077-0377-419a-9b61-df9461abcabb",
+          "curriculum_template_key": "u8-u13-development/u11-i-43-3",
+          "activity_name": "Read the Switch — Far-Side Protection",
+          "number_of_players": 12
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 7,
+      "practice": 2,
+      "weekly_theme": "Pressure and cover",
+      "practice_focus": "Defensive support",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop defensive support (pressure, cover, balance): Maintain pressure, cover and far-side balance as the ball travels.",
+      "coaching_points": "- Maintain pressure, cover and far-side balance as the ball travels.\n- Communicate handover when new defender becomes nearest.",
+      "guided_question": "- What changed for far defender when ball moved wide?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "d077487f-d931-4f66-9acf-a92d71447913",
+          "curriculum_template_key": "u8-u13-development/u11-i-43-2",
+          "activity_name": "Intercept or Hold — Runner Behind",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "87b29577-903c-40c5-869b-0182c78fca6d",
+          "curriculum_template_key": "u8-u13-development/u11-i-42-2",
+          "activity_name": "Three Defenders — Shift the Arc",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "dc0b706d-97d1-492e-8adc-bf5f17b50283",
+          "curriculum_template_key": "u8-u13-development/u11-i-42-3",
+          "activity_name": "Cover and Balance — 5v5 Two Threats",
+          "number_of_players": 10
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 8,
+      "practice": 1,
+      "weekly_theme": "Transitions",
+      "practice_focus": "Attacking transition",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop defensive transition (counterpress vs. reorganize): Recover inside and goal-side when immediate press cannot win.",
+      "coaching_points": "- Recover inside and goal-side when immediate press cannot win.\n- Communicate who presses and who protects depth.",
+      "guided_question": "- How did your positioning before losing ball help your recovery?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "ad97e2a1-f229-4bfa-8314-5e930a74e69f",
+          "curriculum_template_key": "u8-u13-development/u11-i-07-1",
+          "activity_name": "Double Rondo — Transfer on Pressure",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "6db112ff-8dc3-40cd-8449-2e7882df83e4",
+          "curriculum_template_key": "u8-u13-development/u11-i-50-2",
+          "activity_name": "Two-Zone Turnover — Reorganize the Line",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "ed435253-abf2-4471-a95a-0fc47a5bf71e",
+          "curriculum_template_key": "u8-u13-development/u11-i-49-3",
+          "activity_name": "Three-Team Counter Game",
+          "number_of_players": 12
+        }
+      ]
+    },
+    {
+      "age_group": "U11",
+      "week": 8,
+      "practice": 2,
+      "weekly_theme": "Transitions",
+      "practice_focus": "Defensive transition",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop defensive transition (counterpress vs. reorganize): Recover inside and goal-side when immediate press cannot win.",
+      "coaching_points": "- Recover inside and goal-side when immediate press cannot win.\n- Communicate who presses and who protects depth.",
+      "guided_question": "- How did your positioning before losing ball help your recovery?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "0722b67a-89ad-4227-8ff3-684196b46c46",
+          "curriculum_template_key": "u8-u13-development/u11-i-50-1",
+          "activity_name": "Loss in the Corner — Press or Protect",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "6db112ff-8dc3-40cd-8449-2e7882df83e4",
+          "curriculum_template_key": "u8-u13-development/u11-i-50-2",
+          "activity_name": "Two-Zone Turnover — Reorganize the Line",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "aa45b754-ddb8-4386-be19-01c9ff5c50d9",
+          "curriculum_template_key": "u8-u13-development/u11-i-50-3",
+          "activity_name": "Counterpress or Retreat — Three Channels",
+          "number_of_players": 12
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 1,
+      "practice": 1,
+      "weekly_theme": "Scanning and receiving orientation",
+      "practice_focus": "Scanning",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop scanning (anticipate next action): Scan both current pressure and the next line before receiving; update after ball travels.",
+      "coaching_points": "- Scan both current pressure and the next line before receiving; update after ball travels.\n- Recognize receiver's second option before deciding first touch.",
+      "guided_question": "- What can you see beyond the defender immediately in front of you?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "590a33d2-b912-4baf-a6c2-0c6af9298ad5",
+          "curriculum_template_key": "u8-u13-development/u12-i-38-2",
+          "activity_name": "Connected Diamonds — Look Beyond Your Square",
+          "number_of_players": 10
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "70ca771e-ab4f-4feb-8cca-c9a172b9d818",
+          "curriculum_template_key": "u8-u13-development/u12-i-44-2",
+          "activity_name": "Check Beyond the Line Before Receiving",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "db9870f2-99de-4a66-9870-264d982407bb",
+          "curriculum_template_key": "u8-u13-development/u12-i-44-3",
+          "activity_name": "Forecast the Next Attack — Two Score Directions",
+          "number_of_players": 13
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 1,
+      "practice": 2,
+      "weekly_theme": "Scanning and receiving orientation",
+      "practice_focus": "Body orientation",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop body orientation (adapt to situation): Open body when forward route exists; close and protect if pressure dictates.",
+      "coaching_points": "- Open body when forward route exists; close and protect if pressure dictates.\n- Orient first touch to create next passing angle and avoid unnecessary turnover.",
+      "guided_question": "- How does body shape communicate your intended next action?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "2978f749-9945-4aa6-ba01-1ea40fe139f5",
+          "curriculum_template_key": "u8-u13-development/u12-i-14-2",
+          "activity_name": "Blind-Side Hinge With Two Targets",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "6e036375-0f61-44b9-a70c-c0a387ea51f2",
+          "curriculum_template_key": "u8-u13-development/u12-i-14-3",
+          "activity_name": "Half-Space Receive and Recycle",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "dcb79de8-54c3-4d5c-bd05-00ee213b842d",
+          "curriculum_template_key": "u8-u13-development/u12-i-38-3",
+          "activity_name": "Head-Up Finishing From Changing Restarts",
+          "number_of_players": 13
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 2,
+      "practice": 1,
+      "weekly_theme": "Retaining possession under pressure",
+      "practice_focus": "Receiving away from pressure",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop receiving away from pressure (eliminate or escape pressure): Anticipate where pressure converges and take first touch outside that path.",
+      "coaching_points": "- Anticipate where pressure converges and take first touch outside that path.\n- Protect or play first-time when forward escape closes.",
+      "guided_question": "- What space appears when both defenders run toward the ball?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "7360f24b-1cf2-4428-8973-a5f01dba593e",
+          "curriculum_template_key": "u8-u13-development/u12-i-23-1",
+          "activity_name": "Pressure Clock — Escape Before the Second Hunter",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "fb651920-5f1e-452d-a5af-d1d02491abe4",
+          "curriculum_template_key": "u8-u13-development/u12-i-23-2",
+          "activity_name": "Receive Between Converging Rails",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "d25857d3-94a3-4ff9-b10d-ba9e74d496e9",
+          "curriculum_template_key": "u8-u13-development/u12-i-23-3",
+          "activity_name": "First Touch Across the Pressing Block",
+          "number_of_players": 12
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 2,
+      "practice": 2,
+      "weekly_theme": "Retaining possession under pressure",
+      "practice_focus": "Shielding",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop shielding (protect and escape): Use shielding to buy time for the next action, not to invite unnecessary pressure.",
+      "coaching_points": "- Use shielding to buy time for the next action, not to invite unnecessary pressure.\n- Escape toward space or use a safe pass when surrounded.",
+      "guided_question": "- Where is the next passing option before you begin to shield?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "57af67c3-fb25-477c-8162-0d79f6c60f46",
+          "curriculum_template_key": "u8-u13-development/u12-i-05-2",
+          "activity_name": "Pressure Lock — Two Release Doors",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "94c344a8-c563-4f6e-8e9e-7796337b8b08",
+          "curriculum_template_key": "u8-u13-development/u12-i-05-3",
+          "activity_name": "End-Line Protection Game With Side Escape",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "d25857d3-94a3-4ff9-b10d-ba9e74d496e9",
+          "curriculum_template_key": "u8-u13-development/u12-i-23-3",
+          "activity_name": "First Touch Across the Pressing Block",
+          "number_of_players": 12
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 3,
+      "practice": 1,
+      "weekly_theme": "Off-ball movement and unmarking",
+      "practice_focus": "Off-ball attacking",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop off-ball attacking (coordinate runs): Coordinate checking, decoy and penetrating runs relative to ball carrier's readiness.",
+      "coaching_points": "- Coordinate checking, decoy and penetrating runs relative to ball carrier's readiness.\n- Anticipate defender's response before changing route.",
+      "guided_question": "- How can two runs create one clear passing lane instead of two crowded lanes?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "2757d9b2-8c4f-457b-b715-422a75c471d2",
+          "curriculum_template_key": "u8-u13-development/u12-i-48-1",
+          "activity_name": "Decoy and Second Runner — Choose the Vacated Route",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "75371d3b-cc43-4d7b-b7c1-7c37494a303d",
+          "curriculum_template_key": "u8-u13-development/u12-i-48-2",
+          "activity_name": "Crossing Runners With Two Target Lines",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "49bb5f86-321f-402a-addf-46af52f4add6",
+          "curriculum_template_key": "u8-u13-development/u12-i-48-3",
+          "activity_name": "Third-Player Arrival From Deep",
+          "number_of_players": 13
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 3,
+      "practice": 2,
+      "weekly_theme": "Off-ball movement and unmarking",
+      "practice_focus": "Supporting movement",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop supporting movement (coordinate movement): Coordinate support of next receiver, including behind option if forward route closes.",
+      "coaching_points": "- Coordinate support of next receiver, including behind option if forward route closes.\n- Recognize when moving away helps create a better angle for another player.",
+      "guided_question": "- How does your movement help the teammate who has not received yet?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "f79cc5d3-7fb4-4a46-be8d-aa8c6c7679b1",
+          "curriculum_template_key": "u8-u13-development/u12-i-46-1",
+          "activity_name": "Support Triangle That Changes With Every Pass",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "39e9c88a-392d-4c5e-8c5d-967441244721",
+          "curriculum_template_key": "u8-u13-development/u12-i-46-2",
+          "activity_name": "Two Diamonds — Support the Other Unit",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "5ab81b25-e08a-4531-9d96-3d4984eccf38",
+          "curriculum_template_key": "u8-u13-development/u12-i-46-3",
+          "activity_name": "Layered Support Into the Final Third",
+          "number_of_players": 13
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 4,
+      "practice": 1,
+      "weekly_theme": "Creating and exploiting overloads",
+      "practice_focus": "Numerical advantages",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop numerical advantages (anticipate overloads): Anticipate where extra player will create advantage, coordinate positioning rather than crowding ball.",
+      "coaching_points": "- Anticipate where extra player will create advantage, coordinate positioning rather than crowding ball.\n- Read opponent's response and exploit alternative if overload blocked.",
+      "guided_question": "- What will happen on opposite flank when defenders follow the extra player?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "0d9051fa-0b6d-4bda-8c96-7a9c7b286432",
+          "curriculum_template_key": "u8-u13-development/u12-i-45-1",
+          "activity_name": "Arriving Overload — Release on the Third Pass?",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "523d2a14-4118-40b9-bb8b-331dd7184bcf",
+          "curriculum_template_key": "u8-u13-development/u12-i-45-2",
+          "activity_name": "Unequal Flanks — Rotate the Extra Player",
+          "number_of_players": 13
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "1200b5c2-dea3-4032-a2c2-4006f4184726",
+          "curriculum_template_key": "u8-u13-development/u12-i-45-3",
+          "activity_name": "Local Overloads in a 7v6 Buildout Game",
+          "number_of_players": 14
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 4,
+      "practice": 2,
+      "weekly_theme": "Creating and exploiting overloads",
+      "practice_focus": "Passing decisions",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop passing decisions (manipulate lines): Use the passing threat and body shape to manipulate defenders.",
+      "coaching_points": "- Use the passing threat and body shape to manipulate defenders.\n- Recognize a line-breaking pass before opponents reset their shape.",
+      "guided_question": "- How can you show one pass while preparing another?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "d37a85ff-cfd0-4662-b0c3-3dc72cea1c60",
+          "curriculum_template_key": "u8-u13-development/u12-i-10-2",
+          "activity_name": "Third-Line Decision Hub",
+          "number_of_players": 10
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "8e1109e2-0539-43a2-81c5-a20a67e8f6eb",
+          "curriculum_template_key": "u8-u13-development/u12-i-10-3",
+          "activity_name": "Draw the Block to One Goal",
+          "number_of_players": 12
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "4fa8f452-bef1-453b-a9fa-c3031502ffc4",
+          "curriculum_template_key": "u8-u13-development/u12-i-12-3",
+          "activity_name": "Double Target Combination Game",
+          "number_of_players": 13
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 5,
+      "practice": 1,
+      "weekly_theme": "Breaking defensive lines",
+      "practice_focus": "Penetration",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop penetration (create line breaks): Use movements behind defenders to open line-breaking windows.",
+      "coaching_points": "- Use movements behind defenders to open line-breaking windows.\n- Anticipate next action for the receiver before playing through the gap.",
+      "guided_question": "- What support is needed after the first line is broken?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "519ead75-0232-487c-b874-0b185aee1554",
+          "curriculum_template_key": "u8-u13-development/u12-i-11-2",
+          "activity_name": "Dribble to Commit, Pass to Break",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "7b8f3a23-59b7-4598-8bb0-ce9b53c1af52",
+          "curriculum_template_key": "u8-u13-development/u12-i-11-1",
+          "activity_name": "Split the Staggered Lines",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "a6dfdf2c-ccb2-41fe-b402-ee082359d615",
+          "curriculum_template_key": "u8-u13-development/u12-i-11-3",
+          "activity_name": "From Build to Finish — Two Lines and End Zone",
+          "number_of_players": 12
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 5,
+      "practice": 2,
+      "weekly_theme": "Breaking defensive lines",
+      "practice_focus": "Combination play",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop combination play (adapt combinations): Time supporting runs so defender must choose between ball and runner.",
+      "coaching_points": "- Time supporting runs so defender must choose between ball and runner.\n- Adapt combination to pressure rather than execute predetermined movement.",
+      "guided_question": "- How does the defender's response determine which run is useful?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "f8da9874-0c95-40e8-9f03-a8409b9fa736",
+          "curriculum_template_key": "u8-u13-development/u12-i-12-1",
+          "activity_name": "Third-Player Triangle With Moving Screen",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "280a8fbd-c961-461c-a312-1a22af81254c",
+          "curriculum_template_key": "u8-u13-development/u12-i-12-2",
+          "activity_name": "Overlap or Underlap Switchboard",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "4fa8f452-bef1-453b-a9fa-c3031502ffc4",
+          "curriculum_template_key": "u8-u13-development/u12-i-12-3",
+          "activity_name": "Double Target Combination Game",
+          "number_of_players": 13
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 6,
+      "practice": 1,
+      "weekly_theme": "Creating scoring opportunities",
+      "practice_focus": "Shooting",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop first-time finishing (finish at speed from varied angles): Scan defenders and target before delivery; adjust running angle to meet ball at speed.",
+      "coaching_points": "- Scan defenders and target before delivery; adjust running angle to meet ball at speed.\n- Choose finishing action based on actual ball path, not predetermined foot.",
+      "guided_question": "- When can a first-time finish beat a recovering defender?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "d9d78adc-ef6e-4af3-93c6-8fcc902508df",
+          "curriculum_template_key": "u8-u13-development/u12-i-39-2",
+          "activity_name": "Double-Phase Attack — Shot or Recycle",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "5bd322e6-6636-4d63-909f-bf73abc2cc52",
+          "curriculum_template_key": "u8-u13-development/u12-i-37-3",
+          "activity_name": "Wide and Central First-Time Finishing Game",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "ed38771a-e0b3-4417-b74c-74091ac46129",
+          "curriculum_template_key": "u8-u13-development/u12-i-39-3",
+          "activity_name": "Wide Cutback or Central Shot — 6v5",
+          "number_of_players": 13
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 6,
+      "practice": 2,
+      "weekly_theme": "Creating scoring opportunities",
+      "practice_focus": "First-time finishing",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop first-time finishing (finish at speed from varied angles): Scan defenders and target before delivery; adjust running angle to meet ball at speed.",
+      "coaching_points": "- Scan defenders and target before delivery; adjust running angle to meet ball at speed.\n- Choose finishing action based on actual ball path, not predetermined foot.",
+      "guided_question": "- When can a first-time finish beat a recovering defender?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "c3a9b19e-879d-4dac-9393-76de3d13ba4d",
+          "curriculum_template_key": "u8-u13-development/u12-i-37-2",
+          "activity_name": "Late Arrival and Second-Ball Finish",
+          "number_of_players": 5
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "5bd322e6-6636-4d63-909f-bf73abc2cc52",
+          "curriculum_template_key": "u8-u13-development/u12-i-37-3",
+          "activity_name": "Wide and Central First-Time Finishing Game",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "49bb5f86-321f-402a-addf-46af52f4add6",
+          "curriculum_template_key": "u8-u13-development/u12-i-48-3",
+          "activity_name": "Third-Player Arrival From Deep",
+          "number_of_players": 13
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 7,
+      "practice": 1,
+      "weekly_theme": "Collective defending",
+      "practice_focus": "Defensive pressure",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop defensive pressure (coordinate pressure): Coordinate approach angle, cover shadow and weak-side balance.",
+      "coaching_points": "- Coordinate approach angle, cover shadow and weak-side balance.\n- Recognize when pressing trap fails and reorganize promptly.",
+      "guided_question": "- Who protects the central pass when ball is forced wide?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "75f1a8b6-c78e-46b3-b3d0-38f12ffffad4",
+          "curriculum_template_key": "u8-u13-development/u12-i-41-1",
+          "activity_name": "Pressing Triangle — Pass Sets the Trap",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "e8ba3a4c-457c-4059-9040-ef98f98535b7",
+          "curriculum_template_key": "u8-u13-development/u12-i-41-2",
+          "activity_name": "Wide Trap and Far-Side Screen",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "29a4347b-0605-4d78-8ff6-ef7158ae457d",
+          "curriculum_template_key": "u8-u13-development/u12-i-41-3",
+          "activity_name": "Press or Hold — Buildout Unit Against Midblock",
+          "number_of_players": 13
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 7,
+      "practice": 2,
+      "weekly_theme": "Collective defending",
+      "practice_focus": "Defensive support",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop defensive support (coordinate movement): Communicate when handing off runner; protect depth if teammate presses out.",
+      "coaching_points": "- Communicate when handing off runner; protect depth if teammate presses out.\n- Shift together to deny gap between pairs.",
+      "guided_question": "- When is following a runner more dangerous than holding your line?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "46e2649f-19b0-4379-a5bc-2728e49b7759",
+          "curriculum_template_key": "u8-u13-development/u12-i-43-2",
+          "activity_name": "Screen the Pass, Track the Runner",
+          "number_of_players": 10
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "1331b52f-72ea-438b-92bd-c390e98c04bf",
+          "curriculum_template_key": "u8-u13-development/u12-i-42-2",
+          "activity_name": "Paired Units With Shared Middle",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "c9e50ff2-78a4-4e1f-a4ba-ef5907c113cc",
+          "curriculum_template_key": "u8-u13-development/u12-i-42-3",
+          "activity_name": "Rest-Defense Shape With Counter Goals",
+          "number_of_players": 13
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 8,
+      "practice": 1,
+      "weekly_theme": "Transition decisions",
+      "practice_focus": "Attacking transition",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop attacking transition (counter vs. retain): Recognize counter opportunity while opponents reorganize; retain if outnumbered or unsupported.",
+      "coaching_points": "- Recognize counter opportunity while opponents reorganize; retain if outnumbered or unsupported.\n- Move quickly to forward lanes while keeping an outlet behind.",
+      "guided_question": "- When should a new attacking group slow down instead of attacking immediately?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "a8f13427-1ab1-46e3-a65d-e02c189b1f51",
+          "curriculum_template_key": "u8-u13-development/u12-i-49-1",
+          "activity_name": "Regain Map — Three Counter Exits",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "7118c86c-0550-4615-9cba-4ddcc9084de9",
+          "curriculum_template_key": "u8-u13-development/u12-i-49-2",
+          "activity_name": "Three-Team Wave — Counter or Keep",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "403c2a04-320b-4aa2-a7a5-ce9e0befb091",
+          "curriculum_template_key": "u8-u13-development/u12-i-49-3",
+          "activity_name": "Counter Versus Retain — Variable Game-State Match",
+          "number_of_players": 14
+        }
+      ]
+    },
+    {
+      "age_group": "U12",
+      "week": 8,
+      "practice": 2,
+      "weekly_theme": "Transition decisions",
+      "practice_focus": "Defensive transition",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop defensive transition (anticipate and coordinate): Recognize dangerous counter routes and protect center before chasing ball.",
+      "coaching_points": "- Recognize dangerous counter routes and protect center before chasing ball.\n- Recover with communication: nearest delays, others track or cover whichever threat is greater.",
+      "guided_question": "- Which counter goal needs protection first and who should recover there?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "3ab37c2d-a93d-44c7-a0a7-8a0a88976b29",
+          "curriculum_template_key": "u8-u13-development/u12-i-50-1",
+          "activity_name": "Loss in the Half-Space — Press or Block the Escape",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "512faafd-f220-4cfb-a675-39c8777001d5",
+          "curriculum_template_key": "u8-u13-development/u12-i-50-2",
+          "activity_name": "Two Counter Routes — Recovering Unit Race",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "c5569fe0-940f-43db-b403-46a6a81d3516",
+          "curriculum_template_key": "u8-u13-development/u12-i-50-3",
+          "activity_name": "Rest-Defense and Counterpress — 7v7",
+          "number_of_players": 16
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 1,
+      "practice": 1,
+      "weekly_theme": "Scanning and anticipating play",
+      "practice_focus": "Ability to scan before receiving",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop ability to scan before receiving (ability to scan before receiving): Scan early enough to adjust position before receiving.",
+      "coaching_points": "- Scan early enough to adjust position before receiving.\n- Identify covered routes as well as free teammates.",
+      "guided_question": "- Which window opens when the defender follows your teammate?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "a637daee-de00-473a-8c76-42c2889803bc",
+          "curriculum_template_key": "u8-u13-development/u13-i-13-1",
+          "activity_name": "Three Reference Points Before Reception",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "aa1812fc-4ca2-4cc6-ad22-0f4b291976c9",
+          "curriculum_template_key": "u8-u13-development/u13-i-13-2",
+          "activity_name": "Scan Across Two Independent Midfield Windows",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "f2b1db91-e176-4e84-80be-acd6f6ec93b6",
+          "curriculum_template_key": "u8-u13-development/u13-i-13-3",
+          "activity_name": "Midfield Scanning With a Changing Press",
+          "number_of_players": 13
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 1,
+      "practice": 2,
+      "weekly_theme": "Scanning and anticipating play",
+      "practice_focus": "Scan before receiving and use the information",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop scan before receiving and use the information (scan before receiving and use the information): Use scanning to predict the next free teammate rather than just current gap.",
+      "coaching_points": "- Use scanning to predict the next free teammate rather than just current gap.\n- Communicate to support a receiver who cannot turn.",
+      "guided_question": "- What information lets you play one touch safely?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "540d3256-6ee6-49cc-bb66-82c4f9924553",
+          "curriculum_template_key": "u8-u13-development/u13-i-14-1",
+          "activity_name": "Look, Decide, Connect the Opposite Outlet",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "a7859ff4-67cb-4730-8b2e-f0a570009859",
+          "curriculum_template_key": "u8-u13-development/u13-i-14-2",
+          "activity_name": "Changing Passing Picture With a Rotating Screen",
+          "number_of_players": 10
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "128c49ce-9cd1-41a3-aa3c-bfa11b1c17a8",
+          "curriculum_template_key": "u8-u13-development/u13-i-14-3",
+          "activity_name": "Read the Press and Choose the Buildout Route",
+          "number_of_players": 15
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 2,
+      "practice": 1,
+      "weekly_theme": "Playing forward under pressure",
+      "practice_focus": "A purposeful, directional first touch",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop a purposeful, directional first touch (a purposeful, directional first touch): Prepare body and next action before receiving.",
+      "coaching_points": "- Prepare body and next action before receiving.\n- Judge whether to eliminate defender, shield or release first time.",
+      "guided_question": "- How can your first touch change the next teammate's options?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "ebdbf4a0-0b37-46fd-815f-55da0ee5539b",
+          "curriculum_template_key": "u8-u13-development/u13-i-08-1",
+          "activity_name": "Forward Window or Safe Triangle",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "f9caef4f-5c1f-49e4-9744-ff52692c058b",
+          "curriculum_template_key": "u8-u13-development/u13-i-11-3",
+          "activity_name": "Directional First Touch in a Midfield-to-Goal Game",
+          "number_of_players": 13
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "25c917fa-139c-46f1-8c36-5362646185fe",
+          "curriculum_template_key": "u8-u13-development/u13-i-09-3",
+          "activity_name": "Break Lines in the 7v7 Buildout",
+          "number_of_players": 15
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 2,
+      "practice": 2,
+      "weekly_theme": "Playing forward under pressure",
+      "practice_focus": "Recognize forward play versus retention",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop recognize forward play versus retention (recognize forward play versus retention): Use retention to move the block and open a forward lane.",
+      "coaching_points": "- Use retention to move the block and open a forward lane.\n- Anticipate whether receiver has support before penetrating.",
+      "guided_question": "- When does a backward pass move the attack forward?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "ebdbf4a0-0b37-46fd-815f-55da0ee5539b",
+          "curriculum_template_key": "u8-u13-development/u13-i-08-1",
+          "activity_name": "Forward Window or Safe Triangle",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "442393aa-53f8-4c0a-9c96-f4fca1aeffdd",
+          "curriculum_template_key": "u8-u13-development/u13-i-08-2",
+          "activity_name": "Three-Phase Possession With Retreat Line",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "1bd08e1d-2d98-4e29-8d95-0fe94a86e585",
+          "curriculum_template_key": "u8-u13-development/u13-i-08-3",
+          "activity_name": "Last Two Minutes — Risk and Reward",
+          "number_of_players": 13
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 3,
+      "practice": 1,
+      "weekly_theme": "Unmarking and support",
+      "practice_focus": "Recognize when and how to unmark",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop recognize when and how to unmark (recognize when and how to unmark): Time runs to the passer's view and defensive line, not simply the ball's movement.",
+      "coaching_points": "- Time runs to the passer's view and defensive line, not simply the ball's movement.\n- Use blind-side positioning and change of speed to separate.",
+      "guided_question": "- How do you stay available and onside when the line steps forward?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "976ed3dd-1a3e-4774-8726-7edde3a43380",
+          "curriculum_template_key": "u8-u13-development/u13-i-22-2",
+          "activity_name": "Unmark Between Two Defensive Units",
+          "number_of_players": 10
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "6ce35af7-080f-4c59-878e-3a0a859489ed",
+          "curriculum_template_key": "u8-u13-development/u13-i-22-3",
+          "activity_name": "Unmarking in the Final Third With Offside",
+          "number_of_players": 14
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "2b52472b-71be-4dd6-a396-9340cc114fe7",
+          "curriculum_template_key": "u8-u13-development/u13-i-21-3",
+          "activity_name": "Positional Support in 8v7 Buildout",
+          "number_of_players": 16
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 3,
+      "practice": 2,
+      "weekly_theme": "Unmarking and support",
+      "practice_focus": "Create supporting angles and distances",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop create supporting angles and distances (create supporting angles and distances): Offer distinct support angles at different depths, not a flat line.",
+      "coaching_points": "- Offer distinct support angles at different depths, not a flat line.\n- Anticipate layoff and next forward pass.",
+      "guided_question": "- Who provides a safe option if the striker cannot turn?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "df84e5dc-b330-427e-911f-932d311cc7d4",
+          "curriculum_template_key": "u8-u13-development/u13-i-21-1",
+          "activity_name": "Support Triangle Around a Pressing Pair",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "0c09a69f-6c39-487c-9602-841c142e0ef2",
+          "curriculum_template_key": "u8-u13-development/u13-i-21-2",
+          "activity_name": "Three-Level Support for a Striker",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "2b52472b-71be-4dd6-a396-9340cc114fe7",
+          "curriculum_template_key": "u8-u13-development/u13-i-21-3",
+          "activity_name": "Positional Support in 8v7 Buildout",
+          "number_of_players": 16
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 4,
+      "practice": 1,
+      "weekly_theme": "Creating and exploiting overloads",
+      "practice_focus": "Recognize and exploit 2v1 situations",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop recognize and exploit 2v1 situations (recognize and exploit 2v1 situations): Read time available before overload disappears.",
+      "coaching_points": "- Read time available before overload disappears.\n- Keep passing angle and ball speed appropriate to the defender's decision.",
+      "guided_question": "- How can the supporting player make the advantage last longer?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "3d6cb7bd-af5e-49d3-8229-6a72e2e86220",
+          "curriculum_template_key": "u8-u13-development/u13-i-20-1",
+          "activity_name": "Fullback and Winger Against the Isolated Defender",
+          "number_of_players": 4
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "02bfd307-0676-4037-87cc-6c844dd11c90",
+          "curriculum_template_key": "u8-u13-development/u13-i-20-2",
+          "activity_name": "2v1 With the Recovering Midfielder",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "ead8eaa6-20a6-45f1-a8a6-ec32d7e700ce",
+          "curriculum_template_key": "u8-u13-development/u13-i-20-3",
+          "activity_name": "Local 2v1 in a 7v7 Flank Game",
+          "number_of_players": 15
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 4,
+      "practice": 2,
+      "weekly_theme": "Creating and exploiting overloads",
+      "practice_focus": "Recognize and create numerical advantages",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop recognize and create numerical advantages (recognize and create numerical advantages): Recognize whether dropping creates superiority or removes an essential forward target.",
+      "coaching_points": "- Recognize whether dropping creates superiority or removes an essential forward target.\n- Use complementary movement to exploit defender's choice.",
+      "guided_question": "- Who attacks the space behind the striker when they drop?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "8586bd5f-1537-4abc-9483-713478cb7b64",
+          "curriculum_template_key": "u8-u13-development/u13-i-24-1",
+          "activity_name": "Build a 3v2 by Joining From Depth",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "2ad966e7-28bb-4f48-a9f8-c11f9a7923bb",
+          "curriculum_template_key": "u8-u13-development/u13-i-24-2",
+          "activity_name": "Overload the Midfield With a Dropping Striker",
+          "number_of_players": 12
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "2c9bde62-7dbf-4374-8d29-b0c2096178c7",
+          "curriculum_template_key": "u8-u13-development/u13-i-24-3",
+          "activity_name": "Asymmetric 8v8 — Create the Free Player",
+          "number_of_players": 17
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 5,
+      "practice": 1,
+      "weekly_theme": "Breaking defensive lines",
+      "practice_focus": "Recognize line-breaking opportunities",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop recognize line-breaking opportunities (recognize line-breaking opportunities): Play into space ahead of timed run, not behind receiver.",
+      "coaching_points": "- Play into space ahead of timed run, not behind receiver.\n- Look for defender's body shape and distance to next line.",
+      "guided_question": "- Can the runner arrive onside and beat the defender to the pass?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "dc2aa530-92dd-4214-9253-4a57a8b878ce",
+          "curriculum_template_key": "u8-u13-development/u13-i-09-1",
+          "activity_name": "Thread the Pivot Behind the First Line",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "1ff0be5c-2bc7-4c45-b744-ddc68a91cb5b",
+          "curriculum_template_key": "u8-u13-development/u13-i-09-2",
+          "activity_name": "Diagonal Through-Ball Against Staggered Backs",
+          "number_of_players": 10
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "f0fb3f35-c07e-4e2e-bf8f-b9985d2c59d7",
+          "curriculum_template_key": "u8-u13-development/u13-i-10-3",
+          "activity_name": "Overload One Flank, Attack the Other",
+          "number_of_players": 15
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 5,
+      "practice": 2,
+      "weekly_theme": "Breaking defensive lines",
+      "practice_focus": "Recognize when to switch play",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop recognize when to switch play (recognize when to switch play): Switch early enough to preserve space for runner.",
+      "coaching_points": "- Switch early enough to preserve space for runner.\n- Weight diagonal pass into path, not just toward touchline.",
+      "guided_question": "- When is the weak-side runner ready to receive?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "73c13232-9e3b-4b36-888c-05b46e1d43df",
+          "curriculum_template_key": "u8-u13-development/u13-i-10-1",
+          "activity_name": "Switch Through the Deep Anchor",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "5998e0dd-724c-420d-8bee-e48616f1e077",
+          "curriculum_template_key": "u8-u13-development/u13-i-10-2",
+          "activity_name": "Diagonal Switch to Overlapping Runner",
+          "number_of_players": 12
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "f0fb3f35-c07e-4e2e-bf8f-b9985d2c59d7",
+          "curriculum_template_key": "u8-u13-development/u13-i-10-3",
+          "activity_name": "Overload One Flank, Attack the Other",
+          "number_of_players": 15
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 6,
+      "practice": 1,
+      "weekly_theme": "Creating and converting chances",
+      "practice_focus": "Proper ball-striking mechanics",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop confidence and ability to beat opponents 1v1 (confidence and ability to beat opponents 1v1): Recognize when the team has created a genuine 1v1 rather than dribbling into cover.",
+      "coaching_points": "- Recognize when the team has created a genuine 1v1 rather than dribbling into cover.\n- After beating opponent, find the best final action quickly.",
+      "guided_question": "- What support keeps a duel isolated?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "a3ff250f-c315-4799-9c5c-12df1b07d9e2",
+          "curriculum_template_key": "u8-u13-development/u13-i-04-2",
+          "activity_name": "Wing Cut-In With Overlap or Shot",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "f826d1f7-44a3-4b33-916d-fafc79b287f8",
+          "curriculum_template_key": "u8-u13-development/u13-i-01-3",
+          "activity_name": "Wide Isolation to Central Finish",
+          "number_of_players": 12
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "cf5ea4d6-2d54-4c3d-85c8-6ef152c3065b",
+          "curriculum_template_key": "u8-u13-development/u13-i-16-3",
+          "activity_name": "Cross, Cutback or Direct Finish",
+          "number_of_players": 13
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 6,
+      "practice": 2,
+      "weekly_theme": "Creating and converting chances",
+      "practice_focus": "Recognize when to dribble, pass or shoot",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop recognize when to dribble, pass or shoot (recognize when to dribble, pass or shoot): Read whether defender blocks inside route or outside run.",
+      "coaching_points": "- Read whether defender blocks inside route or outside run.\n- Choose shot based on angle and pressure, not simply proximity.",
+      "guided_question": "- When does the overlap make a shot possible even without a pass?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "7b522847-e491-4d48-bd01-df78ed0ef4d6",
+          "curriculum_template_key": "u8-u13-development/u13-i-04-1",
+          "activity_name": "Three Outcomes at the Penalty Edge",
+          "number_of_players": 6
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "a3ff250f-c315-4799-9c5c-12df1b07d9e2",
+          "curriculum_template_key": "u8-u13-development/u13-i-04-2",
+          "activity_name": "Wing Cut-In With Overlap or Shot",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "1dec4714-f0bf-44b3-93de-dec3d6ecf104",
+          "curriculum_template_key": "u8-u13-development/u13-i-04-3",
+          "activity_name": "Final-Third Choices Against a Retreating Block",
+          "number_of_players": 13
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 7,
+      "practice": 1,
+      "weekly_theme": "Collective defending",
+      "practice_focus": "Understand pressure, cover and balance",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop understand pressure, cover and balance (understand pressure, cover and balance): Cover inside shoulder of pressing teammate and keep far side compact.",
+      "coaching_points": "- Cover inside shoulder of pressing teammate and keep far side compact.\n- Adjust distances as pass travels, not after reception.",
+      "guided_question": "- How far should the far-side defender narrow?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "0ad6c960-b2b5-4eaf-b901-77ce1d2c764c",
+          "curriculum_template_key": "u8-u13-development/u13-i-19-1",
+          "activity_name": "Cover Arc Against Three Forward Routes",
+          "number_of_players": 8
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "ef92cd39-d2b7-4c6f-b119-926b161da367",
+          "curriculum_template_key": "u8-u13-development/u13-i-19-2",
+          "activity_name": "Back-Four Shift Against Two Wide Targets",
+          "number_of_players": 11
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "87822cad-f703-4364-9fe2-709c953f8da9",
+          "curriculum_template_key": "u8-u13-development/u13-i-19-3",
+          "activity_name": "Two Defensive Units — Protect Central Access",
+          "number_of_players": 15
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 7,
+      "practice": 2,
+      "weekly_theme": "Collective defending",
+      "practice_focus": "Recognize when to press, delay or recover",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop recognize when to press, delay or recover (recognize when to press, delay or recover): Recognize when immediate press would expose central space.",
+      "coaching_points": "- Recognize when immediate press would expose central space.\n- Recover goal-side and communicate cover before stepping out.",
+      "guided_question": "- How do you know your team is ready to press again?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "b1ba26cc-197d-409d-b9ec-8102112a92e1",
+          "curriculum_template_key": "u8-u13-development/u13-i-18-1",
+          "activity_name": "Press Trigger or Hold the Lane",
+          "number_of_players": 9
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "d61ce0e4-7b6f-4566-bbcd-69197742eedb",
+          "curriculum_template_key": "u8-u13-development/u13-i-18-2",
+          "activity_name": "Recovery to a Compact Block",
+          "number_of_players": 10
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "3e739f69-bd4c-4e20-ae67-ba401a57d795",
+          "curriculum_template_key": "u8-u13-development/u13-i-18-3",
+          "activity_name": "High Press or Midblock in 8v8",
+          "number_of_players": 16
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 8,
+      "practice": 1,
+      "weekly_theme": "Attacking and defensive transitions",
+      "practice_focus": "Recognize attacking and defensive transition opportunities",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop recognize attacking and defensive transition opportunities (recognize attacking and defensive transition opportunities): Recognize attacking opportunity as new shape forms, while protecting against counter.",
+      "coaching_points": "- Recognize attacking opportunity as new shape forms, while protecting against counter.\n- Communicate pressing and recovery responsibilities immediately.",
+      "guided_question": "- What must the team organize first when a new opponent enters?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "a21b97df-c96c-40fe-8ea0-56010ab54ada",
+          "curriculum_template_key": "u8-u13-development/u13-i-25-1",
+          "activity_name": "Regain With Two Counter Routes and a Safety Outlet",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "6ba60326-61b5-4481-9f65-b5dc15817dc6",
+          "curriculum_template_key": "u8-u13-development/u13-i-25-2",
+          "activity_name": "Three-Team Alternating Transition Waves",
+          "number_of_players": 12
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "1799d136-51ce-4bdf-83cc-1ba14bebc17a",
+          "curriculum_template_key": "u8-u13-development/u13-i-25-3",
+          "activity_name": "11v11 Phase Link — Attack, Lose, Reorganize",
+          "number_of_players": 22
+        }
+      ]
+    },
+    {
+      "age_group": "U13",
+      "week": 8,
+      "practice": 2,
+      "weekly_theme": "Attacking and defensive transitions",
+      "practice_focus": "Anticipate the next action rather than simply react",
+      "duration_minutes": 90,
+      "breaks_minutes": 10,
+      "session_objective": "Develop recognize attacking and defensive transition opportunities (recognize attacking and defensive transition opportunities): Recognize attacking opportunity as new shape forms, while protecting against counter.",
+      "coaching_points": "- Recognize attacking opportunity as new shape forms, while protecting against counter.\n- Communicate pressing and recovery responsibilities immediately.",
+      "guided_question": "- What must the team organize first when a new opponent enters?",
+      "final_play_note": "Use the existing activity as written; favor player-led decisions and brief coaching. Where the activity is a constrained game or wave, it is not a full unrestricted match.",
+      "activities": [
+        {
+          "stage": "Initial Play",
+          "minutes": 20,
+          "activity_id": "a21b97df-c96c-40fe-8ea0-56010ab54ada",
+          "curriculum_template_key": "u8-u13-development/u13-i-25-1",
+          "activity_name": "Regain With Two Counter Routes and a Safety Outlet",
+          "number_of_players": 7
+        },
+        {
+          "stage": "Focused Practice",
+          "minutes": 30,
+          "activity_id": "6ba60326-61b5-4481-9f65-b5dc15817dc6",
+          "curriculum_template_key": "u8-u13-development/u13-i-25-2",
+          "activity_name": "Three-Team Alternating Transition Waves",
+          "number_of_players": 12
+        },
+        {
+          "stage": "Final Play",
+          "minutes": 30,
+          "activity_id": "f7b85b18-d00a-4677-b2f5-54d6ac4bf91a",
+          "curriculum_template_key": "u8-u13-development/u13-i-15-3",
+          "activity_name": "Anticipate the Next Phase in 8v8",
+          "number_of_players": 17
+        }
+      ]
+    }
+  ]
+}
