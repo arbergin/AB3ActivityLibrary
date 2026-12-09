@@ -1,5 +1,7 @@
 "use client";
 
+import { trackAnalytics } from "@/lib/userAnalytics";
+
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Activity } from "@/types/activity";
@@ -265,6 +267,7 @@ export default function ActivityDownloadButton({
         onMessage?.("MP4 animation download started.");
       }
 
+      trackAnalytics("download", {format:type}, activity.id);
       if (type === "gif" || type === "mp4") {
         setPendingAnimationExport(null);
         setSpeedMultiplier(DEFAULT_SPEED_MULTIPLIER);

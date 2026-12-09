@@ -1,5 +1,7 @@
 "use client";
 
+import {trackAnalytics} from "@/lib/userAnalytics";
+
 import { useEffect, useState, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { flushSync } from 'react-dom';
@@ -157,7 +159,7 @@ export default function CurriculumPdfExport(props:Props){
       await Promise.race([Promise.all([doc.fonts.ready,...images.map(image=>image.decode())]),new Promise<never>((_,reject)=>setTimeout(()=>reject(new Error('Preview images or fonts timed out.')),30000))]);
       if(popup.closed)throw new Error('PDF preview was closed.');
       save.disabled=false;note.textContent='Choose Save as PDF in the print dialog. Enable background graphics if your browser requires it.';
-      save.onclick=async()=>{save.disabled=true;try{await authorize();popup.focus();popup.print();}catch{note.textContent='Administrator access could not be verified. Reopen the export.';}finally{save.disabled=false;}};
+      save.onclick=async()=>{save.disabled=true;try{await authorize();popup.focus();trackAnalytics("download",{format:"curriculum-pdf"});popup.print();}catch{note.textContent='Administrator access could not be verified. Reopen the export.';}finally{save.disabled=false;}};
       const renderedRoot=root;popup.addEventListener('pagehide',()=>{renderedRoot?.unmount()},{once:true});
       setOpen(false);
     }catch(e){root?.unmount();if(!popup.closed)popup.close();setError(e instanceof Error?e.message:'Could not prepare Curriculum PDF.');}

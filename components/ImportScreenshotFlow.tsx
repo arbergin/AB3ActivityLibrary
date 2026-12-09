@@ -1,5 +1,7 @@
 "use client";
 
+import {trackAnalytics} from "@/lib/userAnalytics";
+
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SCREENSHOT_DRAFT_KEY, TRACE_REFERENCE_KEY } from "@/lib/screenshotDraft";
@@ -94,7 +96,7 @@ export default function ImportScreenshotFlow() {
     anchor.href = url;
     anchor.download = `${(result.json.name || "AB3 Activity").replace(/[^a-z0-9 _-]/gi,"_")}.json`;
     document.body.appendChild(anchor);
-    anchor.click();anchor.remove();
+    anchor.click();anchor.remove();trackAnalytics("download",{format:"screenshot-json"});
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 

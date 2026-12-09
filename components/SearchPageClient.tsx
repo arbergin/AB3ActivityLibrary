@@ -1,5 +1,7 @@
 "use client";
 
+import { trackAnalytics } from "@/lib/userAnalytics";
+
 import { useCallback, useEffect, useState } from "react";
 import SearchFilters from "@/components/SearchFilters";
 import SearchResultsPanel from "@/components/SearchResultsPanel";
@@ -182,6 +184,7 @@ export default function SearchPageClient() {
       return;
     }
 
+    trackAnalytics("regular_search", { category: filters.category, gamePhase: filters.gamePhase, age: filters.ageGroup, competency: filters.competency, hasName: !!filters.activityName, hasDetails: !!filters.activityDetails });
     setAppliedFilters(filters);
     setAppliedMyActivitiesOnly(myActivitiesOnly);
     setAppliedHasActivityDetailsOnly(hasActivityDetailsOnly);

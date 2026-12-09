@@ -1,5 +1,7 @@
 "use client";
 
+import {trackAnalytics} from "@/lib/userAnalytics";
+
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {getCurriculumAssociations,type CurriculumAssociation} from "@/lib/curriculumDatabase";
 import SearchFilters from "@/components/SearchFilters";
@@ -221,6 +223,7 @@ export default function PlannerActivityPicker({
       return;
     }
 
+    trackAnalytics("regular_search",{source:"planner-picker",category:filters.category,gamePhase:filters.gamePhase});
     setAppliedFilters(filters);
     setAppliedMyActivitiesOnly(myActivitiesOnly);
     setHasSearched(true);

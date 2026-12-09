@@ -1,3 +1,5 @@
+
+import { trackAnalytics } from "@/lib/userAnalytics";
 import { supabase } from "@/lib/supabaseClient";
 
 const RECENT_OPENED_LIMIT = 5;
@@ -48,6 +50,7 @@ export function recordRecentActivityOpen(userId: string, activityId: string): Pr
       p_user_id: userId, p_activity_id: activityId,
     });
     if (error) throw error;
+    trackAnalytics("activity_view",{},activityId);
   });
   pending.set(userId, next);
   const cleanup = () => { if (pending.get(userId) === next) pending.delete(userId); };

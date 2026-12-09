@@ -1,5 +1,7 @@
 "use client";
 
+import { trackAnalytics } from "@/lib/userAnalytics";
+
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -51,7 +53,7 @@ async function preparePrint(popup: Window,sessions: TrainingSession[],records: R
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {await Promise.race([Promise.all([...styles,doc.fonts.ready,...images.map(img=>img.decode())]),new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(new Error("Print assets timed out.")),30000);})]);} finally {if(timer)clearTimeout(timer);}
     if(popup.closed)throw new Error("Print preview was closed.");
-    button.textContent="Print / Save as PDF";button.disabled=false;button.onclick=()=>{popup.focus();popup.print();};
+    button.textContent="Print / Save as PDF";button.disabled=false;button.onclick=()=>{popup.focus();trackAnalytics("download",{format:"training-plan-pdf",practices:sessions.length});popup.print();};
     const mounted=root;popup.addEventListener("pagehide",()=>mounted?.unmount(),{once:true});
   } catch(error) {root?.unmount();if(!popup.closed)popup.close();throw error;}
 }
@@ -70,12 +72,13 @@ export default function TrainingPlansClient() {
   useEffect(()=>{if(!copy||!teamId||copy.length!==1)return;let active=true;setDialogLoading(true);setDestWeeks([]);setWeekId("");setDialogError("");getPlanningWeeks(teamId).then(w=>{if(active)setDestWeeks(w);}).catch(e=>{if(active)setDialogError(errorText(e));}).finally(()=>{if(active)setDialogLoading(false);});return()=>{active=false;};},[teamId,copy]);
   const unavailable=missingAssignments(sessions,records).length;
   const canAct=ready&&!loading&&!loadError&&!unavailable&&!busy;
+  useEffect(()=>{if(ready)trackAnalytics("training_plan_view",{age,frequency});},[age,frequency,ready]);
   function changeAge(value:Age){setAge(value);setWeeks(new Set());setPractices(new Set());setRecords({});setLoading(true);setMessage("");setActionError("");setCopiedTeam("");}
   async function openCopy(selected:TrainingSession[]) {
     setCopy(selected);setTeamId("");setWeekId("");setDestWeeks([]);setTeams([]);setDialogError("");setDialogLoading(true);setMessage("");setActionError("");setCopiedTeam("");
     try {setTeams(await getPlanningTeams());}catch(e){setDialogError(errorText(e));}finally{setDialogLoading(false);}
   }
-  async function confirmCopy(){if(!copy||!teamId||busyRef.current||dialogLoading||dialogError)return;busyRef.current=true;setBusy(true);setDialogError("");try{await copyTrainingSessions(teamId,weekId||null,copy);setCopiedTeam(teamId);setMessage(`${copy.length} ${copy.length===1?"practice":"practices"} copied to Team Planning.`);setCopy(null);}catch(e){setDialogError(errorText(e));}finally{busyRef.current=false;setBusy(false);}}
+  async function confirmCopy(){if(!copy||!teamId||busyRef.current||dialogLoading||dialogError)return;busyRef.current=true;setBusy(true);setDialogError("");try{await copyTrainingSessions(teamId,weekId||null,copy);trackAnalytics("training_plan_copy",{age,frequency,practices:copy.length},teamId);setCopiedTeam(teamId);setMessage(`${copy.length} ${copy.length===1?"practice":"practices"} copied to Team Planning.`);setCopy(null);}catch(e){setDialogError(errorText(e));}finally{busyRef.current=false;setBusy(false);}}
   async function exportPdf(selected:TrainingSession[]){if(busyRef.current||!canAct)return;const popup=window.open("","_blank");if(!popup){setActionError("Allow pop-ups to open the PDF preview.");return;}busyRef.current=true;setBusy(true);setActionError("");popup.document.body.textContent="Preparing training plan PDF…";try{await preparePrint(popup,selected,records);}catch(e){setActionError(errorText(e));}finally{busyRef.current=false;setBusy(false);}}
   return <div className="grid min-w-0 gap-4">
     <header className="rounded-xl bg-[#0d2140] p-5 text-white sm:p-6"><div className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="text-2xl font-bold sm:text-3xl">8-Week Training Plans</h1><p className="mt-2 text-sm text-slate-200">Age-specific plans designed to develop technical skills and game intelligence.</p></div><Link href="/" className="rounded-lg border border-white/60 px-3 py-2 text-sm font-semibold">Back to Dashboard</Link></div></header>
