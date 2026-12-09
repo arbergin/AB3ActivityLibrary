@@ -1,6 +1,6 @@
+'use client';
 
 import { trackAnalytics } from "@/lib/userAnalytics";
-'use client';
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import Link from 'next/link';
