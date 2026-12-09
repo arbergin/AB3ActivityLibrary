@@ -17,15 +17,15 @@ export default function CurriculumActivities({ competency, competencyId }: {comp
   </div>;
 }
 
-export function CurriculumActivityCards({competency,records,loading=false,error=false,print=false}:{competency:string;records:Activity[];loading?:boolean;error?:boolean;print?:boolean}) {
+export function CurriculumActivityCards({competency,records,loading=false,error=false,print=false,showIntro=true,numbered=true}:{competency:string;records:Activity[];loading?:boolean;error?:boolean;print?:boolean;showIntro?:boolean;numbered?:boolean}) {
   return <div className="min-w-0 space-y-4 ab3-pdf-activities">
-    <div><h3 className="text-lg font-bold text-[#0d2140]">Activities to Teach {competency.replace(/\b\w/g, c => c.toUpperCase())}</h3><p className="text-sm text-slate-600">Choose the setup that best fits your players. Activities vary in organization, player roles and pressure. Arrows, where shown, indicate possible options, not prescribed solutions.</p></div>
+    {showIntro && <div><h3 className="text-lg font-bold text-[#0d2140]">Activities to Teach {competency.replace(/\b\w/g, c => c.toUpperCase())}</h3><p className="text-sm text-slate-600">Choose the setup that best fits your players. Activities vary in organization, player roles and pressure. Arrows, where shown, indicate possible options, not prescribed solutions.</p></div>}
     {loading && <p role="status" className="text-sm text-slate-500">Checking Activity Library…</p>}
     {error && <p role="alert" className="text-sm text-amber-800">Could not check database activities. Refresh to retry.</p>}
     {!loading && !error && !records.length && <p>No published activities yet.</p>}
     {records.map((record,i)=>{return <article key={record.id} className="min-w-0 rounded-lg border border-slate-200 bg-white p-4 ab3-pdf-activity">
       <div className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <h4 className="min-w-0 flex-1 basis-[220px] text-lg font-bold text-[#0d2140]">{i+1}. {record.activityName}</h4>
+        <h4 className="min-w-0 flex-1 basis-[220px] text-lg font-bold text-[#0d2140]">{numbered ? `${i+1}. ` : ""}{record.activityName}</h4>
         {!print && <div className="flex min-w-0 max-w-full flex-col items-start gap-1 sm:ml-auto sm:items-end">
           <div className="flex max-w-full flex-wrap items-center gap-2 sm:justify-end">
             <Link href={`/activity/${record.id}`} className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-[#0d2140] bg-white px-3 text-sm font-semibold text-[#0d2140] hover:bg-slate-50">Open</Link>

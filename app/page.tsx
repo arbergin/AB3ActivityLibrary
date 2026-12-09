@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import CoachingSolutions from "@/components/CoachingSolutions";
 import AppHeader from "@/components/AppHeader";
 import ProtectedPage from "@/components/ProtectedPage";
 import {
@@ -312,14 +313,17 @@ export default function HomePage() {
 
             <DashboardPrimaryActions />
 
-            <Link href="/training-plans" className="mt-6 flex w-full flex-wrap items-center gap-4 rounded-xl bg-[#0d2140] px-5 py-4 text-white shadow-lg transition hover:bg-[#17345f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:flex-nowrap">
-              <img src="/team_planning.svg" alt="" className="h-10 w-10 shrink-0 brightness-0 invert" />
-              <div className="min-w-0 flex-1">
-                <h2 className="text-lg font-bold sm:text-xl">Not sure where to start?</h2>
-                <p className="mt-1 text-sm text-slate-200">Explore our age-specific, 8-week training plans with recommended activities and practice objectives.</p>
-              </div>
-              <span className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#0d2140]">Explore Training Plans <span aria-hidden="true">→</span></span>
-            </Link>
+            <section className="mt-6 grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
+              <CoachingSolutions />
+              <Link href="/training-plans" className="flex min-w-0 flex-col items-start gap-3 rounded-xl bg-[#0d2140] px-5 py-4 text-white shadow-lg transition hover:bg-[#17345f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                <div className="flex items-center gap-3">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-8 w-8 shrink-0"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M8 10h8M8 14h8M8 18h5"/></svg>
+                  <h2 className="text-xl font-bold">Not sure where to start?</h2>
+                </div>
+                <p className="flex-1 text-sm text-slate-200">Explore our age-specific, 8-week training plans with recommended activities and practice objectives.</p>
+                <span className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#0d2140]">Explore Training Plans →</span>
+              </Link>
+            </section>
 
             <div className="ab3-dashboard-lists mt-6 grid w-full min-w-0 grid-cols-1 gap-6 lg:grid-cols-2">
               <ActivityList
