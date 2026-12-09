@@ -303,14 +303,6 @@ export default function HomePage() {
           <AppHeader />
 
           <section className="ab3-dashboard-content mx-auto w-full min-w-0 max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
-            <div className="mb-8 w-full rounded-xl bg-[#0d2140] px-5 py-4 shadow-lg backdrop-blur-sm">
-              <h2 className="text-3xl font-bold text-white">Dashboard</h2>
-              <p className="mt-2 text-slate-200 ">
-                Welcome to the AB3 Soccer Activity Library. Create, import,
-                organize, search, and manage soccer training activities.
-              </p>
-            </div>
-
             <DashboardPrimaryActions />
 
             <section className="mt-6 grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
