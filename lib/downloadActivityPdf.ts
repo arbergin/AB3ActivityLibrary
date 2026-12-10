@@ -315,7 +315,7 @@ async function addOriginalPdfPages(pdfDocument: PDFDocument, activity: Activity)
 }
 
 async function addMetadataPage(pdfDocument: PDFDocument, activity: Activity) {
-  const creatorDisplayName = await getUserDisplayName(activity.createdBy);
+  const creatorDisplayName = activity.isCurriculumActivity && activity.createdBy === "AB3 Curriculum" ? "AB3 Curriculum" : await getUserDisplayName(activity.createdBy);
   let page = pdfDocument.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
 
   const titleFont = await pdfDocument.embedFont(StandardFonts.HelveticaBold);
@@ -780,7 +780,7 @@ async function addHalfPageActivityLayout(
   pdfDocument: PDFDocument,
   activity: Activity
 ) {
-  const creatorDisplayName = await getUserDisplayName(activity.createdBy);
+  const creatorDisplayName = activity.isCurriculumActivity && activity.createdBy === "AB3 Curriculum" ? "AB3 Curriculum" : await getUserDisplayName(activity.createdBy);
   const preview = await embedActivityPreview(pdfDocument, activity);
 
   const titleFont = await pdfDocument.embedFont(StandardFonts.HelveticaBold);
@@ -1102,7 +1102,7 @@ async function addQuarterPageActivityLayout(
   pdfDocument: PDFDocument,
   activity: Activity
 ) {
-  const creatorDisplayName = await getUserDisplayName(activity.createdBy);
+  const creatorDisplayName = activity.isCurriculumActivity && activity.createdBy === "AB3 Curriculum" ? "AB3 Curriculum" : await getUserDisplayName(activity.createdBy);
   const preview = await embedActivityPreview(pdfDocument, activity);
 
   const titleFont = await pdfDocument.embedFont(StandardFonts.HelveticaBold);
@@ -1333,7 +1333,7 @@ async function addQuarterPageActivityLayout(
   }
 }
 
-export async function downloadActivityAsPdf(
+export async function buildActivityPdf(
   activity: Activity,
   layout: ActivityPdfLayout = "full-page"
 ) {
@@ -1363,7 +1363,14 @@ export async function downloadActivityAsPdf(
     await addMetadataPage(pdfDocument, activity);
   }
 
-  const pdfBytes = await pdfDocument.save();
+  return pdfDocument.save();
+}
+
+export async function downloadActivityAsPdf(
+  activity: Activity,
+  layout: ActivityPdfLayout = "full-page"
+) {
+  const pdfBytes = await buildActivityPdf(activity, layout);
   const pdfBlob = new Blob([new Uint8Array(pdfBytes)], {
     type: "application/pdf",
   });

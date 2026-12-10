@@ -28,3 +28,6 @@ Existing installations run 06 then 07 only. The report already dynamically aggre
 
 ## Expanded Coaching Solutions searches (08–09)
 Run `08_Track_Expanded_Coaching_Searches.sql` after the existing analytics migrations, then run `09_Validate_Expanded_Coaching_Searches.sql`. The change adds an allowed event type to the existing RPC. The existing report aggregates event types dynamically, so no report replacement, backfill or RLS changes are needed. The new metric begins at deployment. The web client logs completed expanded searches, including zero-result searches, with structured age, level and recognized curriculum focus only. Pagination does not log another search.
+
+## Public free session
+Run 10 then 11 to install and validate anonymous engagement. See `FREE-SESSION-README.md`. The public page has no direct anonymous access to the activities table; the new analytics table has RLS and no direct client grants.
