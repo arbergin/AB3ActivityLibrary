@@ -891,6 +891,11 @@ export default function LoginPage() {
                     <p className="mt-2 text-slate-700">Explore age-specific technical and game intelligence milestones, three proficiency levels and 825 training activities in our interactive curriculum preview. No account required.</p>
                     <Link href="/curriculum-preview" className="mt-4 inline-flex rounded-lg bg-[#0d2140] px-4 py-3 font-semibold text-white hover:bg-[#17345f]">Explore the Curriculum →</Link>
                   </div>
+                  <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-7">
+                    <h3 className="text-xl font-bold text-[#0d2140]">Struggling with a Coaching Challenge?</h3>
+                    <p className="mt-2 text-slate-700">Find age-appropriate training activities, coaching points and complete practice recommendations based on your team's challenges. Try our interactive preview — no account required.</p>
+                    <Link href="/coaching-solutions-preview" className="mt-4 inline-flex rounded-lg bg-[#0d2140] px-4 py-3 font-semibold text-white hover:bg-[#17345f]">Try Coaching Solutions →</Link>
+                  </div>
                 </div>
               </section>
 
