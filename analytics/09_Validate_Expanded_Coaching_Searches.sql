@@ -1,0 +1,2 @@
+SELECT position('coaching_expanded_search' in pg_get_functiondef('public.ab3_record_analytics(text,uuid,jsonb,uuid)'::regprocedure))>0 AS expanded_event_enabled, (SELECT rowsecurity FROM pg_tables WHERE schemaname='public' AND tablename='user_analytics_events') AS rls_enabled, EXISTS(SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='user_analytics_events' AND policyname='analytics_admin_read') AS admin_policy_exists;
+SELECT count(*) AS expanded_search_events FROM public.user_analytics_events WHERE event_type='coaching_expanded_search';

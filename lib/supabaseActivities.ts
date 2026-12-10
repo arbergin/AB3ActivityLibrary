@@ -239,7 +239,8 @@ export async function createSupabaseActivity(
 
 
 export async function duplicateSupabaseActivity(
-  sourceActivityId: string
+  sourceActivityId: string,
+  options?: { privateCopy?: boolean }
 ): Promise<Activity> {
   if (!isUuid(sourceActivityId)) {
     throw new Error("Cannot copy Supabase activity because the ID is not a UUID.");
@@ -276,12 +277,12 @@ export async function duplicateSupabaseActivity(
     ...sourceActivity,
     isCurriculumActivity: false,
     curriculumTemplateKey: undefined,
-    copiedFromActivityId: sourceActivity.isCurriculumActivity ? sourceActivity.id : undefined,
+    copiedFromActivityId: sourceActivity.isCurriculumActivity || options?.privateCopy ? sourceActivity.id : undefined,
     id: crypto.randomUUID(),
     activityName: `${sourceActivity.activityName} - Copy`,
     createdBy: user.email,
     hidden: false,
-    visibility: sourceActivity.isCurriculumActivity ? "private" : "club",
+    visibility: sourceActivity.isCurriculumActivity || options?.privateCopy ? "private" : "club",
     clubId: null,
     createdAt: undefined,
     updatedAt: undefined,

@@ -80,3 +80,63 @@ export function rankCoachingCandidates(text:string,candidates:Candidate[],exclud
  const ids=new Set(best.map(r=>r.activity.id));const results=best.length===3?[...best.map((r,i)=>({...r,stage:['Initial Play','Focused Practice','Final Play'][i]})),...ranked.filter(r=>!ids.has(r.activity.id))]:ranked;
  return {issues,focus,results,progression:best.length===3};
 }
+
+// The broader library has no reliable age/level fields. Rank only evidence in its metadata.
+const expandedAliases:Record<string,string[]>={
+ 'width and depth':['width','wide','spread out','depth','spacing','stretch the field'],
+ 'spatial awareness':['space','open space','scanning','awareness','spacing'],
+ 'supporting movement':['support','passing angles','supporting angles','off the ball','off ball','pass and move'],
+ 'passing':['passing','pass accuracy','weight of pass','firm pass'],
+ 'dribbling':['dribbling','dribble','ball mastery','ball control'],
+ 'scanning':['scan','scanning','head up','look up','shoulder check','awareness'],
+ 'receiving':['receiving','first touch','receive','ball control'],
+ 'numerical advantages':['overload','2v1','3v2','free player','numerical advantage'],
+ 'possession':['possession','retain the ball','keep the ball'],
+ 'penetration':['penetration','break lines','line breaking','play forward'],
+ 'shooting':['shooting','finishing','shot','shoot'],
+ 'defensive pressure':['pressing','pressure','close down','delay'],
+ 'defensive support':['cover','balance','compactness','second defender'],
+ 'attacking transition':['counter attack','counterattack','attacking transition','regain'],
+ 'defensive transition':['defensive transition','counter press','counterpress','recover'],
+ 'turning':['turning','turn away','half turn'],
+ 'shielding':['shielding','protect the ball'],
+ '1v1 attacking':['1v1','one on one','beat a defender'],
+ '1v1 defending':['1v1 defending','defensive approach','tackling'],
+};
+export async function loadExpandedCoachingCandidates():Promise<Candidate[]>{
+ const out:Candidate[]=[];
+ // Use the authenticated browser client and existing RLS, not an admin/service key.
+ for(let offset=0;;offset+=100){
+  const {data,error}=await supabase.from('activities').select('*').eq('hidden',false).eq('is_curriculum_activity',false).order('id').range(offset,offset+99);
+  if(error)throw error;
+  for(const row of (data||[]) as SupabaseActivityRow[]){
+   if(row.curriculum_template_key)continue;
+   out.push({activity:{...supabaseRowToActivity(row),previewDataUrl:getPublicActivityFileUrl(row.file_path||undefined,row.file_bucket)},competencies:[]});
+  }
+  if(!data||data.length<100)break;
+ }
+ return out;
+}
+export function rankExpandedCoachingCandidates(text:string,candidates:Candidate[],age:string):Recommendation[]{
+ const focus=[...new Set(identifyChallenges(text).flatMap(c=>c.focus))];
+ const words=tokens(text);const queryPhrases=focus.length?focus:words;
+ return candidates.flatMap(c=>{
+  const a=c.activity;const details=a.activityDetails||'';
+  const title=[a.activityName,a.category].join(' ');const objective=details.split(/\*\*Organization/i)[0];
+  const evidence=title+' '+details;const phase=a.gamePhase||'';const explicitAges=[...evidence.matchAll(/\bU\s*(8|9|10|11|12|13|14|15|16|17|18|19)\b/gi)].map(m=>'U'+m[1]);
+  const ageBonus=explicitAges.includes(age)?2:0;
+  const matched:string[]=[];let score=0;let strongCount=0;
+  for(const f of queryPhrases){
+   const phrases=[f,...(expandedAliases[norm(f)]||[])];
+   let best=0;let label='';
+   for(const phrase of phrases){
+    const points=contains(title,phrase)?9:contains(objective,phrase)?7:contains(details,phrase)?4:contains(phase,phrase)?3:0;
+    if(points>best){best=points;label=phrase;}
+   }
+   if(best){score+=best;matched.push(label);if(best>=7)strongCount++;}
+  }
+  if(focus.length){if(score<7||(!strongCount&&matched.length<2))return [];}
+  else if(words.length===0||matched.length<Math.min(2,words.length)||score<7)return [];
+  return [{...c,score:score+ageBonus,matched:[...new Set(matched)]}];
+ }).sort((a,b)=>b.score-a.score||a.activity.activityName.localeCompare(b.activity.activityName)||a.activity.id.localeCompare(b.activity.id));
+}
