@@ -1,0 +1,2842 @@
+{
+  "ages": [
+    "U8",
+    "U9",
+    "U10",
+    "U11",
+    "U12",
+    "U13"
+  ],
+  "progression": [
+    [
+      "U8",
+      "Ball Familiarity",
+      "Become comfortable manipulating the ball"
+    ],
+    [
+      "U9",
+      "Ball Mastery",
+      "Control the ball while moving and changing direction"
+    ],
+    [
+      "U10",
+      "Functional Technique",
+      "Execute technical skills with a purpose"
+    ],
+    [
+      "U11",
+      "Technique Under Pressure",
+      "Execute skills against active opposition"
+    ],
+    [
+      "U12",
+      "Speed of Execution",
+      "Execute efficiently with limited time and space"
+    ],
+    [
+      "U13",
+      "Game Application",
+      "Apply technical skills consistently in 11v11"
+    ]
+  ],
+  "intelligence": [
+    [
+      "U8",
+      "Ball familiarity",
+      "Recognize space and players",
+      "Where can I go?"
+    ],
+    [
+      "U9",
+      "Ball mastery",
+      "Recognize and choose",
+      "Should I dribble or pass?"
+    ],
+    [
+      "U10",
+      "Functional technique",
+      "Exploit advantages",
+      "How can we beat this defender?"
+    ],
+    [
+      "U11",
+      "Technique under pressure",
+      "Create advantages",
+      "How can we create an advantage?"
+    ],
+    [
+      "U12",
+      "Speed and efficiency",
+      "Anticipate and manipulate",
+      "Where is the next opportunity?"
+    ],
+    [
+      "U13",
+      "11v11 application",
+      "Integrate and adapt",
+      "How does my decision affect the team?"
+    ]
+  ],
+  "areas": [
+    "Dribbling",
+    "Passing",
+    "Receiving",
+    "Shooting",
+    "Defending",
+    "Game Intelligence",
+    "Off-ball Movement",
+    "Transitions"
+  ],
+  "levels": [
+    {
+      "name": "Beginner",
+      "practice": "Introduce the selected age-group skill with simple demonstrations, generous space, manageable ball speed and minimal opposition. Add simple choices and guided questions."
+    },
+    {
+      "name": "Intermediate",
+      "practice": "Apply the selected milestone consistently with time and space. Vary delivery, movement and options, then introduce manageable opposition and simple games."
+    },
+    {
+      "name": "Advanced",
+      "practice": "Apply the selected milestone independently under active, unpredictable pressure. Progress toward game speed, reduced space, multiple options and realistic decisions."
+    }
+  ],
+  "selections": {
+    "U8|Beginner|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Basic surfaces",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Close control",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U8|Intermediate|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Basic surfaces",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Close control",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U8|Advanced|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Basic surfaces",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Close control",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U8|Beginner|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Basic mechanics",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Exposure",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U8|Intermediate|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Basic mechanics",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Exposure",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U8|Advanced|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Basic mechanics",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Exposure",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U8|Beginner|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Control",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Introduce",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U8|Intermediate|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Control",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Introduce",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U8|Advanced|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Control",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Introduce",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U8|Beginner|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Exposure",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Ball striking",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U8|Intermediate|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Exposure",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Ball striking",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U8|Advanced|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Exposure",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Ball striking",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U8|Beginner|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Regain ball",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Approach",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U8|Intermediate|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Regain ball",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Approach",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U8|Advanced|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Regain ball",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Approach",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U8|Beginner|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Head up",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Identify space",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U8|Intermediate|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Head up",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Identify space",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U8|Advanced|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Head up",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Identify space",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U8|Beginner|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Identify space",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Avoid crowding",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U8|Intermediate|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Identify space",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Avoid crowding",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U8|Advanced|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Identify space",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Avoid crowding",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U8|Beginner|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Recognize possession",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "Recognize loss",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U8|Intermediate|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Recognize possession",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "Recognize loss",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U8|Advanced|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Recognize possession",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "Recognize loss",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U9|Beginner|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Both feet",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Change of speed",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U9|Intermediate|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Both feet",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Change of speed",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U9|Advanced|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Both feet",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Change of speed",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U9|Beginner|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Accuracy",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Basic execution",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U9|Intermediate|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Accuracy",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Basic execution",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U9|Advanced|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Accuracy",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Basic execution",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U9|Beginner|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Directional touch",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Develop",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U9|Intermediate|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Directional touch",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Develop",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U9|Advanced|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Directional touch",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Develop",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U9|Beginner|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Basic execution",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Moving ball",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U9|Intermediate|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Basic execution",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Moving ball",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U9|Advanced|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Basic execution",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Moving ball",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U9|Beginner|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Balanced approach",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Press vs. delay",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U9|Intermediate|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Balanced approach",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Press vs. delay",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U9|Advanced|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Balanced approach",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Press vs. delay",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U9|Beginner|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Before receiving",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Move into space",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U9|Intermediate|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Before receiving",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Move into space",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U9|Advanced|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Before receiving",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Move into space",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U9|Beginner|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Move into space",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Passing angle",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U9|Intermediate|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Move into space",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Passing angle",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U9|Advanced|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Move into space",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Passing angle",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U9|Beginner|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Look toward goal",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "React",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U9|Intermediate|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Look toward goal",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "React",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U9|Advanced|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Look toward goal",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "React",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U10|Beginner|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Fluid combinations",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Attack space",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U10|Intermediate|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Fluid combinations",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Attack space",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U10|Advanced|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Fluid combinations",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Attack space",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U10|Beginner|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Weight and direction",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Functional use",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U10|Intermediate|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Weight and direction",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Functional use",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U10|Advanced|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Weight and direction",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Functional use",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U10|Beginner|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Across body",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Open body",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U10|Intermediate|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Across body",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Open body",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U10|Advanced|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Across body",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Open body",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U10|Beginner|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Functional use",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Both feet",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U10|Intermediate|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Functional use",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Both feet",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U10|Advanced|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Functional use",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Both feet",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U10|Beginner|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Jockeying",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Pressing opportunities",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U10|Intermediate|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Jockeying",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Pressing opportunities",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U10|Advanced|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Jockeying",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Pressing opportunities",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U10|Beginner|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Identify pressure",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Use space",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U10|Intermediate|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Identify pressure",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Use space",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U10|Advanced|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Identify pressure",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Use space",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U10|Beginner|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Use space",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Angle and distance",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U10|Intermediate|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Use space",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Angle and distance",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U10|Advanced|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Use space",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Angle and distance",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U10|Beginner|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Forward options",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "Press vs. recover",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U10|Intermediate|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Forward options",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "Press vs. recover",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U10|Advanced|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Forward options",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "Press vs. recover",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U11|Beginner|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Tight spaces",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U11|Intermediate|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Tight spaces",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U11|Advanced|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Tight spaces",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U11|Beginner|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U11|Intermediate|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U11|Advanced|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U11|Beginner|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Away from pressure",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Half-turn",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U11|Intermediate|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Away from pressure",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Half-turn",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U11|Advanced|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Away from pressure",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Half-turn",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U11|Beginner|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U11|Intermediate|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U11|Advanced|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Under pressure",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U11|Beginner|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Dictate direction",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Pressing triggers",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U11|Intermediate|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Dictate direction",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Pressing triggers",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U11|Advanced|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Dictate direction",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Pressing triggers",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U11|Beginner|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Identify options",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Create space",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U11|Intermediate|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Identify options",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Create space",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U11|Advanced|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Identify options",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Create space",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U11|Beginner|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Create space",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Create space for others",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U11|Intermediate|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Create space",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Create space for others",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U11|Advanced|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Create space",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Create space for others",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U11|Beginner|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Counterattack",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "Counterpress vs. reorganize",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U11|Intermediate|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Counterattack",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "Counterpress vs. reorganize",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U11|Advanced|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Counterattack",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "Counterpress vs. reorganize",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U12|Beginner|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Game speed",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Variable pressure",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U12|Intermediate|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Game speed",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Variable pressure",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U12|Advanced|Dribbling": {
+      "rows": [
+        {
+          "name": "Ball mastery",
+          "domain": "Technical",
+          "milestone": "Game speed",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Dribbling",
+          "domain": "Technical",
+          "milestone": "Variable pressure",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 5
+    },
+    "U12|Beginner|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Range and penetration",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Game application",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U12|Intermediate|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Range and penetration",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Game application",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U12|Advanced|Passing": {
+      "rows": [
+        {
+          "name": "Passing",
+          "domain": "Technical",
+          "milestone": "Range and penetration",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Game application",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 4
+    },
+    "U12|Beginner|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Set up next action",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Adapt to situation",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U12|Intermediate|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Set up next action",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Adapt to situation",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U12|Advanced|Receiving": {
+      "rows": [
+        {
+          "name": "Receiving",
+          "domain": "Technical",
+          "milestone": "Set up next action",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Body orientation",
+          "domain": "Technical",
+          "milestone": "Adapt to situation",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 26
+    },
+    "U12|Beginner|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Game application",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Varied finishing",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U12|Intermediate|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Game application",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Varied finishing",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U12|Advanced|Shooting": {
+      "rows": [
+        {
+          "name": "Non-dominant foot",
+          "domain": "Technical",
+          "milestone": "Game application",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Shooting",
+          "domain": "Technical",
+          "milestone": "Varied finishing",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U12|Beginner|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Timing and execution",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Coordinate pressure",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U12|Intermediate|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Timing and execution",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Coordinate pressure",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U12|Advanced|Defending": {
+      "rows": [
+        {
+          "name": "1v1 defending",
+          "domain": "Technical",
+          "milestone": "Timing and execution",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Defensive pressure",
+          "domain": "Game intelligence",
+          "milestone": "Coordinate pressure",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U12|Beginner|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Anticipate next action",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Manipulate space",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U12|Intermediate|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Anticipate next action",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Manipulate space",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U12|Advanced|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Scanning",
+          "domain": "Technical",
+          "milestone": "Anticipate next action",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Manipulate space",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 14
+    },
+    "U12|Beginner|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Manipulate space",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Coordinate movement",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U12|Intermediate|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Manipulate space",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Coordinate movement",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U12|Advanced|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Spatial awareness",
+          "domain": "Game intelligence",
+          "milestone": "Manipulate space",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        },
+        {
+          "name": "Supporting movement",
+          "domain": "Game intelligence",
+          "milestone": "Coordinate movement",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 2
+    },
+    "U12|Beginner|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Counter vs. retain",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "Anticipate and coordinate",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U12|Intermediate|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Counter vs. retain",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "Anticipate and coordinate",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U12|Advanced|Transitions": {
+      "rows": [
+        {
+          "name": "Attacking transition",
+          "domain": "Game intelligence",
+          "milestone": "Counter vs. retain",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        },
+        {
+          "name": "Defensive transition",
+          "domain": "Game intelligence",
+          "milestone": "Anticipate and coordinate",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 0
+    },
+    "U13|Beginner|Dribbling": {
+      "rows": [
+        {
+          "name": "Confidence and ability to beat opponents 1v1",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Ability to turn and escape pressure",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 3
+    },
+    "U13|Intermediate|Dribbling": {
+      "rows": [
+        {
+          "name": "Confidence and ability to beat opponents 1v1",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Ability to turn and escape pressure",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 3
+    },
+    "U13|Advanced|Dribbling": {
+      "rows": [
+        {
+          "name": "Confidence and ability to beat opponents 1v1",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Ability to turn and escape pressure",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 3
+    },
+    "U13|Beginner|Passing": {
+      "rows": [
+        {
+          "name": "Accurate and appropriately weighted passing",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Ability to functionally use both feet",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 3
+    },
+    "U13|Intermediate|Passing": {
+      "rows": [
+        {
+          "name": "Accurate and appropriately weighted passing",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Ability to functionally use both feet",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 3
+    },
+    "U13|Advanced|Passing": {
+      "rows": [
+        {
+          "name": "Accurate and appropriately weighted passing",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Ability to functionally use both feet",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 3
+    },
+    "U13|Beginner|Receiving": {
+      "rows": [
+        {
+          "name": "A purposeful, directional first touch",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Ability to functionally use both feet",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 6
+    },
+    "U13|Intermediate|Receiving": {
+      "rows": [
+        {
+          "name": "A purposeful, directional first touch",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Ability to functionally use both feet",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 6
+    },
+    "U13|Advanced|Receiving": {
+      "rows": [
+        {
+          "name": "A purposeful, directional first touch",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Ability to functionally use both feet",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 6
+    },
+    "U13|Beginner|Shooting": {
+      "rows": [
+        {
+          "name": "Ability to functionally use both feet",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Proper ball-striking mechanics",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        }
+      ],
+      "locked": 1
+    },
+    "U13|Intermediate|Shooting": {
+      "rows": [
+        {
+          "name": "Ability to functionally use both feet",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Proper ball-striking mechanics",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        }
+      ],
+      "locked": 1
+    },
+    "U13|Advanced|Shooting": {
+      "rows": [
+        {
+          "name": "Ability to functionally use both feet",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Proper ball-striking mechanics",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        }
+      ],
+      "locked": 1
+    },
+    "U13|Beginner|Defending": {
+      "rows": [
+        {
+          "name": "Effective individual defending technique",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Understands mechanics but struggles with execution; Can execute without opposition",
+          "activities": []
+        },
+        {
+          "name": "Recognize when to press, delay or recover",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 1
+    },
+    "U13|Intermediate|Defending": {
+      "rows": [
+        {
+          "name": "Effective individual defending technique",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute consistently with time and space",
+          "activities": []
+        },
+        {
+          "name": "Recognize when to press, delay or recover",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 1
+    },
+    "U13|Advanced|Defending": {
+      "rows": [
+        {
+          "name": "Effective individual defending technique",
+          "domain": "Technical",
+          "milestone": "",
+          "evidence": "Can execute effectively under active pressure; Can execute consistently at game speed under pressure",
+          "activities": []
+        },
+        {
+          "name": "Recognize when to press, delay or recover",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 1
+    },
+    "U13|Beginner|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Recognize and exploit 2v1 situations",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        },
+        {
+          "name": "Scan before receiving and use the information",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 13
+    },
+    "U13|Intermediate|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Recognize and exploit 2v1 situations",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        },
+        {
+          "name": "Scan before receiving and use the information",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 13
+    },
+    "U13|Advanced|Game Intelligence": {
+      "rows": [
+        {
+          "name": "Recognize and exploit 2v1 situations",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        },
+        {
+          "name": "Scan before receiving and use the information",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 13
+    },
+    "U13|Beginner|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Recognize and occupy available space",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        },
+        {
+          "name": "Create supporting angles and distances",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 3
+    },
+    "U13|Intermediate|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Recognize and occupy available space",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        },
+        {
+          "name": "Create supporting angles and distances",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 3
+    },
+    "U13|Advanced|Off-ball Movement": {
+      "rows": [
+        {
+          "name": "Recognize and occupy available space",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        },
+        {
+          "name": "Create supporting angles and distances",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 3
+    },
+    "U13|Beginner|Transitions": {
+      "rows": [
+        {
+          "name": "Recognize when to press, delay or recover",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        },
+        {
+          "name": "Recognize attacking and defensive transition opportunities",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Recognizes situation when explained; Recognizes with prompting",
+          "activities": []
+        }
+      ],
+      "locked": 1
+    },
+    "U13|Intermediate|Transitions": {
+      "rows": [
+        {
+          "name": "Recognize when to press, delay or recover",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        },
+        {
+          "name": "Recognize attacking and defensive transition opportunities",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Independently recognizes in simple games",
+          "activities": []
+        }
+      ],
+      "locked": 1
+    },
+    "U13|Advanced|Transitions": {
+      "rows": [
+        {
+          "name": "Recognize when to press, delay or recover",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        },
+        {
+          "name": "Recognize attacking and defensive transition opportunities",
+          "domain": "Game intelligence",
+          "milestone": "",
+          "evidence": "Independently recognizes and solves under pressure; Anticipates, creates and adapts at game speed",
+          "activities": []
+        }
+      ],
+      "locked": 1
+    }
+  }
+}

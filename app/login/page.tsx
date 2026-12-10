@@ -886,6 +886,11 @@ export default function LoginPage() {
                     <p className="mt-2 text-slate-700">Do your players chase the ball and bunch together? Explore a complete U10 session with three activities designed to help. No account required.</p>
                     <Link href="/free-session" className="mt-4 inline-flex rounded-lg bg-[#0d2140] px-4 py-3 font-semibold text-white hover:bg-[#17345f]">View Free Training Session →</Link>
                   </div>
+                  <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-7">
+                    <h3 className="text-xl font-bold text-[#0d2140]">Explore Our U8–U13 Development Curriculum</h3>
+                    <p className="mt-2 text-slate-700">Explore age-specific technical and game intelligence milestones, three proficiency levels and 825 training activities in our interactive curriculum preview. No account required.</p>
+                    <Link href="/curriculum-preview" className="mt-4 inline-flex rounded-lg bg-[#0d2140] px-4 py-3 font-semibold text-white hover:bg-[#17345f]">Explore the Curriculum →</Link>
+                  </div>
                 </div>
               </section>
 

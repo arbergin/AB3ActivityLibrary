@@ -1,0 +1,104 @@
+{
+  "ages": [
+    "U8",
+    "U9",
+    "U10",
+    "U11",
+    "U12",
+    "U13"
+  ],
+  "progression": [
+    [
+      "U8",
+      "Ball Familiarity",
+      "Become comfortable manipulating the ball"
+    ],
+    [
+      "U9",
+      "Ball Mastery",
+      "Control the ball while moving and changing direction"
+    ],
+    [
+      "U10",
+      "Functional Technique",
+      "Execute technical skills with a purpose"
+    ],
+    [
+      "U11",
+      "Technique Under Pressure",
+      "Execute skills against active opposition"
+    ],
+    [
+      "U12",
+      "Speed of Execution",
+      "Execute efficiently with limited time and space"
+    ],
+    [
+      "U13",
+      "Game Application",
+      "Apply technical skills consistently in 11v11"
+    ]
+  ],
+  "intelligence": [
+    [
+      "U8",
+      "Ball familiarity",
+      "Recognize space and players",
+      "Where can I go?"
+    ],
+    [
+      "U9",
+      "Ball mastery",
+      "Recognize and choose",
+      "Should I dribble or pass?"
+    ],
+    [
+      "U10",
+      "Functional technique",
+      "Exploit advantages",
+      "How can we beat this defender?"
+    ],
+    [
+      "U11",
+      "Technique under pressure",
+      "Create advantages",
+      "How can we create an advantage?"
+    ],
+    [
+      "U12",
+      "Speed and efficiency",
+      "Anticipate and manipulate",
+      "Where is the next opportunity?"
+    ],
+    [
+      "U13",
+      "11v11 application",
+      "Integrate and adapt",
+      "How does my decision affect the team?"
+    ]
+  ],
+  "areas": [
+    "Dribbling",
+    "Passing",
+    "Receiving",
+    "Shooting",
+    "Defending",
+    "Game Intelligence",
+    "Off-ball Movement",
+    "Transitions"
+  ],
+  "levels": [
+    {
+      "name": "Beginner",
+      "practice": "Introduce the selected age-group skill with simple demonstrations, generous space, manageable ball speed and minimal opposition. Add simple choices and guided questions."
+    },
+    {
+      "name": "Intermediate",
+      "practice": "Apply the selected milestone consistently with time and space. Vary delivery, movement and options, then introduce manageable opposition and simple games."
+    },
+    {
+      "name": "Advanced",
+      "practice": "Apply the selected milestone independently under active, unpredictable pressure. Progress toward game speed, reduced space, multiple options and realistic decisions."
+    }
+  ]
+}
