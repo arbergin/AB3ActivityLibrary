@@ -1,6 +1,7 @@
 "use client";
 
 import { trackAnalytics } from "@/lib/userAnalytics";
+import { checkActivityJsonExportPermission, downloadActivityJson } from "@/lib/activityJsonExport";
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -21,6 +22,7 @@ type Props = {
 };
 
 type ExportType =
+  | "json"
   | "png"
   | "pdf-full"
   | "pdf-half"
@@ -82,6 +84,16 @@ export default function ActivityDownloadButton({
   className = "",
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
+  const [canExportJson, setCanExportJson] = useState(false);
+  const savedActivityId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(activity.id);
+  useEffect(() => {
+    if (!isOpen || !savedActivityId) return;
+    let current = true;
+    checkActivityJsonExportPermission().then(allowed => {
+      if (current) setCanExportJson(allowed);
+    }).catch(() => { if (current) setCanExportJson(false); });
+    return () => { current = false; };
+  }, [isOpen, savedActivityId]);
   const [printerFriendly, setPrinterFriendly] = useState(false);
   const canPrintFriendly = hasGreenPitch(activity.creatorState);
   const canDownloadPng = Boolean(activity.creatorState || (activity.fileType === "image/png" && activity.previewDataUrl));
@@ -212,7 +224,7 @@ export default function ActivityDownloadButton({
     onMessage?.("");
 
     try {
-      const print = canPrintFriendly && printerFriendly && type !== "gif" && type !== "mp4";
+      const print = canPrintFriendly && printerFriendly && type !== "gif" && type !== "mp4" && type !== "json";
       let exportActivity = activity;
       if (print) {
         const frame = getActiveActivityCreatorFrame(activity.creatorState);
@@ -220,7 +232,10 @@ export default function ActivityDownloadButton({
         const previewDataUrl = await renderActivityFramePreview(activity, frame, true);
         exportActivity = { ...activity, previewDataUrl, fileType: "image/png" };
       }
-      if (type === "png") {
+      if (type === "json") {
+        await downloadActivityJson(activity.id, activity.activityName);
+        onMessage?.("JSON export download started.");
+      } else if (type === "png") {
         let source = exportActivity.previewDataUrl;
         if (!source || exportActivity.fileType !== "image/png") {
           const frame = getActiveActivityCreatorFrame(activity.creatorState);
@@ -282,6 +297,7 @@ export default function ActivityDownloadButton({
         type === "pdf-half-landscape-front-back" ||
         type === "pdf-quarter"
           ? "The PDF export could not be created."
+          : type === "json" ? "The JSON export could not be created."
           : type === "png" ? "The PNG could not be created."
           : type === "gif"
             ? "The GIF animation could not be created."
@@ -298,6 +314,7 @@ export default function ActivityDownloadButton({
   }
 
   const exportLabel =
+    activeExport === "json" ? "Preparing JSON..." :
     activeExport === "png" ? "Preparing PNG..." :
     activeExport === "pdf-full"
       ? "Preparing Full PDF..."
@@ -315,6 +332,7 @@ export default function ActivityDownloadButton({
               : "Download";
 
   const exportOptions: { type: ExportType; label: string }[] = [
+    ...(canExportJson && savedActivityId ? [{type: "json" as const, label: "JSON Export"}] : []),
     ...(canDownloadPng ? [{type: "png" as const, label: "PNG Export"}] : []),
     {
       type: "pdf-full",
@@ -357,7 +375,7 @@ export default function ActivityDownloadButton({
           type="button"
           ref={triggerRef}
           onClick={() => {
-            if (!isOpen) { setMenuPosition(null); readPrinterPreference(); }
+            if (!isOpen) { setCanExportJson(false); setMenuPosition(null); readPrinterPreference(); }
             setIsOpen((current) => !current);
           }}
           disabled={Boolean(activeExport)}

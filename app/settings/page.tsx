@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import UserAnalytics from "@/components/UserAnalytics";
+import { listActivityJsonExportPermissions, setActivityJsonExportPermission } from "@/lib/activityJsonExport";
 import { useEffect, useMemo, useState } from "react";
 import AppHeader from "@/components/AppHeader";
 import ProtectedPage from "@/components/ProtectedPage";
@@ -55,6 +56,9 @@ export default function SettingsPage() {
   );
 
   const [userProfiles, setUserProfiles] = useState<UserProfile[]>([]);
+  const [jsonExportUsers, setJsonExportUsers] = useState<string[]>([]);
+  const [jsonPermissionsLoaded, setJsonPermissionsLoaded] = useState(false);
+  const [updatingJsonPermission, setUpdatingJsonPermission] = useState<string | null>(null);
   const [isLoadingUsers, setIsLoadingUsers] = useState(false);
   const [lastLogins, setLastLogins] = useState<Record<string, string | null>>({});
   const [lastLoginUnavailable, setLastLoginUnavailable] = useState(false);
@@ -137,11 +141,19 @@ export default function SettingsPage() {
 
   async function loadUserProfiles() {
     setIsLoadingUsers(true);
+    setJsonPermissionsLoaded(false);
     setUserManagementMessage("");
 
     try {
       const profiles = await getAllUserProfiles();
       setUserProfiles(profiles);
+      try {
+        setJsonExportUsers(await listActivityJsonExportPermissions());
+        setJsonPermissionsLoaded(true);
+      } catch {
+        setJsonExportUsers([]);
+        setUserManagementMessage("JSON export permissions unavailable. Confirm SQL migration 16 is installed, then reload users.");
+      }
 
       const nextEditingNames: Record<string, string> = {};
       profiles.forEach((userProfile) => {
@@ -737,6 +749,21 @@ export default function SettingsPage() {
       );
     } finally {
       setIsUpdatingRoleUserId(undefined);
+    }
+  }
+
+  async function handleJsonExportPermissionChange(userId: string, allowed: boolean) {
+    if (updatingJsonPermission || !jsonPermissionsLoaded) return;
+    setUpdatingJsonPermission(userId);
+    setUserManagementMessage("");
+    try {
+      await setActivityJsonExportPermission(userId, allowed);
+      setJsonExportUsers(current => allowed ? [...new Set([...current, userId])] : current.filter(id => id !== userId));
+      setUserManagementMessage(`JSON export ${allowed ? "enabled" : "disabled"}.`);
+    } catch (error) {
+      setUserManagementMessage(error instanceof Error ? error.message : "Unable to update JSON export permission.");
+    } finally {
+      setUpdatingJsonPermission(null);
     }
   }
 
@@ -1340,6 +1367,16 @@ export default function SettingsPage() {
                                   onChange={(event) => handleNoDetailsPermissionChange(userProfile.id, event.target.checked)}
                                 />
                                 <span>Can Search Activities Without Details</span>
+                              </label>
+                              <label className="mt-2 flex items-start gap-2 text-xs text-slate-700">
+                                <input
+                                  type="checkbox"
+                                  className="mt-0.5 h-4 w-4 shrink-0"
+                                  checked={userProfile.role === "admin" || jsonExportUsers.includes(userProfile.id)}
+                                  disabled={userProfile.role === "admin" || !jsonPermissionsLoaded || updatingJsonPermission !== null}
+                                  onChange={(event) => void handleJsonExportPermissionChange(userProfile.id, event.target.checked)}
+                                />
+                                <span>Can Export Activities as JSON{userProfile.role === "admin" ? " (Admin)" : ""}</span>
                               </label>
                             </div>
 
