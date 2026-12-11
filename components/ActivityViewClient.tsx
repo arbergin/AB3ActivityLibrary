@@ -1,5 +1,5 @@
 "use client";
-import ViewportActivityPreview, { useActivityViewportHeight, fittedImageClass, fittedPdfClass, fitPdfUrl } from "@/components/ViewportActivityPreview";
+import ViewportActivityPreview, { useActivityViewportHeight, fittedImageClass, fittedPdfClass, fitPdfUrl, previewTransform } from "@/components/ViewportActivityPreview";
 import ShapeStripePattern from "@/components/ShapeStripePattern";
 
 import Link from "next/link";
@@ -878,8 +878,8 @@ export function CreatorStateActivityPreview({ activity, compact = false, fit = f
         </div>
       )}
 
-      <div className={fit ? "flex min-h-0 w-full flex-1 items-center justify-center [container-type:size]" : "contents"}>
-      <div className={compact ? "relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-white" : fit ? "relative shrink-0 overflow-hidden rounded-lg bg-white" : "relative aspect-[3/4] h-[620px] max-h-full max-w-full overflow-hidden rounded-lg bg-white shadow-inner"} style={fit ? { width: "min(100cqw, 75cqh)", height: "auto", aspectRatio: "3 / 4", containerType: "inline-size" } : compact ? { containerType: "inline-size" } : undefined}>
+      <div className={fit ? "flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden [container-type:size]" : "contents"}>
+      <div className={compact ? "relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-white" : fit ? `relative shrink-0 overflow-hidden rounded-lg bg-white ${previewTransform}` : "relative aspect-[3/4] h-[620px] max-h-full max-w-full overflow-hidden rounded-lg bg-white shadow-inner"} style={fit ? { width: "min(100cqw, 75cqh)", height: "auto", aspectRatio: "3 / 4", containerType: "inline-size" } : compact ? { containerType: "inline-size" } : undefined}>
         <div className="absolute inset-0" style={fit ? { transform: fittedTransform, transformOrigin: "top left" } : undefined}>
         <div
           className="absolute inset-0"
@@ -1469,15 +1469,7 @@ export default function ActivityViewClient({
                 </div>
               )}
 
-              {metadataMessage && (
-                <div className={`mt-4 rounded-lg border p-3 text-sm ${
-                  metadataMessage === "Metadata saved."
-                    ? "border-blue-200 bg-blue-50 text-blue-700"
-                    : "border-red-200 bg-red-50 text-red-700"
-                }`}>
-                  {metadataMessage}
-                </div>
-              )}
+
 
             </section>
 
@@ -1503,6 +1495,15 @@ export default function ActivityViewClient({
                     disabled={isSavingMetadata}
                   />
                 )}
+
+                {canManageCurrentActivity && activitySource === "supabase" && (
+                  <div className="-mt-3 flex flex-wrap items-center justify-end gap-2">
+                    <button type="button" onClick={handleSaveMetadata} disabled={isSavingMetadata || !metadataDraft} className="rounded border border-[#0d2140] bg-[#0d2140] px-4 py-1 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60">
+                      {isSavingMetadata ? "Saving..." : "Save"}
+                    </button>
+                  </div>
+                )}
+                {metadataMessage && <div role="status" className={`-mt-3 text-xs ${metadataMessage === "Metadata saved." ? "text-blue-700" : "text-red-700"}`}>{metadataMessage}</div>}
 
                 <div>
                   <div className="font-semibold text-slate-700">
@@ -1544,7 +1545,8 @@ export default function ActivityViewClient({
                 </div>
 
                 {canManageCurrentActivity && activitySource === "supabase" && (
-                  <div className="mt-6 flex justify-end">
+                  <div className="mt-6 flex flex-wrap items-center justify-end gap-2">
+                    {metadataMessage && <span className={`text-xs ${metadataMessage === "Metadata saved." ? "text-blue-700" : "text-red-700"}`}>{metadataMessage}</span>}
                     <button
                       type="button"
                       onClick={handleSaveMetadata}
