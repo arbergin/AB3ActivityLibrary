@@ -2091,6 +2091,11 @@ export default function ActivityCreator({
 
   const [isZoomLocked, setIsZoomLocked] = useState(true);
   const [isFitView, setIsFitView] = useState(false);
+  // Pop-out is a temporary camera, not a change to the saved activity framing.
+  const pageViewportBeforePopOut = useRef<{
+    zoom: number; pan: { x: number; y: number }; isFitView: boolean;
+    canvasWidth: number | null; width: number; height: number;
+  } | null>(null);
   // When Zoom Area is used, expand the underlying canvas to the size that
   // makes the selected region fill the actual visible workspace.
   const [zoomAreaCanvasWidth, setZoomAreaCanvasWidth] = useState<number | null>(null);
@@ -2725,9 +2730,9 @@ export default function ActivityCreator({
       clientActivityId,
       pitch: {
         background: selectedPitchBackground,
-        zoom,
-        offsetX: pan.x,
-        offsetY: pan.y,
+        zoom: pageViewportBeforePopOut.current?.zoom ?? zoom,
+        offsetX: pageViewportBeforePopOut.current?.pan.x ?? pan.x,
+        offsetY: pageViewportBeforePopOut.current?.pan.y ?? pan.y,
         rotationDegrees: pitchRotationDegrees,
         pitchAssetVersion,
         coordinateSystem: pitchCoordinateSystem,
@@ -2738,11 +2743,11 @@ export default function ActivityCreator({
         viewportWidth:
           sourcePlatform === "ios" && sourceViewportWidth
             ? sourceViewportWidth
-            : (pitchRef.current?.getBoundingClientRect().width ?? 1000),
+            : (pageViewportBeforePopOut.current?.width ?? pitchRef.current?.getBoundingClientRect().width ?? 1000),
         viewportHeight:
           sourcePlatform === "ios" && sourceViewportHeight
             ? sourceViewportHeight
-            : (pitchRef.current?.getBoundingClientRect().height ?? 1333.333333),
+            : (pageViewportBeforePopOut.current?.height ?? pitchRef.current?.getBoundingClientRect().height ?? 1333.333333),
       } as {
         background: PitchBackgroundType;
         zoom: number;
@@ -2873,6 +2878,8 @@ export default function ActivityCreator({
       coneDefaultSize,
       playerDisplayMode,
       defaultFrameDurationMs,
+      isPitchPoppedOut,
+      pitchCanvasWidth,
       zoom,
       pan.x,
       pan.y,
@@ -3248,46 +3255,13 @@ export default function ActivityCreator({
     setIsPlayingAnimation((current) => !current);
   }
 
-  function preservePitchViewportAcrossLayoutChange(
-    previousPitchRect: DOMRect | undefined,
-  ) {
-    if (
-      !previousPitchRect ||
-      previousPitchRect.width <= 0 ||
-      previousPitchRect.height <= 0
-    ) {
-      return;
-    }
-
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        const nextPitchRect = pitchRef.current?.getBoundingClientRect();
-
-        if (
-          !nextPitchRect ||
-          nextPitchRect.width <= 0 ||
-          nextPitchRect.height <= 0
-        ) {
-          return;
-        }
-
-        setPan((currentPan) =>
-          clampPanToZoom(
-            {
-              x: currentPan.x * (nextPitchRect.width / previousPitchRect.width),
-              y:
-                currentPan.y *
-                (nextPitchRect.height / previousPitchRect.height),
-            },
-            zoom,
-          ),
-        );
-      });
-    });
-  }
-
   function openPitchPopOut() {
     const previousPitchRect = pitchRef.current?.getBoundingClientRect();
+    pageViewportBeforePopOut.current = {
+      zoom, pan: { ...pan }, isFitView, canvasWidth: zoomAreaCanvasWidth,
+      width: previousPitchRect?.width || 1000,
+      height: previousPitchRect?.height || 1333.333333,
+    };
 
     normalWorkspaceWidth.current = pitchSectionRef.current?.getBoundingClientRect().width || 1000;
     let layout = defaultPopOutLayout();
@@ -3302,8 +3276,7 @@ export default function ActivityCreator({
     setPopOutToolbarTop(0);
     setPopOutDragState(null);
     setIsPitchPoppedOut(true);
-
-    preservePitchViewportAcrossLayoutChange(previousPitchRect);
+    fitPitchToScreen();
   }
 
   function startDraggingPitchPopOut(event: PointerEvent<HTMLDivElement>) {
@@ -3322,7 +3295,7 @@ export default function ActivityCreator({
   }
 
   function returnPitchToPage() {
-    const previousPitchRect = pitchRef.current?.getBoundingClientRect();
+    const original = pageViewportBeforePopOut.current;
     const pitchSection = pitchSectionRef.current;
 
     if (pitchSection) {
@@ -3339,7 +3312,19 @@ export default function ActivityCreator({
     setPopOutToolbarTop(0);
     setIsPitchPoppedOut(false);
 
-    preservePitchViewportAcrossLayoutChange(previousPitchRect);
+    zoomRequestId.current++;
+    setZoomPercentDraft(null);
+    setIsZoomAreaMode(false);
+    setIsPanMode(false);
+    setZoomAreaRect(null);
+    setPanState(null);
+    if (original) {
+      setIsFitView(original.isFitView);
+      setZoomAreaCanvasWidth(original.canvasWidth);
+      setZoom(original.zoom);
+      setPan(original.pan);
+    }
+    pageViewportBeforePopOut.current = null;
 
     // Reset once more after React applies the non-pop-out layout.
     window.requestAnimationFrame(() => {
@@ -4099,7 +4084,7 @@ export default function ActivityCreator({
     // in a separate canvas renderer (which previously differed from the editor).
     const firstFrame = frames[0];
     const pitchElement = pitchRef.current;
-    if (pitchElement && (!firstFrame || firstFrame.id === activeFrameId) && !isPlayingAnimation) {
+    if (!pageViewportBeforePopOut.current && pitchElement && (!firstFrame || firstFrame.id === activeFrameId) && !isPlayingAnimation) {
       const rect = pitchElement.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
         try {
@@ -4132,13 +4117,16 @@ export default function ActivityCreator({
     renderCanvas.height = canvasHeight;
 
     const editorPitchRect = pitchRef.current?.getBoundingClientRect();
-    const editorPitchWidth = editorPitchRect?.width || canvasWidth;
-    const editorPitchHeight = editorPitchRect?.height || canvasHeight;
+    const original = pageViewportBeforePopOut.current;
+    const editorPitchWidth = original?.width || editorPitchRect?.width || canvasWidth;
+    const editorPitchHeight = original?.height || editorPitchRect?.height || canvasHeight;
+    const previewZoom = original?.zoom ?? zoom;
+    const previewPan = original?.pan ?? pan;
 
     // Pan is stored in on-screen CSS pixels. Scale it to the fixed export
     // canvas so the preview uses the same visible pitch framing as the editor.
-    const exportPanX = pan.x * (canvasWidth / editorPitchWidth);
-    const exportPanY = pan.y * (canvasHeight / editorPitchHeight);
+    const exportPanX = previewPan.x * (canvasWidth / editorPitchWidth);
+    const exportPanY = previewPan.y * (canvasHeight / editorPitchHeight);
 
     const previewLines =
       firstFrame?.id === activeFrameId ? lines : (firstFrame?.lines ?? lines);
@@ -4152,7 +4140,7 @@ export default function ActivityCreator({
     context.save();
     context.translate(exportPanX, exportPanY);
     context.rotate((pitchRotationDegrees * Math.PI) / 180);
-    context.scale(zoom, zoom);
+    context.scale(previewZoom, previewZoom);
 
     if (selectedPitchBackground === "greenBlank") {
       const pitchImage = await loadCanvasImage("/activity-assets/green_blank_ios.png");
@@ -4206,8 +4194,8 @@ export default function ActivityCreator({
     // Determine the transformed pitch's lowest visible edge and crop the saved
     // preview there so the empty white area below the pitch is not exported.
     const rotationRadians = (pitchRotationDegrees * Math.PI) / 180;
-    const scaledWidth = canvasWidth * zoom;
-    const scaledHeight = canvasHeight * zoom;
+    const scaledWidth = canvasWidth * previewZoom;
+    const scaledHeight = canvasHeight * previewZoom;
     const transformedCorners = [
       { x: 0, y: 0 },
       { x: scaledWidth, y: 0 },
@@ -4550,7 +4538,7 @@ export default function ActivityCreator({
     setZoomPercentDraft(null);
     setIsPanMode(false);
     setZoomAreaCanvasWidth(null);
-    setIsFitView(false);
+    setIsFitView(isPitchPoppedOut);
     setIsZoomAreaMode(false);
     setZoomAreaRect(null);
     setZoom(1);
@@ -5247,7 +5235,7 @@ export default function ActivityCreator({
           // than enlarging/shrinking the DOM pitch in response to the crop.
           // This leaves the complete background available when panning.
           const requestId = ++zoomRequestId.current;
-          setIsFitView(false);
+          setIsFitView(isPitchPoppedOut);
           setZoomAreaCanvasWidth(null);
           setIsPanMode(false);
           setPanState(null);
@@ -7876,7 +7864,7 @@ export default function ActivityCreator({
         onScroll={isPitchPoppedOut ? updatePopOutToolbar : undefined}
         className={
           isPitchPoppedOut
-            ? "fixed z-[220] min-w-0 overflow-auto rounded-xl border border-slate-300 bg-white p-2 shadow-2xl"
+            ? "fixed z-[220] flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-300 bg-white p-2 shadow-2xl"
             : "overflow-visible rounded-xl bg-white p-1 shadow-sm md:p-2"
         }
         style={
@@ -7894,7 +7882,7 @@ export default function ActivityCreator({
           <div
             data-popout-header="true"
             onPointerDown={startDraggingPitchPopOut}
-            className={`sticky top-0 z-[240] mb-1 flex h-8 cursor-move touch-none items-center justify-between rounded-md border border-slate-300 bg-slate-100 px-2 shadow-sm ${
+            className={`sticky top-0 z-[240] mb-1 flex h-8 shrink-0 cursor-move touch-none items-center justify-between rounded-md border border-slate-300 bg-slate-100 px-2 shadow-sm ${
               popOutDragState ? "select-none bg-slate-200" : ""
             }`}
             title="Drag to move the pop-out window"
@@ -7955,10 +7943,18 @@ export default function ActivityCreator({
           </div>,document.body
         )}
         {traceError && <p role="alert" className="mb-2 text-sm text-red-700">{traceError}</p>}
+        {isPitchPoppedOut && (
+          <div className="mb-1 flex shrink-0 items-center gap-1 overflow-x-auto rounded border border-slate-200 p-1 md:hidden" onWheel={event=>event.stopPropagation()}>
+            {tools.map(tool=>renderToolButton(tool))}{renderExtraTools()}
+            {renderLineOptionsButton("horizontal")}
+            <label className="flex shrink-0 items-center gap-1 px-1 text-xs"><input type="checkbox" checked={isDashed} onChange={event=>setIsDashed(event.target.checked)}/>Dashed</label>
+            <label className="flex shrink-0 items-center gap-1 px-1 text-xs"><input type="checkbox" checked={isArrow} onChange={event=>setIsArrow(event.target.checked)}/>Arrow</label>
+          </div>
+        )}
 
         <div
           ref={pitchControlsBoundaryRef}
-          className="relative mx-auto flex max-w-full justify-center overflow-visible rounded-xl border border-slate-200 bg-slate-100"
+          className={`relative mx-auto flex max-w-full justify-center overflow-visible rounded-xl border border-slate-200 bg-slate-100 ${isPitchPoppedOut ? "min-h-0 w-full flex-1" : ""}`}
           onWheel={handleWheel}
         >
           {(() => {
@@ -8081,7 +8077,7 @@ export default function ActivityCreator({
                 </div>
               </div>
 
-              {isToolbarOnLeft && (
+              {(isToolbarOnLeft || isPitchPoppedOut) && (
                 <div className="pointer-events-auto absolute left-3 top-[212px] hidden md:block">
                   <div className="grid max-h-[calc(100vh-23rem)] grid-cols-2 gap-1.5 overflow-y-auto rounded-xl border border-slate-300 bg-white/95 p-2 shadow-lg backdrop-blur" onWheel={event=>event.stopPropagation()} style={isPitchPoppedOut ? { maxHeight: Math.max(80, popOutSize.height - 280) } : dockedPitchControls.isDocked ? { maxHeight: `max(100px, calc(100dvh - ${dockedPitchControls.top + 228}px))` } : undefined}>
                     <button
@@ -8147,12 +8143,12 @@ export default function ActivityCreator({
           })()}
 
           <div
-            className={`flex w-full justify-center overflow-visible ${isPitchPoppedOut ? "items-start" : "min-h-[420px]"} ${
+            className={`flex w-full justify-center overflow-visible ${isPitchPoppedOut ? "min-h-0 items-center" : "min-h-[420px]"} ${
               isPitchPoppedOut || isToolbarOnLeft
                 ? "pt-[180px] md:pt-0 md:pl-[12rem] md:pr-[6rem]"
                 : "h-[calc(70vh+180px)] pt-[180px] md:h-auto md:pl-[12rem] md:pr-[6rem] md:pt-0"
             }`}
-            style={isPitchPoppedOut ? { minHeight: Math.max(300, popOutSize.height - 62) } : undefined}
+            style={isPitchPoppedOut ? { height: "100%", containerType: "size" } : undefined}
           >
             <div
               ref={pitchRef}
@@ -8175,12 +8171,21 @@ export default function ActivityCreator({
               } ${
                 isZoomAreaMode ? "cursor-crosshair" : (isPanMode || (!isZoomLocked && !panState) ? "cursor-grab" : "")
               } ${panState || lineDragState ? "cursor-grabbing" : ""}`}
-              style={isFitView || zoomAreaCanvasWidth !== null ? {
+              style={isPitchPoppedOut ? {
+                // Container query height is the actual content box after the
+                // header, border, padding and responsive toolbar reservation.
+                width: "min(100%, 75cqh)",
+                height: "auto",
+                maxHeight: "100%",
+                aspectRatio: "3 / 4",
+                flexShrink: 0,
+                transform: "none",
+              } : isFitView || zoomAreaCanvasWidth !== null ? {
                 // Constrain both dimensions, not the pitch's internal zoom.
                 // This shows the full 3:4 canvas inside a typical browser viewport.
-                width: zoomAreaCanvasWidth !== null ? `min(100%, ${zoomAreaCanvasWidth}px)` : isPitchPoppedOut ? `min(100%, ${Math.max(80, popOutSize.height - 62 - (typeof window !== "undefined" && window.innerWidth < 768 ? 180 : 0)) * 0.75}px)` : "min(100%, calc((100vh - 230px) * 0.75))",
+                width: zoomAreaCanvasWidth !== null ? `min(100%, ${zoomAreaCanvasWidth}px)` : "min(100%, calc((100vh - 230px) * 0.75))",
                 height: "auto",
-                maxHeight: zoomAreaCanvasWidth !== null ? "none" : isPitchPoppedOut ? `${Math.max(80, popOutSize.height - 62 - (typeof window !== "undefined" && window.innerWidth < 768 ? 180 : 0))}px` : "calc(100vh - 230px)",
+                maxHeight: zoomAreaCanvasWidth !== null ? "none" : "calc(100vh - 230px)",
                 aspectRatio: "3 / 4",
                 flexShrink: 0,
                 transform: "none",
