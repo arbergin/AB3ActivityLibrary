@@ -1,4 +1,5 @@
 "use client";
+import ViewportActivityPreview, { useActivityViewportHeight, fittedImageClass, fittedPdfClass, fitPdfUrl } from "@/components/ViewportActivityPreview";
 import ShapeStripePattern from "@/components/ShapeStripePattern";
 
 import Link from "next/link";
@@ -192,6 +193,8 @@ function getCreatorStatePitch(activity: Activity) {
   return {
     background:
       background === "pitchWhite" ||
+      background === "pitchGreenTilted" ||
+      background === "pitchWhiteTilted" ||
       background === "greenBlank" ||
       background === "whiteBlank"
         ? background
@@ -385,7 +388,8 @@ function CodedPitchBackground({
 }: {
   background: string;
 }) {
-  const isGreen = background === "pitchGreen" || background === "greenBlank";
+  const isTilted = background === "pitchGreenTilted" || background === "pitchWhiteTilted";
+  const isGreen = background === "pitchGreen" || background === "pitchGreenTilted" || background === "greenBlank";
   const isBlank = background === "greenBlank" || background === "whiteBlank";
   const lineColor = isGreen ? "#ffffff" : "#111827";
 
@@ -438,7 +442,13 @@ function CodedPitchBackground({
           />
         ))}
 
-      {!isBlank && (
+      {!isBlank && isTilted && (
+        <g fill="none" stroke={lineColor} strokeWidth="0.55" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M18 7 L82 7 L94 127.333333 L6 127.333333 Z M12 66.666667 H88 M28 7 L72 7 L73.5 23.5 L26.5 23.5 Z M39 7 L61 7 L61.5 14.333333 L38.5 14.333333 Z M24 108 L76 108 L78 127.333333 L22 127.333333 Z M36 120 L64 120 L64.5 127.333333 L35.5 127.333333 Z M43.5 23.5 C45.8 28.1 54.2 28.1 56.5 23.5 M41.5 108 C44 104 56 104 58.5 108" />
+          <ellipse cx="50" cy="66.666667" rx="9.5" ry="7.2" />
+        </g>
+      )}
+      {!isBlank && !isTilted && (
         <g
           fill="none"
           stroke={lineColor}
@@ -602,7 +612,7 @@ function renderPreviewLine(line: PreviewLine, editorGeometry = false) {
   );
 }
 
-export function CreatorStateActivityPreview({ activity, compact = false }: { activity: Activity; compact?: boolean }) {
+export function CreatorStateActivityPreview({ activity, compact = false, fit = false }: { activity: Activity; compact?: boolean; fit?: boolean }) {
   const frames = useMemo(
     () => getActivityCreatorFrames(activity.creatorState),
     [activity.creatorState]
@@ -671,7 +681,11 @@ export function CreatorStateActivityPreview({ activity, compact = false }: { act
 
   // Canonical editor object sizes are expressed per 1000 pitch-width pixels.
   // Container units keep compact previews proportional at every viewport width.
-  const objectLength = (size: number) => compact ? `${size / 10}cqw` : `${size}px`;
+  const savedPitch = isRecord(creatorStateRecord?.pitch) ? creatorStateRecord.pitch : undefined;
+  const sourceWidth = Math.max(1, getNumberValue(savedPitch?.viewportWidth, 1000));
+  const sourceHeight = Math.max(1, getNumberValue(savedPitch?.viewportHeight, 1333.333333));
+  const fittedTransform = `translate(${pitch.offsetX / sourceWidth * 100}%, ${pitch.offsetY / sourceHeight * 100}%) rotate(${pitch.rotationDegrees}deg) scale(${pitch.zoom})`;
+  const objectLength = (size: number) => (compact || fit) ? `${size / 10}cqw` : `${size}px`;
 
   function renderObject(object: PreviewObject) {
     const left = `${object.x}%`;
@@ -706,7 +720,7 @@ export function CreatorStateActivityPreview({ activity, compact = false }: { act
               height: objectLength(size),
               fontSize: objectLength(Math.max(10, size * 0.42)),
               backgroundColor: object.fillColor || fallbackColor,
-              borderWidth: compact ? "1px" : undefined,
+              borderWidth: (compact || fit) ? "1px" : undefined,
               color: object.textColor || settings.playerTextColor,
               borderRadius: playerShape === "square" ? "8px" : "9999px",
               clipPath:
@@ -747,7 +761,7 @@ export function CreatorStateActivityPreview({ activity, compact = false }: { act
             width: objectLength(size),
             height: objectLength(size),
             backgroundColor: object.fillColor || settings.coneColor,
-            borderWidth: compact ? "1px" : undefined,
+            borderWidth: (compact || fit) ? "1px" : undefined,
             transform: "translate(-50%, -50%)",
           }}
         >
@@ -829,18 +843,19 @@ export function CreatorStateActivityPreview({ activity, compact = false }: { act
   }
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-3">
+    <div className="flex h-full min-h-0 w-full flex-col items-center justify-center gap-2">
       {frames.length > 1 && (
-        <div className="flex w-full max-w-[520px] flex-wrap items-center justify-center gap-2">
+        <div className="flex max-h-[25dvh] w-full max-w-[520px] shrink-0 flex-wrap items-center justify-center gap-2 overflow-y-auto">
           <button
             type="button"
             onClick={() => {
+              if (fit && isPlaying) { setIsPlaying(false); return; }
               setActiveFrameIndex(0);
               setIsPlaying(true);
             }}
             className="rounded-lg bg-[#0d2140] px-3 py-2 text-xs font-semibold text-white hover:bg-[#17345f]"
           >
-            {isPlaying ? "Playing..." : "Play Animation"}
+            {isPlaying ? (fit ? "Pause" : "Playing...") : "Play Animation"}
           </button>
 
           {frames.map((frame, index) => (
@@ -863,11 +878,13 @@ export function CreatorStateActivityPreview({ activity, compact = false }: { act
         </div>
       )}
 
-      <div className={compact ? "relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-white" : "relative aspect-[3/4] h-[620px] max-h-full max-w-full overflow-hidden rounded-lg bg-white shadow-inner"} style={compact ? { containerType: "inline-size" } : undefined}>
+      <div className={fit ? "flex min-h-0 w-full flex-1 items-center justify-center [container-type:size]" : "contents"}>
+      <div className={compact ? "relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-white" : fit ? "relative shrink-0 overflow-hidden rounded-lg bg-white" : "relative aspect-[3/4] h-[620px] max-h-full max-w-full overflow-hidden rounded-lg bg-white shadow-inner"} style={fit ? { width: "min(100cqw, 75cqh)", height: "auto", aspectRatio: "3 / 4", containerType: "inline-size" } : compact ? { containerType: "inline-size" } : undefined}>
+        <div className="absolute inset-0" style={fit ? { transform: fittedTransform, transformOrigin: "top left" } : undefined}>
         <div
           className="absolute inset-0"
           style={{
-            transform: `translate(${pitch.offsetX}px, ${pitch.offsetY}px) rotate(${pitch.rotationDegrees}deg) scale(${pitch.zoom})`,
+            transform: fit ? undefined : `translate(${pitch.offsetX}px, ${pitch.offsetY}px) rotate(${pitch.rotationDegrees}deg) scale(${pitch.zoom})`,
             transformOrigin: "center center",
           }}
         >
@@ -883,6 +900,8 @@ export function CreatorStateActivityPreview({ activity, compact = false }: { act
         </svg>
 
         {objects.map((object) => renderObject(object))}
+        </div>
+      </div>
       </div>
     </div>
   );
@@ -898,6 +917,7 @@ export default function ActivityViewClient({
     "supabase" | "local" | "mock" | undefined
   >(undefined);
   const [hasLoaded, setHasLoaded] = useState(false);
+  const viewport = useActivityViewportHeight(hasLoaded && !!activity);
   const [downloadMessage, setDownloadMessage] = useState("");
   const [actionMessage, setActionMessage] = useState("");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -1282,7 +1302,7 @@ export default function ActivityViewClient({
       <main className="min-h-screen bg-slate-100 text-slate-900">
         <AppHeader />
 
-        <section className="mx-auto max-w-7xl px-4 py-5 sm:px-8">
+        <section className="mx-auto max-w-[1800px] px-3 py-3 sm:px-6">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <h2 className="min-w-0 flex-1 basis-[20rem] break-words text-2xl font-bold">{activity.activityName}</h2>
 
@@ -1311,8 +1331,8 @@ export default function ActivityViewClient({
             </div>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-            <section className="rounded-xl bg-white p-6 shadow-sm">
+          <div ref={viewport.ref} style={{ "--activity-available": `${viewport.height ?? 560}px` } as React.CSSProperties} className="grid items-start gap-3 lg:h-[var(--activity-available)] lg:grid-cols-[1.4fr_1fr] lg:items-stretch">
+            <section className="flex h-[var(--activity-available)] min-h-0 min-w-0 flex-col rounded-xl bg-white p-3 shadow-sm lg:h-full">
               <div className="flex flex-col items-start gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-base font-semibold text-slate-900">
@@ -1371,7 +1391,7 @@ export default function ActivityViewClient({
               </div>
 
               {showDeleteConfirm && (
-                <div className="mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                <div className="mt-2 max-h-[25dvh] shrink-0 overflow-y-auto rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
                   <div className="font-semibold">
                     Delete this activity permanently?
                   </div>
@@ -1399,22 +1419,25 @@ export default function ActivityViewClient({
                 </div>
               )}
 
-              <div className="mt-3 flex min-h-[520px] items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-4 text-center text-slate-500">
+              <div className="mt-2 flex min-h-0 flex-1 flex-col">
+              <ViewportActivityPreview title={activity.activityName}>
                 {activity.previewDataUrl &&
                 activity.fileType === "application/pdf" ? (
                   <iframe
-                    src={activity.previewDataUrl}
+                    src={fitPdfUrl(activity.previewDataUrl)}
                     title={`${activity.activityName} PDF preview`}
-                    className="h-[620px] w-full rounded-lg border border-slate-200"
+                    className={fittedPdfClass}
                   />
+                ) : activity.creatorState && getActivityCreatorFrames(activity.creatorState).length > 1 ? (
+                  <CreatorStateActivityPreview activity={activity} fit />
                 ) : activity.previewDataUrl ? (
                   <img
                     src={activity.previewDataUrl}
                     alt={`${activity.activityName} preview`}
-                    className="max-h-[620px] w-full rounded-lg object-contain"
+                    className={fittedImageClass}
                   />
                 ) : activity.creatorState ? (
-                  <CreatorStateActivityPreview activity={activity} />
+                  <CreatorStateActivityPreview activity={activity} fit />
                 ) : (
                   <div>
                     <div className="font-semibold">
@@ -1431,6 +1454,7 @@ export default function ActivityViewClient({
                     )}
                   </div>
                 )}
+              </ViewportActivityPreview>
               </div>
 
               {downloadMessage && (
@@ -1457,7 +1481,7 @@ export default function ActivityViewClient({
 
             </section>
 
-            <section className="rounded-xl bg-white p-6 shadow-sm">
+            <section className="min-h-0 min-w-0 rounded-xl bg-white p-3 shadow-sm lg:h-full lg:overflow-y-auto">
               <h3 className="text-base font-semibold text-slate-900">Activity Metadata</h3>
 
               <div className="mt-3 grid gap-5 text-sm">
