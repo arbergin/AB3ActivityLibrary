@@ -34,5 +34,6 @@ export async function POST(req:NextRequest){try{
  }
  const {data,error}=await supabaseAdmin.rpc('ab3_manage_activity_share',{p_user:caller.id,p_activity:b.activityId,p_action:b.action,p_token:randomBytes(32).toString('hex')});
  if(error){if(error.message.includes('Sharing is not permitted'))return jsonExportError('This activity cannot be shared publicly.',403);throw error;}
+ if(b.action==='revoke' && data) { try { const {error:trackingError}=await supabaseAdmin.rpc("ab3_touch_last_activity",{p_user:caller.id,p_area:"Activity Sharing",p_at:new Date().toISOString(),p_throttle:false}); if(trackingError) console.warn("Share activity tracking unavailable",trackingError.code); } catch { /* Revocation already succeeded. */ } }
  return jsonExportResponse({link:data});
 }catch(e){console.error('Share management failed',e);return jsonExportError('Unable to update share link.',500);}}

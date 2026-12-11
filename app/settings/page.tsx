@@ -64,6 +64,8 @@ export default function SettingsPage() {
   const [isLoadingUsers, setIsLoadingUsers] = useState(false);
   const [lastLogins, setLastLogins] = useState<Record<string, string | null>>({});
   const [lastLoginUnavailable, setLastLoginUnavailable] = useState(false);
+  const [lastActivities,setLastActivities]=useState<Record<string,{at:string;area:string}|null>>({});
+  const [lastActivityUnavailable,setLastActivityUnavailable]=useState(false);
   const [newUserName, setNewUserName] = useState("");
   const [newUserEmail, setNewUserEmail] = useState("");
   const [newUserPassword, setNewUserPassword] = useState("");
@@ -158,11 +160,15 @@ export default function SettingsPage() {
           cache: "no-store",
         });
         if (!response.ok) throw new Error("Unable to retrieve last logins");
-        const result = await response.json() as { lastLogins: Record<string, string | null> };
+        const result = await response.json() as { lastLogins: Record<string, string | null>; lastActivities:Record<string,{at:string;area:string}|null>;lastActivityUnavailable:boolean };
         setLastLogins(result.lastLogins);
+        setLastActivities(result.lastActivities ?? {});
+        setLastActivityUnavailable(result.lastActivityUnavailable ?? true);
         setLastLoginUnavailable(false);
       } catch {
         setLastLogins({});
+        setLastActivities({});
+        setLastActivityUnavailable(true);
         setLastLoginUnavailable(true);
       }
     } catch (error) {
@@ -832,7 +838,8 @@ export default function SettingsPage() {
   const selectedUser=userProfiles.find(u=>u.id===selectedUserId);
   function clubLabel(u:UserProfile){return u.club_id ? clubs.find(c=>c.id===u.club_id)?.name || "Unknown club" : "No Club";}
   function loginLabel(id:string){return lastLoginUnavailable || !Object.prototype.hasOwnProperty.call(lastLogins,id) ? "Unavailable" : lastLogins[id]===null ? "Never logged in" : new Date(lastLogins[id]!).toLocaleString(undefined,{year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
-  const visibleUsers=useMemo(()=>userProfiles.filter(u=>(userRoleFilter==="all" || u.role===userRoleFilter) && `${u.name} ${u.email} ${clubLabel(u)}`.toLowerCase().includes(userQuery.trim().toLowerCase())).sort((a,b)=>userSort==="login" ? (Date.parse(lastLogins[b.id] || "") || 0)-(Date.parse(lastLogins[a.id] || "") || 0) : userSort==="email" ? a.email.localeCompare(b.email) : (a.name || "").localeCompare(b.name || "") || a.email.localeCompare(b.email)),[userProfiles,userRoleFilter,userQuery,userSort,clubs,lastLogins]);
+  function activityLabel(id:string){const entry=lastActivities[id];return lastActivityUnavailable ? "Unavailable" : entry ? new Date(entry.at).toLocaleString(undefined,{year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}) : "No activity yet";}
+  const visibleUsers=useMemo(()=>userProfiles.filter(u=>(userRoleFilter==="all" || u.role===userRoleFilter) && `${u.name} ${u.email} ${clubLabel(u)}`.toLowerCase().includes(userQuery.trim().toLowerCase())).sort((a,b)=>userSort==="activity" ? (Date.parse(lastActivities[b.id]?.at || "") || 0)-(Date.parse(lastActivities[a.id]?.at || "") || 0) : userSort==="email" ? a.email.localeCompare(b.email) : (a.name || "").localeCompare(b.name || "") || a.email.localeCompare(b.email)),[userProfiles,userRoleFilter,userQuery,userSort,clubs,lastActivities]);
   const draftDirty=Boolean(selectedUser && userDraft && (userDraft.name.trim()!==(selectedUser.name || "") || userDraft.role!==selectedUser.role || userDraft.club!==(selectedUser.club_id || "") || userDraft.search!==(selectedUser.can_search_without_activity_details===true) || (jsonPermissionsLoaded && userDraft.role!=="admin" && userDraft.json!==jsonExportUsers.includes(selectedUser.id)) || (sharePermissionsLoaded && userDraft.share!==!shareDeniedUsers.includes(selectedUser.id))));
   const profileBusy=isSavingProfile || isResettingPassword || isDeletingUser;
   useEffect(()=>{const dialog=profileDialog.current;if(selectedUserId && dialog && !dialog.open)dialog.showModal();else if(!selectedUserId && dialog?.open)dialog.close();},[selectedUserId]);
@@ -1108,12 +1115,12 @@ export default function SettingsPage() {
                   <div className="mt-5 flex flex-wrap items-end gap-3">
                     <label className="grid flex-1 gap-1 text-sm font-medium">Search users<input value={userQuery} onChange={e=>setUserQuery(e.target.value)} placeholder="Name, email or club" className="min-w-0 rounded-lg border border-slate-300 px-3 py-2" /></label>
                     <label className="grid gap-1 text-sm font-medium">Role<select value={userRoleFilter} onChange={e=>setUserRoleFilter(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2"><option value="all">All roles</option><option value="admin">Admin</option><option value="user">User</option></select></label>
-                    <label className="grid gap-1 text-sm font-medium">Sort<select value={userSort} onChange={e=>setUserSort(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2"><option value="name">Name</option><option value="email">Email</option><option value="login">Last login (newest)</option></select></label>
+                    <label className="grid gap-1 text-sm font-medium">Sort<select value={userSort} onChange={e=>setUserSort(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2"><option value="name">Name</option><option value="email">Email</option><option value="activity">Last activity (newest)</option></select></label>
                   </div>
                   <p className="mt-3 text-xs text-slate-500">{visibleUsers.length} of {userProfiles.length} users · Click a row to manage the profile.</p>
                   <div className="mt-2 max-h-[65vh] overflow-auto rounded-lg border border-slate-200">
                     <div className="sticky top-0 z-10 hidden grid-cols-[minmax(0,1.2fr)_minmax(0,1.7fr)_70px_minmax(0,1fr)_90px_minmax(0,1fr)_16px] gap-3 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 lg:grid">
-                      <div>Name</div><div>Email</div><div>Role</div><div>Club</div><div>Password</div><div>Last Login</div><div />
+                      <div>Name</div><div>Email</div><div>Role</div><div>Club</div><div>Password</div><div>Last Activity</div><div />
                     </div>
                     {isLoadingUsers ? <p className="p-4 text-sm text-slate-500">Loading users...</p> : visibleUsers.length===0 ? <p className="p-4 text-sm text-slate-500">No users found.</p> : visibleUsers.map(user => (
                       <button key={user.id} type="button" onClick={()=>openUserProfile(user)} className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-t border-slate-200 px-3 py-3 text-left text-sm hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.7fr)_70px_minmax(0,1fr)_90px_minmax(0,1fr)_16px]" aria-label={`Manage ${user.name || user.email}`}>
@@ -1122,7 +1129,7 @@ export default function SettingsPage() {
                         <span className="col-start-2 row-start-1 lg:col-auto lg:row-auto"><RoleBadge role={user.role}/></span>
                         <span className="min-w-0 break-words text-xs">{clubLabel(user)}</span>
                         <span className={`text-xs font-semibold ${user.must_change_password ? "text-red-700" : "text-emerald-700"}`}>{user.must_change_password ? "Required" : "Complete"}</span>
-                        <span className="min-w-0 break-words text-xs text-slate-600">{loginLabel(user.id)}</span>
+                        <span className="min-w-0 break-words text-xs text-slate-600">{activityLabel(user.id)}</span>
                         <span className="justify-self-end text-lg text-slate-500" aria-hidden="true">›</span>
                       </button>
                     ))}
@@ -1499,7 +1506,7 @@ export default function SettingsPage() {
           {selectedUser && userDraft && <div className="flex max-h-[92dvh] flex-col">
             <header className="flex shrink-0 items-center justify-between gap-3 bg-[#0d2140] px-5 py-3 text-white"><h2 id="user-profile-title" className="font-bold">User Profile</h2><button type="button" onClick={closeUserProfile} disabled={profileBusy} aria-label="Close user profile" className="rounded px-2 text-xl disabled:opacity-50">×</button></header>
             <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5">
-              <div><h3 className="break-words text-lg font-bold">{selectedUser.name || selectedUser.email}</h3><p className="break-all text-sm text-slate-600">{selectedUser.email}</p><p className="mt-1 text-xs text-slate-500">Last login: {loginLabel(selectedUser.id)}{selectedUser.id===currentUserId ? " · Current user" : ""}</p></div>
+              <div><h3 className="break-words text-lg font-bold">{selectedUser.name || selectedUser.email}</h3><p className="break-all text-sm text-slate-600">{selectedUser.email}</p><p className="mt-1 text-xs text-slate-500">Last activity: {activityLabel(selectedUser.id)}{!lastActivityUnavailable && lastActivities[selectedUser.id] && ` · ${lastActivities[selectedUser.id]?.area}`}</p><p className="mt-1 text-xs text-slate-500">Last login: {loginLabel(selectedUser.id)}{selectedUser.id===currentUserId ? " · Current user" : ""}</p></div>
               {userManagementMessage && <p role="status" className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800">{userManagementMessage}</p>}
               <fieldset disabled={profileBusy || Boolean(resetPasswordUserId || deleteUserId)} className="space-y-4 disabled:opacity-70">
                 <section className="space-y-3 border-t pt-3"><h4 className="font-bold text-[#0d2140]">Account Information</h4>

@@ -24,6 +24,7 @@ type IOSSyncActivityRequestBody = {
 
 type RequestingUserResult = {
   user: {
+    id?: string;
     email?: string | null;
     user_metadata?: Record<string, unknown>;
   } | null;
@@ -495,6 +496,9 @@ export async function POST(request: NextRequest) {
           );
         }
 
+        if (!isDevSyncBypassEnabled() && userCheck.user.id) {
+          try { const {error} = await supabaseAdmin.rpc("ab3_touch_last_activity", {p_user:userCheck.user.id,p_area:"iOS Activity Planner",p_at:new Date().toISOString(),p_throttle:false}); if(error) console.warn("iOS last activity tracking unavailable",error.code); } catch { /* Sync already succeeded. */ }
+        }
         return NextResponse.json({
           ok: true,
           action: "updated",
@@ -624,6 +628,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (!isDevSyncBypassEnabled() && userCheck.user.id) {
+      try { const {error} = await supabaseAdmin.rpc("ab3_touch_last_activity", {p_user:userCheck.user.id,p_area:"iOS Activity Planner",p_at:new Date().toISOString(),p_throttle:false}); if(error) console.warn("iOS last activity tracking unavailable",error.code); } catch { /* Sync already succeeded. */ }
+    }
     return NextResponse.json({
       ok: true,
       action: "created",

@@ -27,7 +27,24 @@ export async function GET(request: NextRequest) {
       }
       if (data.users.length < perPage) break;
     }
-    return reply({ lastLogins });
+    const lastActivities: Record<string, {at:string;area:string} | null> = {};
+    let lastActivityUnavailable = false;
+    try {
+      for (const [id, at] of Object.entries(lastLogins)) lastActivities[id] = at ? {at,area:"Login"} : null;
+      for (let offset=0;;offset+=500) {
+        const {data,error}=await supabaseAdmin.from("user_last_activity").select("user_id,last_activity_at,last_activity_area").order("user_id").range(offset,offset+499);
+        if (error) throw error;
+        for (const row of data ?? []) {
+          const previous=lastActivities[row.user_id];
+          if (!previous || Date.parse(row.last_activity_at)>=Date.parse(previous.at)) lastActivities[row.user_id]={at:row.last_activity_at,area:row.last_activity_area};
+        }
+        if (!data || data.length<500) break;
+      }
+    } catch (error) {
+      console.warn("Last activity unavailable; check migration 20.",error);
+      lastActivityUnavailable=true;
+    }
+    return reply({ lastLogins,lastActivities,lastActivityUnavailable });
   } catch (error) {
     console.error("Unable to retrieve last login information.", error);
     return reply({ error: "Unable to retrieve last login information." }, 500);
