@@ -4,6 +4,7 @@ import ShapeStripePattern from "@/components/ShapeStripePattern";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import ActivityShareButton from "@/components/ActivityShareButton";
 import ActivityDownloadButton from "@/components/ActivityDownloadButton";
 import AddToSessionButton from "@/components/AddToSessionButton";
 import AppHeader from "@/components/AppHeader";
@@ -1344,6 +1345,7 @@ export default function ActivityViewClient({
                     activity={activity}
                     onMessage={setDownloadMessage}
                   />
+                  {activitySource === "supabase" && !activity.hidden && !activity.isCurriculumActivity && <ActivityShareButton activityId={activity.id}/>}
                   {activitySource === "supabase" && (
                     <AddToSessionButton activityId={activity.id} onMessage={setActionMessage} />
                   )}

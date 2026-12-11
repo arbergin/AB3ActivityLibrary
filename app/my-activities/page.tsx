@@ -1,4 +1,5 @@
 import AppHeader from "@/components/AppHeader";
+import SharedActivitiesManager from "@/components/SharedActivitiesManager";
 import MyActivitiesClient from "@/components/MyActivitiesClient";
 import ProtectedPage from "@/components/ProtectedPage";
 
@@ -17,6 +18,7 @@ export default function MyActivitiesPage() {
           }}
         >
           <section className="mx-auto w-full min-w-0 max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+            <SharedActivitiesManager />
             <MyActivitiesClient />
           </section>
         </div>

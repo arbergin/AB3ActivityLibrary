@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import UserAnalytics from "@/components/UserAnalytics";
+import { getShareDenials, setSharePermission } from "@/lib/activitySharing";
 import { listActivityJsonExportPermissions, setActivityJsonExportPermission } from "@/lib/activityJsonExport";
 import { useEffect, useMemo, useState } from "react";
 import AppHeader from "@/components/AppHeader";
@@ -56,6 +57,9 @@ export default function SettingsPage() {
   );
 
   const [userProfiles, setUserProfiles] = useState<UserProfile[]>([]);
+  const [shareDeniedUsers, setShareDeniedUsers] = useState<string[]>([]);
+  const [sharePermissionsLoaded, setSharePermissionsLoaded] = useState(false);
+  const [updatingSharePermission, setUpdatingSharePermission] = useState<string|null>(null);
   const [jsonExportUsers, setJsonExportUsers] = useState<string[]>([]);
   const [jsonPermissionsLoaded, setJsonPermissionsLoaded] = useState(false);
   const [updatingJsonPermission, setUpdatingJsonPermission] = useState<string | null>(null);
@@ -142,6 +146,7 @@ export default function SettingsPage() {
   async function loadUserProfiles() {
     setIsLoadingUsers(true);
     setJsonPermissionsLoaded(false);
+    setSharePermissionsLoaded(false);
     setUserManagementMessage("");
 
     try {
@@ -155,6 +160,10 @@ export default function SettingsPage() {
         setUserManagementMessage("JSON export permissions unavailable. Confirm SQL migration 16 is installed, then reload users.");
       }
 
+      try {
+        setShareDeniedUsers((await getShareDenials()).denied);
+        setSharePermissionsLoaded(true);
+      } catch { setShareDeniedUsers([]); setUserManagementMessage("Sharing permissions unavailable. Confirm SQL migration 18 is installed."); }
       const nextEditingNames: Record<string, string> = {};
       profiles.forEach((userProfile) => {
         nextEditingNames[userProfile.id] = userProfile.name || "";
@@ -750,6 +759,14 @@ export default function SettingsPage() {
     } finally {
       setIsUpdatingRoleUserId(undefined);
     }
+  }
+
+  async function handleSharePermissionChange(userId:string, allowed:boolean) {
+    if(!allowed && !window.confirm("Disable activity sharing and revoke this user's active links?"))return;
+    setUpdatingSharePermission(userId);
+    try { await setSharePermission(userId,allowed); setShareDeniedUsers(current=>allowed?current.filter(id=>id!==userId):[...new Set([...current,userId])]); setUserManagementMessage(allowed?"Activity sharing enabled.":"Activity sharing disabled; active links revoked."); }
+    catch(error){setUserManagementMessage(error instanceof Error?error.message:"Unable to update sharing permission.");}
+    finally{setUpdatingSharePermission(null);}
   }
 
   async function handleJsonExportPermissionChange(userId: string, allowed: boolean) {
@@ -1377,6 +1394,10 @@ export default function SettingsPage() {
                                   onChange={(event) => void handleJsonExportPermissionChange(userProfile.id, event.target.checked)}
                                 />
                                 <span>Can Export Activities as JSON{userProfile.role === "admin" ? " (Admin)" : ""}</span>
+                              </label>
+                              <label className="mt-2 flex items-start gap-2 text-xs text-slate-700">
+                                <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0" checked={sharePermissionsLoaded && !shareDeniedUsers.includes(userProfile.id)} disabled={!sharePermissionsLoaded || updatingSharePermission !== null} onChange={event=>void handleSharePermissionChange(userProfile.id,event.target.checked)}/>
+                                <span>Can Share Activities Publicly</span>
                               </label>
                             </div>
 
