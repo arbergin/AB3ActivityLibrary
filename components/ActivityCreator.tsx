@@ -201,6 +201,7 @@ const objectToolTypes: ToolType[] = [
 const drawToolTypes: ToolType[] = ["line", "freehand", "dribble", "eraser"];
 
 const USER_CREATOR_SETTINGS_KEY = "ab3-activity-creator-user-settings";
+const PITCH_POPOUT_LAYOUT_KEY = "ab3-activity-creator-popout-layout-v1";
 const LINE_OPTIONS_SIZE_KEY = "ab3-activity-creator-line-options-size-v3";
 const DEFAULT_FRAME_DURATION_MS = 1500;
 
@@ -1941,7 +1942,73 @@ export default function ActivityCreator({
   const [isToolbarOnLeft, setIsToolbarOnLeft] = useState(false);
   const [isControlBarPinned, setIsControlBarPinned] = useState(false);
   const [isPitchPoppedOut, setIsPitchPoppedOut] = useState(false);
-  const [popOutPosition, setPopOutPosition] = useState({ left: 24, top: 24 });
+  const [popOutPosition, setPopOutPosition] = useState({ left: 24, top: 8 });
+  const [popOutSize, setPopOutSize] = useState({ width: 1000, height: 700 });
+  const [popOutToolbarTop, setPopOutToolbarTop] = useState(0);
+  const [popOutResizeState, setPopOutResizeState] = useState<LineOptionsResizeState | null>(null);
+  const normalWorkspaceWidth = useRef(1000);
+  const popOutLayoutRef = useRef({ left: 24, top: 8, width: 1000, height: 700 });
+
+  function constrainPopOutLayout(layout: {left:number; top:number; width:number; height:number}) {
+    const maxWidth = Math.max(1, window.innerWidth - 16);
+    const maxHeight = Math.max(1, window.innerHeight - 16);
+    const width = clamp(layout.width, Math.min(720, maxWidth), maxWidth);
+    const height = clamp(layout.height, Math.min(320, maxHeight), maxHeight);
+    return { width, height, left: clamp(layout.left, 8, Math.max(8, window.innerWidth-width-8)),
+      top: clamp(layout.top, 8, Math.max(8, window.innerHeight-height-8)) };
+  }
+
+  function applyPopOutLayout(layout: {left:number; top:number; width:number; height:number}, persist = true) {
+    const next = constrainPopOutLayout(layout);
+    popOutLayoutRef.current = next;
+    setPopOutPosition({left:next.left, top:next.top});
+    setPopOutSize({width:next.width, height:next.height});
+    if (persist) {
+      try { window.localStorage.setItem(PITCH_POPOUT_LAYOUT_KEY, JSON.stringify(next)); } catch { /* Layout remains available for this visit. */ }
+    }
+  }
+
+  function defaultPopOutLayout() {
+    const width = Math.min(normalWorkspaceWidth.current, window.innerWidth - 16);
+    return {width, height:window.innerHeight-16, left:(window.innerWidth-width)/2, top:8};
+  }
+
+  function updatePopOutToolbar() {
+    const section = pitchSectionRef.current;
+    const boundary = pitchControlsBoundaryRef.current;
+    if (!section || !boundary) return;
+    const header = section.querySelector('[data-popout-header]');
+    const top = header?.getBoundingClientRect().bottom ?? section.getBoundingClientRect().top;
+    setPopOutToolbarTop(Math.max(0, top + 4 - boundary.getBoundingClientRect().top));
+  }
+
+  useEffect(() => {
+    if (!isPitchPoppedOut) return;
+    const onResize = () => applyPopOutLayout(popOutLayoutRef.current, false);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [isPitchPoppedOut]);
+
+  useEffect(() => {
+    if (!isPitchPoppedOut) return;
+    updatePopOutToolbar();
+  }, [isPitchPoppedOut, popOutSize, popOutPosition]);
+
+  useEffect(() => {
+    if (!popOutResizeState) return;
+    const start = popOutResizeState;
+    const move = (event: globalThis.PointerEvent) => {
+      const current = popOutLayoutRef.current;
+      const width = start.startWidth + event.clientX-start.startClientX;
+      const height = start.startHeight + event.clientY-start.startClientY;
+      applyPopOutLayout({...current,width,height}, false);
+    };
+    const end = () => { applyPopOutLayout(popOutLayoutRef.current); setPopOutResizeState(null); };
+    window.addEventListener('pointermove',move);
+    window.addEventListener('pointerup',end);
+    window.addEventListener('pointercancel',end);
+    return () => { window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',end); window.removeEventListener('pointercancel',end); };
+  }, [popOutResizeState]);
   const [popOutDragState, setPopOutDragState] =
     useState<PopOutDragState | null>(null);
   const [selectedObjectId, setSelectedObjectId] = useState<string | null>(null);
@@ -2150,30 +2217,14 @@ export default function ActivityCreator({
         return;
       }
 
-      const rect = pitchSection.getBoundingClientRect();
-      const maximumLeft = Math.max(
-        0,
-        window.innerWidth - Math.min(rect.width, window.innerWidth),
-      );
-      const maximumTop = Math.max(0, window.innerHeight - 56);
-
-      setPopOutPosition({
-        left: clamp(
-          activeDragState.startLeft +
-            (event.clientX - activeDragState.startClientX),
-          0,
-          maximumLeft,
-        ),
-        top: clamp(
-          activeDragState.startTop +
-            (event.clientY - activeDragState.startClientY),
-          0,
-          maximumTop,
-        ),
-      });
+      applyPopOutLayout({ ...popOutLayoutRef.current,
+        left: activeDragState.startLeft + event.clientX - activeDragState.startClientX,
+        top: activeDragState.startTop + event.clientY - activeDragState.startClientY,
+      }, false);
     }
 
     function handlePopOutPointerUp() {
+      applyPopOutLayout(popOutLayoutRef.current);
       setPopOutDragState(null);
     }
 
@@ -2187,6 +2238,30 @@ export default function ActivityCreator({
       window.removeEventListener("pointercancel", handlePopOutPointerUp);
     };
   }, [popOutDragState]);
+
+  const previousPopOutPitchRect = useRef<DOMRect | null>(null);
+  useEffect(() => {
+    if (!isPitchPoppedOut) { previousPopOutPitchRect.current = null; return; }
+    const pitch = pitchRef.current;
+    if (!pitch) return;
+    previousPopOutPitchRect.current = pitch.getBoundingClientRect();
+    let previousSize = { ...popOutLayoutRef.current };
+    const observer = new ResizeObserver(() => {
+      const before = previousPopOutPitchRect.current;
+      const after = pitch.getBoundingClientRect();
+      previousPopOutPitchRect.current = after;
+      const currentSize = popOutLayoutRef.current;
+      const layoutResized = previousSize.width !== currentSize.width || previousSize.height !== currentSize.height;
+      previousSize = { ...currentSize };
+      if (!layoutResized) return;
+      if (!before || before.width <= 0 || before.height <= 0 || after.width <= 0 || after.height <= 0) return;
+      if (Math.abs(before.width-after.width)<0.5 && Math.abs(before.height-after.height)<0.5) return;
+      setPan(current=>({x:current.x*after.width/before.width,y:current.y*after.height/before.height}));
+    });
+    observer.observe(pitch);
+    if (pitchSectionRef.current) observer.observe(pitchSectionRef.current);
+    return ()=>observer.disconnect();
+  }, [isPitchPoppedOut]);
 
   useEffect(() => {
     const pitch = pitchRef.current;
@@ -3197,7 +3272,17 @@ export default function ActivityCreator({
   function openPitchPopOut() {
     const previousPitchRect = pitchRef.current?.getBoundingClientRect();
 
-    setPopOutPosition({ left: 24, top: 24 });
+    normalWorkspaceWidth.current = pitchSectionRef.current?.getBoundingClientRect().width || 1000;
+    let layout = defaultPopOutLayout();
+    try {
+      const raw = window.localStorage.getItem(PITCH_POPOUT_LAYOUT_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if ([saved.left, saved.top, saved.width, saved.height].every(v => typeof v === 'number' && Number.isFinite(v)) && saved.width > 0 && saved.height > 0) layout = saved;
+      }
+    } catch { /* Use default layout. */ }
+    applyPopOutLayout(layout, false);
+    setPopOutToolbarTop(0);
     setPopOutDragState(null);
     setIsPitchPoppedOut(true);
 
@@ -3233,7 +3318,8 @@ export default function ActivityCreator({
     }
 
     setPopOutDragState(null);
-    setPopOutPosition({ left: 24, top: 24 });
+    setPopOutResizeState(null);
+    setPopOutToolbarTop(0);
     setIsPitchPoppedOut(false);
 
     preservePitchViewportAcrossLayoutChange(previousPitchRect);
@@ -7729,9 +7815,10 @@ export default function ActivityCreator({
 
       <section
         ref={pitchSectionRef}
+        onScroll={isPitchPoppedOut ? updatePopOutToolbar : undefined}
         className={
           isPitchPoppedOut
-            ? "fixed z-[220] h-[calc(100vh-3rem)] w-[calc(100vw-3rem)] min-h-[520px] min-w-0 lg:min-w-[720px] resize overflow-auto rounded-2xl border border-slate-300 bg-white p-2 shadow-2xl"
+            ? "fixed z-[220] min-w-0 overflow-auto rounded-xl border border-slate-300 bg-white p-2 shadow-2xl"
             : "overflow-visible rounded-xl bg-white p-1 shadow-sm md:p-2"
         }
         style={
@@ -7739,14 +7826,17 @@ export default function ActivityCreator({
             ? {
                 left: `${popOutPosition.left}px`,
                 top: `${popOutPosition.top}px`,
+                width: popOutSize.width,
+                height: popOutSize.height,
               }
             : undefined
         }
       >
         {isPitchPoppedOut && (
           <div
+            data-popout-header="true"
             onPointerDown={startDraggingPitchPopOut}
-            className={`sticky top-0 z-[240] mb-2 flex cursor-move touch-none items-center justify-between rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 shadow-sm ${
+            className={`sticky top-0 z-[240] mb-1 flex h-8 cursor-move touch-none items-center justify-between rounded-md border border-slate-300 bg-slate-100 px-2 shadow-sm ${
               popOutDragState ? "select-none bg-slate-200" : ""
             }`}
             title="Drag to move the pop-out window"
@@ -7754,19 +7844,23 @@ export default function ActivityCreator({
             <div className="flex items-center gap-2 text-sm font-bold text-slate-700">
               <span aria-hidden="true">⋮⋮</span>
               <span>Activity Pitch</span>
-              <span className="text-xs font-medium text-slate-500">
-                Drag this bar to move
-              </span>
+
             </div>
 
+            <div className="flex items-center gap-2">
+            <button type="button" title="Reset pop-out layout" aria-label="Reset pop-out layout"
+              onPointerDown={event=>event.stopPropagation()}
+              onClick={()=>applyPopOutLayout(defaultPopOutLayout())}
+              className="rounded px-2 py-0.5 text-base text-slate-700 hover:bg-slate-200">↺</button>
             <button
               type="button"
               onPointerDown={(event) => event.stopPropagation()}
               onClick={returnPitchToPage}
-              className="rounded-lg border border-sky-600 bg-sky-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-sky-700"
+              className="rounded border border-sky-600 bg-sky-600 px-3 py-0.5 text-xs font-bold text-white transition hover:bg-sky-700"
             >
               Return
             </button>
+            </div>
           </div>
         )}
 
@@ -7802,9 +7896,7 @@ export default function ActivityCreator({
 
         <div
           ref={pitchControlsBoundaryRef}
-          className={`relative mx-auto flex max-w-full justify-center rounded-xl border border-slate-200 bg-slate-100 ${
-            isPitchPoppedOut ? "overflow-hidden" : "overflow-visible"
-          }`}
+          className="relative mx-auto flex max-w-full justify-center overflow-visible rounded-xl border border-slate-200 bg-slate-100"
           onWheel={handleWheel}
         >
           {(() => {
@@ -7813,7 +7905,7 @@ export default function ActivityCreator({
               <div data-ab3-pitch-toolbar="shift-sticky-v3" className="pointer-events-none z-[100]" style={docked ? {
                 position: "fixed", left: dockedPitchControls.left, width: dockedPitchControls.width,
                 top: dockedPitchControls.top, height: 0,
-              } : { position: "absolute", left: 0, right: 0, top: 0, height: 0 }}>
+              } : { position: "absolute", left: 0, right: 0, top: isPitchPoppedOut ? popOutToolbarTop : 0, height: 0 }}>
             <div className="relative h-0 w-full">
               <div className="pointer-events-auto absolute left-2 top-2 flex w-40 flex-col gap-1 md:left-3 md:top-3 md:gap-2">
                 <button
@@ -7929,7 +8021,7 @@ export default function ActivityCreator({
 
               {isToolbarOnLeft && (
                 <div className="pointer-events-auto absolute left-3 top-[212px] hidden md:block">
-                  <div className="grid max-h-[calc(100vh-23rem)] grid-cols-2 gap-1.5 overflow-y-auto rounded-xl border border-slate-300 bg-white/95 p-2 shadow-lg backdrop-blur" style={dockedPitchControls.isDocked ? { maxHeight: `max(100px, calc(100dvh - ${dockedPitchControls.top + 228}px))` } : undefined}>
+                  <div className="grid max-h-[calc(100vh-23rem)] grid-cols-2 gap-1.5 overflow-y-auto rounded-xl border border-slate-300 bg-white/95 p-2 shadow-lg backdrop-blur" onWheel={event=>event.stopPropagation()} style={isPitchPoppedOut ? { maxHeight: Math.max(80, popOutSize.height - 280) } : dockedPitchControls.isDocked ? { maxHeight: `max(100px, calc(100dvh - ${dockedPitchControls.top + 228}px))` } : undefined}>
                     <button
                       type="button"
                       onClick={() => setShowToolbarSettings((current) => !current)}
@@ -7977,15 +8069,14 @@ export default function ActivityCreator({
                   <span className="hidden sm:inline">Clear</span>
                 </button>
 
-                <button
+                {!isPitchPoppedOut && <button
                   type="button"
                   onClick={openPitchPopOut}
-                  disabled={isPitchPoppedOut}
                   className="flex h-9 items-center justify-center rounded-lg border border-sky-300 bg-white px-3 text-xs font-bold text-sky-700 shadow-sm hover:bg-sky-50 disabled:cursor-not-allowed disabled:opacity-40 md:h-10"
                   title="Pop out pitch and toolbar"
                 >
                   Pop Out
-                </button>
+                </button>}
               </div>
             </div>
           </div>
@@ -7994,13 +8085,12 @@ export default function ActivityCreator({
           })()}
 
           <div
-            className={`flex min-h-[420px] w-full justify-center overflow-visible ${
-              isPitchPoppedOut ? "min-h-[calc(100vh-9rem)]" : ""
-            } ${
-              isToolbarOnLeft
+            className={`flex w-full justify-center overflow-visible ${isPitchPoppedOut ? "items-start" : "min-h-[420px]"} ${
+              isPitchPoppedOut || isToolbarOnLeft
                 ? "pt-[180px] md:pt-0 md:pl-[12rem] md:pr-[6rem]"
                 : "h-[calc(70vh+180px)] pt-[180px] md:h-auto md:pl-[12rem] md:pr-[6rem] md:pt-0"
             }`}
+            style={isPitchPoppedOut ? { minHeight: Math.max(300, popOutSize.height - 62) } : undefined}
           >
             <div
               ref={pitchRef}
@@ -8017,7 +8107,7 @@ export default function ActivityCreator({
                 setPanState(null);
               }}
               className={`relative aspect-[3/4] max-w-full touch-none overflow-hidden rounded-xl bg-white shadow-inner ${
-                isToolbarOnLeft
+                isPitchPoppedOut || isToolbarOnLeft
                   ? "h-auto w-full"
                   : "h-full max-h-full w-auto md:h-auto md:w-full"
               } ${
@@ -8026,9 +8116,9 @@ export default function ActivityCreator({
               style={isFitView || zoomAreaCanvasWidth !== null ? {
                 // Constrain both dimensions, not the pitch's internal zoom.
                 // This shows the full 3:4 canvas inside a typical browser viewport.
-                width: zoomAreaCanvasWidth !== null ? `min(100%, ${zoomAreaCanvasWidth}px)` : "min(100%, calc((100vh - 230px) * 0.75))",
+                width: zoomAreaCanvasWidth !== null ? `min(100%, ${zoomAreaCanvasWidth}px)` : isPitchPoppedOut ? `min(100%, ${Math.max(80, popOutSize.height - 62 - (typeof window !== "undefined" && window.innerWidth < 768 ? 180 : 0)) * 0.75}px)` : "min(100%, calc((100vh - 230px) * 0.75))",
                 height: "auto",
-                maxHeight: zoomAreaCanvasWidth !== null ? "none" : "calc(100vh - 230px)",
+                maxHeight: zoomAreaCanvasWidth !== null ? "none" : isPitchPoppedOut ? `${Math.max(80, popOutSize.height - 62 - (typeof window !== "undefined" && window.innerWidth < 768 ? 180 : 0))}px` : "calc(100vh - 230px)",
                 aspectRatio: "3 / 4",
                 flexShrink: 0,
                 transform: "none",
@@ -8202,6 +8292,15 @@ export default function ActivityCreator({
           </div>
         </div>
       </section>
+
+      {isPitchPoppedOut && typeof document !== "undefined" && createPortal(
+        <button type="button" aria-label="Resize pop-out window" title="Drag to resize width and height; use arrow keys for precise adjustment"
+          className="fixed z-[245] flex h-5 w-5 cursor-nwse-resize touch-none items-center justify-center rounded-tl bg-slate-200 text-slate-600 hover:bg-slate-300"
+          style={{left:popOutPosition.left+popOutSize.width-20, top:popOutPosition.top+popOutSize.height-20}}
+          onPointerDown={event=>{if(event.button!==0)return; event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); setPopOutResizeState({startClientX:event.clientX,startClientY:event.clientY,startWidth:popOutSize.width,startHeight:popOutSize.height});}}
+          onKeyDown={event=>{const deltas:Record<string,[number,number]>={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}; const delta=deltas[event.key]; if(!delta)return; event.preventDefault(); applyPopOutLayout({...popOutLayoutRef.current,width:popOutSize.width+delta[0],height:popOutSize.height+delta[1]});}}>
+          <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden="true"><path d="M4 14L14 4M9 14L14 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+        </button>, document.body)}
 
       {showFrameManager && (
         <div className="fixed inset-0 z-[170] bg-slate-900/30">
