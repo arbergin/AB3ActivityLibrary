@@ -1282,23 +1282,9 @@ export default function ActivityViewClient({
       <main className="min-h-screen bg-slate-100 text-slate-900">
         <AppHeader />
 
-        <section className="mx-auto max-w-7xl px-8 py-10">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-bold">{activity.activityName}</h2>
-              <p className="mt-2 text-slate-600">
-                Open activity view with larger preview and full metadata.
-              </p>
-              <div className="mt-3">
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-                  {activity.creatorState
-                    ? "Created with Activity Creator"
-                    : "Imported PNG/PDF"}
-                </span>
-              </div>
-
-
-            </div>
+        <section className="mx-auto max-w-7xl px-4 py-5 sm:px-8">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="min-w-0 flex-1 basis-[20rem] break-words text-2xl font-bold">{activity.activityName}</h2>
 
             <div className="flex flex-wrap gap-3">
               <button
@@ -1327,9 +1313,9 @@ export default function ActivityViewClient({
 
           <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
             <section className="rounded-xl bg-white p-6 shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-col items-start gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-semibold text-slate-900">
                     Large Activity Preview
                   </h3>
 
@@ -1340,10 +1326,11 @@ export default function ActivityViewClient({
                   )}
                 </div>
 
-                <div className="flex flex-wrap justify-end gap-2">
+                <div className="flex w-full flex-wrap items-center gap-1.5 [&>button]:inline-flex [&>button]:h-[30px] [&>button]:items-center [&>button]:whitespace-nowrap [&>button]:px-2.5 [&>button]:py-0 [&>button]:text-xs [&>a]:inline-flex [&>a]:h-[30px] [&>a]:items-center [&>a]:whitespace-nowrap [&>a]:px-2.5 [&>a]:py-0 [&>a]:text-xs">
                   <ActivityDownloadButton
                     activity={activity}
                     onMessage={setDownloadMessage}
+                    className="[&>button]:h-[30px] [&>button]:whitespace-nowrap [&>button]:px-2.5 [&>button]:py-0 [&>button]:text-xs"
                   />
                   {activitySource === "supabase" && !activity.hidden && !activity.isCurriculumActivity && <ActivityShareButton activityId={activity.id}/>}
                   {activitySource === "supabase" && (
@@ -1412,7 +1399,7 @@ export default function ActivityViewClient({
                 </div>
               )}
 
-              <div className="mt-6 flex min-h-[520px] items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-4 text-center text-slate-500">
+              <div className="mt-3 flex min-h-[520px] items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-4 text-center text-slate-500">
                 {activity.previewDataUrl &&
                 activity.fileType === "application/pdf" ? (
                   <iframe
@@ -1471,9 +1458,9 @@ export default function ActivityViewClient({
             </section>
 
             <section className="rounded-xl bg-white p-6 shadow-sm">
-              <h3 className="text-xl font-bold">Activity Metadata</h3>
+              <h3 className="text-base font-semibold text-slate-900">Activity Metadata</h3>
 
-              <div className="mt-6 grid gap-5 text-sm">
+              <div className="mt-3 grid gap-5 text-sm">
                 <div>
                   <div className="font-semibold text-slate-700">
                     Activity Name
