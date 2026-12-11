@@ -118,6 +118,7 @@ type LineOptionsResizeState = {
 type HistorySnapshot = {
   objects: PitchObject[];
   lines: PitchLine[];
+  otherFrames: Pick<ActivityFrame, "id" | "objects" | "lines">[];
 };
 
 type ActivityFrame = {
@@ -208,6 +209,7 @@ const DEFAULT_FRAME_DURATION_MS = 1500;
 type PersistedCreatorUserSettings = {
   toolbarOnLeft: boolean;
   showAnimationDurations: boolean;
+  addElementsToPreviousSlides: boolean;
   defaultFrameDurationMs: number;
   selectedPitchBackground: PitchBackgroundType;
   playerDisplayMode: PlayerDisplayMode;
@@ -1778,6 +1780,13 @@ export default function ActivityCreator({
   const [frameManagerDragState, setFrameManagerDragState] =
     useState<PopOutDragState | null>(null);
   const [showAnimationDurations, setShowAnimationDurations] = useState(false);
+  const [addElementsToPreviousSlides, setAddElementsToPreviousSlides] = useState(true);
+  const [propagationNotice, setPropagationNotice] = useState<{ text: string } | null>(null);
+  useEffect(() => {
+    if (!propagationNotice) return;
+    const timer = window.setTimeout(() => setPropagationNotice(null), 3000);
+    return () => window.clearTimeout(timer);
+  }, [propagationNotice]);
   const [defaultFrameDurationMs, setDefaultFrameDurationMs] = useState(
     normalizedInitialCreatorState.settings.defaultFrameDurationMs,
   );
@@ -2399,6 +2408,8 @@ export default function ActivityCreator({
           setIsToolbarOnLeft(isDesktopDevice);
         }
 
+        setAddElementsToPreviousSlides(savedSettings.addElementsToPreviousSlides !== false);
+
         if (typeof savedSettings.showAnimationDurations === "boolean") {
           setShowAnimationDurations(savedSettings.showAnimationDurations);
         }
@@ -2518,6 +2529,7 @@ export default function ActivityCreator({
     const settingsToSave: PersistedCreatorUserSettings = {
       toolbarOnLeft: isToolbarOnLeft,
       showAnimationDurations,
+      addElementsToPreviousSlides,
       defaultFrameDurationMs,
       selectedPitchBackground,
       playerDisplayMode,
@@ -2544,6 +2556,7 @@ export default function ActivityCreator({
   }, [
     isToolbarOnLeft,
     showAnimationDurations,
+    addElementsToPreviousSlides,
     defaultFrameDurationMs,
     selectedPitchBackground,
     playerDisplayMode,
@@ -2576,6 +2589,10 @@ export default function ActivityCreator({
 
         if (isLastFrame) {
           const lastFrame = frames[frames.length - 1];
+          if (lastFrame.id !== activeFrameId) {
+            setUndoStack([]);
+            setRedoStack([]);
+          }
           setActiveFrameId(lastFrame.id);
           setObjects(deepCopyObjects(lastFrame.objects));
           setLines(deepCopyLines(lastFrame.lines));
@@ -2590,7 +2607,7 @@ export default function ActivityCreator({
     );
 
     return () => window.clearTimeout(timer);
-  }, [isPlayingAnimation, playbackFrameIndex, frames]);
+  }, [isPlayingAnimation, playbackFrameIndex, frames, activeFrameId]);
 
   useEffect(() => {
     function isTypingTarget(target: EventTarget | null) {
@@ -4245,8 +4262,34 @@ export default function ActivityCreator({
     return croppedCanvas.toDataURL("image/png");
   }
 
+  // Only explicit creation paths call this helper. Frame switches, edits,
+  // playback, history restoration and loaded activities never propagate.
+  function appendNewPitchElements(newObjects: PitchObject[], newLines: PitchLine[]) {
+    if (!newObjects.length && !newLines.length) return;
+    if (newObjects.length) setObjects(current => [...current, ...deepCopyObjects(newObjects)]);
+    if (newLines.length) setLines(current => [...current, ...deepCopyLines(newLines)]);
+    const activeIndex = frames.findIndex(frame => frame.id === activeFrameId);
+    if (!addElementsToPreviousSlides || activeIndex <= 0) return;
+    const previousIds = new Set(frames.slice(0, activeIndex).map(frame => frame.id));
+    setFrames(current => current.map(frame => {
+      if (!previousIds.has(frame.id)) return frame;
+      const objectIds = new Set(frame.objects.map(object => object.id));
+      const lineIds = new Set(frame.lines.map(line => line.id));
+      return {
+        ...frame,
+        objects: [...frame.objects, ...deepCopyObjects(newObjects.filter(object => !objectIds.has(object.id)))],
+        lines: [...frame.lines, ...deepCopyLines(newLines.filter(line => !lineIds.has(line.id)))],
+      };
+    }));
+    const count = newObjects.length + newLines.length;
+    setPropagationNotice({text: `${count === 1 ? "Element" : `${count} elements`} added to current slide and ${activeIndex} previous ${activeIndex === 1 ? "slide" : "slides"}.`});
+  }
+
   function createHistorySnapshot(): HistorySnapshot {
     return {
+      // Frame content is immutable; retain its references rather than cloning
+      // all inactive slides for every local movement or property edit.
+      otherFrames: frames.filter(frame => frame.id !== activeFrameId).map(({id, objects, lines}) => ({id, objects, lines})),
       objects: objects.map((object) => ({ ...object })),
       lines: lines.map((line) => ({
         ...line,
@@ -4257,6 +4300,14 @@ export default function ActivityCreator({
 
   function restoreHistorySnapshot(snapshot: HistorySnapshot) {
     clearArea();
+    setPropagationNotice(null);
+    const previous = new Map(snapshot.otherFrames.map(frame => [frame.id, frame]));
+    setFrames(current => current.map(frame => {
+      const saved = previous.get(frame.id);
+      return saved && frame.id !== activeFrameId
+        ? { ...frame, objects: deepCopyObjects(saved.objects), lines: deepCopyLines(saved.lines) }
+        : frame;
+    }));
     setObjects(snapshot.objects.map((object) => ({ ...object })));
     setLines(
       snapshot.lines.map((line) => ({
@@ -4273,9 +4324,10 @@ export default function ActivityCreator({
   }
 
   function saveHistorySnapshot() {
+    const snapshot = createHistorySnapshot();
     setUndoStack((currentStack) => [
       ...currentStack.slice(-49),
-      createHistorySnapshot(),
+      snapshot,
     ]);
 
     setRedoStack([]);
@@ -4666,7 +4718,7 @@ export default function ActivityCreator({
       fontSize: type === "textBox" ? 20 : undefined,
     };
 
-    setObjects((currentObjects) => [...currentObjects, newObject]);
+    appendNewPitchElements([newObject], []);
   }
 
   function handleToolClick(tool: ToolType) {
@@ -5315,18 +5367,16 @@ export default function ActivityCreator({
     ) {
       saveHistorySnapshot();
 
-      setLines((currentLines) => [
-        ...currentLines,
-        {
-          id: makeId(),
-          points: activeLinePoints,
-          dashed: selectedTool === "dribble" ? false : isDashed,
-          arrow: selectedTool === "dribble" ? true : isArrow,
-          color: lineColor,
-          lineWidth,
-          lineStyle: selectedTool === "dribble" ? "dribble" : "standard",
-        },
-      ]);
+      const newLine: PitchLine = {
+        id: makeId(),
+        points: activeLinePoints,
+        dashed: selectedTool === "dribble" ? false : isDashed,
+        arrow: selectedTool === "dribble" ? true : isArrow,
+        color: lineColor,
+        lineWidth,
+        lineStyle: selectedTool === "dribble" ? "dribble" : "standard",
+      };
+      appendNewPitchElements([], [newLine]);
     }
 
     setActiveLinePoints([]);
@@ -5740,7 +5790,7 @@ export default function ActivityCreator({
       y: clamp(duplicateY, 4, 96),
     };
 
-    setObjects((currentObjects) => [...currentObjects, duplicate]);
+    appendNewPitchElements([duplicate], []);
 
     // Keep the original selected so the + button stays on the same object,
     // matching the iOS behavior.
@@ -5843,8 +5893,7 @@ export default function ActivityCreator({
     const objectCopies = sourceObjects.map(o => ({ ...o, ...shift(o), id: makeId() }));
     const lineCopies = sourceLines.map(l => ({ ...l, id: makeId(), points: l.points.map(shift) }));
     saveHistorySnapshot();
-    setObjects(prev => [...prev, ...objectCopies]);
-    setLines(prev => [...prev, ...lineCopies]);
+    appendNewPitchElements(objectCopies, lineCopies);
     setSelectedObjectIds(objectCopies.map(o => o.id));
     setSelectedShapeIds(lineCopies.map(l => l.id));
     setSelectedObjectId(null);
@@ -6025,7 +6074,7 @@ export default function ActivityCreator({
       {x:clamp(center.x-width/2,0,100),y:clamp(center.y-height/2,0,100)},
       {x:clamp(center.x+width/2,0,100),y:clamp(center.y+height/2,0,100)}],
       dashed:isDashed, arrow:false, color:lineColor, lineWidth, lineStyle:style, fillColor:null };
-    setLines(current=>[...current,shape]);
+    appendNewPitchElements([], [shape]);
     setSelectedLineId(shape.id);
     setSelectedShapeIds([shape.id]);
     setShowShapeFillPicker(false);
@@ -6077,7 +6126,7 @@ export default function ActivityCreator({
     const copies=objects.filter(o=>selectedObjectIds.includes(o.id)).map(o=>({...o,...shift(o),id:makeId()}));
     const lineCopies=lines.filter(l=>selectedShapeIds.includes(l.id)).map(l=>({...l,id:makeId(),points:l.points.map(shift)}));
     if(!copies.length&&!lineCopies.length)return;saveHistorySnapshot();
-    setObjects(prev=>[...prev,...copies]);setLines(prev=>[...prev,...lineCopies]);setSelectedObjectIds(copies.map(o=>o.id));setSelectedShapeIds(lineCopies.map(l=>l.id));setAreaBox({a:shift(areaBox.a),b:shift(areaBox.b)});
+    appendNewPitchElements(copies, lineCopies);setSelectedObjectIds(copies.map(o=>o.id));setSelectedShapeIds(lineCopies.map(l=>l.id));setAreaBox({a:shift(areaBox.a),b:shift(areaBox.b)});
     setSelectedObjectId(null);setSelectedLineId(null);setDraggingObjectId(null);setLineDragState(null);
     groupScaleBase.current=null;groupScaleGesture.current=false;setGroupScale(100);
     setMessage(`${copies.length + lineCopies.length} items duplicated.`);
@@ -7424,6 +7473,15 @@ export default function ActivityCreator({
               Show animation duration controls in milliseconds
             </label>
 
+            <label className="mt-3 flex items-start gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
+              <input type="checkbox" className="mt-1" checked={addElementsToPreviousSlides}
+                onChange={event => setAddElementsToPreviousSlides(event.target.checked)} />
+              <span>
+                <span className="block font-semibold">Add new elements to previous slides</span>
+                <span className="mt-1 block text-xs font-normal text-slate-600">When creating an animation, add new or duplicated elements to all earlier slides at the same position. Existing elements and later slides are unchanged.</span>
+              </span>
+            </label>
+
             <div className="mt-3 rounded-lg border border-slate-200 bg-white p-4">
               <label className="text-sm font-semibold text-slate-700">
                 Default Frame Duration: {defaultFrameDurationMs} ms
@@ -7864,6 +7922,10 @@ export default function ActivityCreator({
           </div>
         )}
 
+        {propagationNotice && typeof document !== "undefined" && createPortal(
+          <div role="status" aria-live="polite" className="pointer-events-none fixed bottom-5 left-1/2 z-[10002] max-w-[calc(100vw-24px)] -translate-x-1/2 rounded-lg bg-slate-900 px-4 py-2 text-center text-sm font-medium text-white shadow-lg">
+            {propagationNotice.text}
+          </div>, document.body)}
         {showShapeMenu && typeof document!=="undefined" && createPortal(<div data-draw-menu className="fixed z-[10000] w-44 rounded-lg border border-slate-300 bg-white p-1 shadow-xl" style={drawMenuPosition}>{(["line","rectangle","circle","freehand","dribble"] as ShapeStyle[]).map(style=><button key={style} type="button" onClick={()=>chooseShape(style)} className="block w-full rounded px-3 py-2 text-left text-sm text-slate-800 hover:bg-sky-100">{{line:"Line",rectangle:"Rectangle",circle:"Circle",freehand:"Free Line",dribble:"Dribble Line"}[style]}</button>)}</div>,document.body)}
         {traceControlsOpen && traceReference && typeof document!=="undefined" && createPortal(
           <div data-preview-exclude="true" className="fixed z-[10001] flex w-64 max-w-[calc(100vw-16px)] flex-col gap-2 rounded-lg border border-sky-200 bg-white p-3 text-xs text-slate-700 shadow-xl" style={tracePanelPosition}>
@@ -8262,7 +8324,7 @@ export default function ActivityCreator({
                       <div className="mt-3 flex items-center justify-between gap-2"><label>Style <select className="rounded border p-1" value={shape.dashed?"dashed":"solid"} onChange={e=>updateLine({dashed:e.target.value==="dashed"})}><option value="solid">Solid</option><option value="dashed">Dashed</option></select></label>{!isShape && <label className="flex items-center gap-1"><input type="checkbox" checked={shape.arrow} onChange={e=>updateLine({arrow:e.target.checked})}/>Arrow</label>}</div>
                     </div>}
                     <button type="button" className="rounded px-2 text-lg font-bold text-sky-700 hover:bg-sky-100" title="Duplicate" aria-label="Duplicate"
-                      onClick={event=>{event.stopPropagation();saveHistorySnapshot();const copy={...shape,id:makeId(),points:shape.points.map(p=>({x:clamp(p.x+3,0,100),y:clamp(p.y+3,0,100)}))};setLines(prev=>[...prev,copy]);}}>+</button>
+                      onClick={event=>{event.stopPropagation();saveHistorySnapshot();const copy={...shape,id:makeId(),points:shape.points.map(p=>({x:clamp(p.x+3,0,100),y:clamp(p.y+3,0,100)}))};appendNewPitchElements([], [copy]);}}>+</button>
                     <button type="button" className="rounded p-1 text-red-600 hover:bg-red-100" title="Delete" aria-label="Delete"
                       onClick={event=>{event.stopPropagation();saveHistorySnapshot();setLines(prev=>prev.filter(l=>l.id!==shape.id));setSelectedLineId(null);setSelectedShapeIds([]);setShowShapeFillPicker(false);}}><SmallTrashIcon/></button>
                     {showShapeFillPicker && <div className={`absolute left-0 z-[60] w-52 rounded-lg border border-slate-300 bg-white p-3 shadow-xl ${y>65 ? "bottom-full mb-2" : "top-full mt-2"}`} onPointerDown={e=>e.stopPropagation()}>
