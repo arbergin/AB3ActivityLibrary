@@ -1152,6 +1152,8 @@ export default function ActivityViewClient({
       return;
     }
 
+    const savingDetails = hasUnsavedDetails;
+    setDetailsMessage("");
     setIsSavingMetadata(true);
 
     try {
@@ -1166,12 +1168,18 @@ export default function ActivityViewClient({
             : "",
           positionsInvolved: metadataDraft.positionsInvolved,
           visibility: metadataDraft.visibility,
+          ...(savingDetails ? { activityDetails: detailsDraft } : {}),
         }
       );
 
       setActivity(updatedActivity);
       setMetadataDraft(activityToInlineMetadataDraft(updatedActivity));
-      setMetadataMessage("Metadata saved.");
+      if (isEditingDetails) {
+        setIsEditingDetails(false);
+        setDetailsDraft("");
+      }
+      if (savingDetails) setDetailsMessage("Details saved.");
+      setMetadataMessage(savingDetails ? "Metadata and details saved." : "Metadata saved.");
       router.refresh();
     } catch (error) {
       console.error("Unable to save activity metadata.", error);
@@ -1209,7 +1217,7 @@ export default function ActivityViewClient({
   }
 
   function cancelDetailsEditing() {
-    if (isSavingDetails) return;
+    if (isSavingDetails || isSavingMetadata) return;
     if (hasUnsavedDetails && !window.confirm("Discard unsaved activity details?")) return;
     setIsEditingDetails(false);
     setDetailsDraft("");
@@ -1545,7 +1553,7 @@ export default function ActivityViewClient({
                     </button>
                   </div>
                 )}
-                {metadataMessage && <div role="status" className={`-mt-3 text-xs ${metadataMessage === "Metadata saved." ? "text-blue-700" : "text-red-700"}`}>{metadataMessage}</div>}
+                {metadataMessage && <div role="status" className={`-mt-3 text-xs ${(metadataMessage === "Metadata saved." || metadataMessage === "Metadata and details saved.") ? "text-blue-700" : "text-red-700"}`}>{metadataMessage}</div>}
 
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1553,8 +1561,8 @@ export default function ActivityViewClient({
                     {canManageCurrentActivity && activitySource === "supabase" && (
                       isEditingDetails ? (
                         <div className="flex items-center gap-1.5">
-                          <button type="button" onClick={cancelDetailsEditing} disabled={isSavingDetails} className="h-7 rounded border border-slate-300 bg-white px-2 text-xs font-semibold text-slate-700 disabled:opacity-60">Cancel</button>
-                          <button type="button" onClick={handleSaveDetails} disabled={isSavingDetails || isSavingMetadata} className="h-7 rounded bg-[#0d2140] px-3 text-xs font-semibold text-white disabled:opacity-60">{isSavingDetails ? "Saving..." : "Save Details"}</button>
+                          <button type="button" onClick={cancelDetailsEditing} disabled={isSavingDetails || isSavingMetadata} className="h-7 rounded border border-slate-300 bg-white px-2 text-xs font-semibold text-slate-700 disabled:opacity-60">Cancel</button>
+                          <button type="button" onClick={handleSaveDetails} disabled={isSavingDetails || isSavingMetadata} className="h-7 rounded bg-[#0d2140] px-3 text-xs font-semibold text-white disabled:opacity-60">{isSavingDetails || isSavingMetadata ? "Saving..." : "Save Details"}</button>
                         </div>
                       ) : (
                         <button type="button" title="Edit activity details" aria-label="Edit activity details" disabled={isSavingMetadata} onClick={() => { setDetailsDraft(activity.activityDetails ?? ""); setDetailsMessage(""); setIsEditingDetails(true); }} className="inline-flex h-7 w-7 items-center justify-center rounded border border-slate-300 bg-white text-[#0d2140] hover:bg-slate-100 disabled:opacity-60">
@@ -1566,7 +1574,7 @@ export default function ActivityViewClient({
                   {detailsMessage && <div role="status" className={`mt-1 text-xs ${detailsMessage === "Details saved." ? "text-blue-700" : "text-red-700"}`}>{detailsMessage}</div>}
                   {isEditingDetails && canManageCurrentActivity && activitySource === "supabase" ? (
                     <div className="mt-2">
-                      <ActivityDetailsEditor value={detailsDraft} onChange={setDetailsDraft} disabled={isSavingDetails} expanded placeholder="Describe setup, rules, coaching points, progressions, or constraints." />
+                      <ActivityDetailsEditor value={detailsDraft} onChange={setDetailsDraft} disabled={isSavingDetails || isSavingMetadata} expanded placeholder="Describe setup, rules, coaching points, progressions, or constraints." />
                     </div>
                   ) : (
                     <ActivityDetailsMarkdown value={activity.activityDetails} className="mt-1 text-slate-600" />
@@ -1604,7 +1612,7 @@ export default function ActivityViewClient({
 
                 {canManageCurrentActivity && activitySource === "supabase" && (
                   <div className="mt-6 flex flex-wrap items-center justify-end gap-2">
-                    {metadataMessage && <span className={`text-xs ${metadataMessage === "Metadata saved." ? "text-blue-700" : "text-red-700"}`}>{metadataMessage}</span>}
+                    {metadataMessage && <span className={`text-xs ${(metadataMessage === "Metadata saved." || metadataMessage === "Metadata and details saved.") ? "text-blue-700" : "text-red-700"}`}>{metadataMessage}</span>}
                     <button
                       type="button"
                       onClick={handleSaveMetadata}

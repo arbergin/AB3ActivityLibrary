@@ -364,6 +364,7 @@ export type ActivityPreviewMetadataUpdate = {
   numberOfPlayers: number | "";
   positionsInvolved: string;
   visibility: Activity["visibility"];
+  activityDetails?: string;
 };
 
 export async function updateSupabaseActivityPreviewMetadata(
@@ -408,9 +409,13 @@ export async function updateSupabaseActivityPreviewMetadata(
       positions_involved: updatedActivity.positionsInvolved || null,
       visibility: updatedActivity.visibility || "private",
       club_id: updatedActivity.clubId || null,
+      ...(metadata.activityDetails !== undefined
+        ? { activity_details: metadata.activityDetails || null }
+        : {}),
       updated_at: updatedAt,
     })
     .eq("id", activityId)
+    .eq("is_curriculum_activity", false)
     .select("*")
     .single();
 
