@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { supabaseAdmin, getActiveAuthUser } from "@/lib/supabaseAdmin";
 import type { UserRole } from "@/lib/userProfile";
 
 type CreateUserRequestBody = {
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
     const {
       data: { user: requestingUser },
       error: requestingUserError,
-    } = await supabaseAdmin.auth.getUser(accessToken);
+    } = await getActiveAuthUser(accessToken);
 
     if (requestingUserError || !requestingUser) {
       return NextResponse.json(

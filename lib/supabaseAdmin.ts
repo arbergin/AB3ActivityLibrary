@@ -18,3 +18,15 @@ export const supabaseAdmin = createClient(supabaseUrl, supabaseServiceRoleKey, {
     persistSession: false,
   },
 });
+/** A verified access token alone is insufficient: an already-issued JWT may
+ * outlive an account ban. Always consult the current Auth account record. */
+export async function getActiveAuthUser(accessToken: string) {
+  const result = await supabaseAdmin.auth.getUser(accessToken);
+  if (result.error || !result.data.user) return result;
+  const current = await supabaseAdmin.auth.admin.getUserById(result.data.user.id);
+  if (current.error || !current.data.user) return { data: { user: null }, error: current.error };
+  if (current.data.user.banned_until && Date.parse(current.data.user.banned_until) > Date.now()) {
+    return { data: { user: null }, error: null };
+  }
+  return { data: { user: current.data.user }, error: null };
+}

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { supabaseAdmin, getActiveAuthUser } from "@/lib/supabaseAdmin";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   try {
     const token = request.headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];
     if (!token) return reply({ error: "Missing authorization token." }, 401);
-    const { data: { user }, error: authError } = await supabaseAdmin.auth.getUser(token);
+    const { data: { user }, error: authError } = await getActiveAuthUser(token);
     if (authError || !user) return reply({ error: "You must be logged in." }, 401);
     const { data: profile, error: profileError } = await supabaseAdmin
       .from("profiles").select("role").eq("id", user.id).single();
@@ -18,12 +18,14 @@ export async function GET(request: NextRequest) {
       return reply({ error: "Only admins can view last login information." }, 403);
     }
     const lastLogins: Record<string, string | null> = {};
+    const accountStatuses: Record<string, "active" | "deactivated"> = {};
     const perPage = 200;
     for (let page = 1; ; page++) {
       const { data, error } = await supabaseAdmin.auth.admin.listUsers({ page, perPage });
       if (error) throw error;
       for (const account of data.users) {
         lastLogins[account.id] = account.last_sign_in_at ?? null;
+        accountStatuses[account.id] = account.banned_until && Date.parse(account.banned_until)>Date.now() ? "deactivated" : "active";
       }
       if (data.users.length < perPage) break;
     }
@@ -44,7 +46,7 @@ export async function GET(request: NextRequest) {
       console.warn("Last activity unavailable; check migration 20.",error);
       lastActivityUnavailable=true;
     }
-    return reply({ lastLogins,lastActivities,lastActivityUnavailable });
+    return reply({ lastLogins,lastActivities,lastActivityUnavailable,accountStatuses });
   } catch (error) {
     console.error("Unable to retrieve last login information.", error);
     return reply({ error: "Unable to retrieve last login information." }, 500);

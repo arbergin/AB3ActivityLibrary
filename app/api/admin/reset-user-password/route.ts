@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { supabaseAdmin, getActiveAuthUser } from "@/lib/supabaseAdmin";
 
 type ResetPasswordRequestBody = {
   userId?: string;
@@ -31,7 +31,7 @@ async function getRequestingAdmin(request: NextRequest) {
   const {
     data: { user },
     error: userError,
-  } = await supabaseAdmin.auth.getUser(accessToken);
+  } = await getActiveAuthUser(accessToken);
 
   if (userError || !user) {
     return {

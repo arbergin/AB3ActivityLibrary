@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { supabaseAdmin, getActiveAuthUser } from "@/lib/supabaseAdmin";
 import type { ActivityCreatorState } from "@/types/activity";
 import { getIOSCompatibleCreatorState } from "@/lib/activityCreatorFrames";
 
@@ -60,7 +60,7 @@ async function getRequestingUser(
   const {
     data: { user },
     error: userError,
-  } = await supabaseAdmin.auth.getUser(accessToken);
+  } = await getActiveAuthUser(accessToken);
 
   if (userError || !user) {
     return {

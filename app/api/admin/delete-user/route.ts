@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { supabaseAdmin, getActiveAuthUser } from "@/lib/supabaseAdmin";
 
 type DeleteUserRequestBody = {
   userId?: string;
+  confirmed?: boolean;
+  finalConfirmed?: boolean;
 };
 
 function getBearerToken(request: NextRequest) {
@@ -29,7 +31,7 @@ async function getRequestingAdmin(request: NextRequest) {
   const {
     data: { user },
     error: userError,
-  } = await supabaseAdmin.auth.getUser(accessToken);
+  } = await getActiveAuthUser(accessToken);
 
   if (userError || !user) {
     return {
@@ -73,6 +75,9 @@ export async function POST(request: NextRequest) {
 
     const body = (await request.json()) as DeleteUserRequestBody;
     const userId = body.userId || "";
+    if (body.confirmed !== true || body.finalConfirmed !== true) {
+      return NextResponse.json({error:"Both permanent deletion confirmations are required."},{status:400});
+    }
 
     if (!userId) {
       return NextResponse.json(

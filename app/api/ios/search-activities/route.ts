@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { supabaseAdmin, getActiveAuthUser } from "@/lib/supabaseAdmin";
 import type { ActivityCreatorState } from "@/types/activity";
 
 const ACTIVITY_FILES_BUCKET = "activity-files";
@@ -75,7 +75,7 @@ async function getRequestUser(request: NextRequest): Promise<RequestUser | null>
   const {
     data: { user },
     error,
-  } = await supabaseAdmin.auth.getUser(token);
+  } = await getActiveAuthUser(token);
 
   if (error || !user) return null;
 

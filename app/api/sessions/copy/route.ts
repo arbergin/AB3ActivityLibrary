@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { supabaseAdmin, getActiveAuthUser } from "@/lib/supabaseAdmin";
 import type { SupabaseActivityRow } from "@/types/supabaseActivity";
 
 export const runtime = "nodejs";
@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
     const header = request.headers.get("authorization");
     const token = header?.startsWith("Bearer ") ? header.slice(7).trim() : "";
     if (!token) return NextResponse.json({ error: "Login required." }, { status: 401 });
-    const { data: { user }, error: authError } = await supabaseAdmin.auth.getUser(token);
+    const { data: { user }, error: authError } = await getActiveAuthUser(token);
     if (authError || !user) return NextResponse.json({ error: "Login required." }, { status: 401 });
     const body = await request.json();
     const sessionId = typeof body?.sessionId === "string" ? body.sessionId : "";

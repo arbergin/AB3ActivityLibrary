@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { supabaseAdmin, getActiveAuthUser } from "@/lib/supabaseAdmin";
 
 function getBearerToken(request: NextRequest) {
   const authorizationHeader = request.headers.get("authorization");
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
     const {
       data: { user },
       error: userError,
-    } = await supabaseAdmin.auth.getUser(accessToken);
+    } = await getActiveAuthUser(accessToken);
 
     if (userError || !user) {
       return NextResponse.json(

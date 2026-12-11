@@ -33,6 +33,7 @@ export default function ProtectedPage({ children }: ProtectedPageProps) {
 
   const [user, setUser] = useState<User | null>(null);
   const [hasCheckedAuth, setHasCheckedAuth] = useState(false);
+  const [accessError,setAccessError]=useState(false);
 
   // Prevent an older async auth check from overwriting a newer one.
   const authCheckIdRef = useRef(0);
@@ -53,6 +54,23 @@ export default function ProtectedPage({ children }: ProtectedPageProps) {
         return;
       }
 
+      // Check the database, not just the cached Auth session. The pre-request
+      // guard rejects a still-valid JWT belonging to a deactivated account.
+      try {
+        const {data:active,error}=await withTimeout(Promise.resolve(supabase.rpc("ab3_account_is_active")),AUTH_TIMEOUT_MS,"Timed out checking account status.");
+        if (!isMounted || checkId!==authCheckIdRef.current) return;
+        if (active===false || error?.code==="42501") {
+          setUser(null);setHasCheckedAuth(true);setAccessError(false);
+          void supabase.auth.signOut({scope:"local"}).catch(()=>{});
+          router.replace("/login");return;
+        }
+        if (error || active!==true) throw error || new Error("Account status unavailable");
+        setAccessError(false);
+      } catch(error) {
+        console.error("Unable to verify account status",error);
+        if (isMounted && checkId===authCheckIdRef.current) {setUser(null);setHasCheckedAuth(true);setAccessError(true);}
+        return;
+      }
       try {
         const profile = await withTimeout(
           ensureUserProfile(sessionUser),
@@ -119,6 +137,26 @@ export default function ProtectedPage({ children }: ProtectedPageProps) {
     }
 
     void checkAuth();
+    // Recheck an already-open page without recording a user activity event.
+    let checkingStatus=false;
+    async function recheckStatus() {
+      if (!isMounted || checkingStatus || document.visibilityState!=="visible") return;
+      checkingStatus=true;
+      try {
+        const {data:{session}}=await supabase.auth.getSession();
+        if (!session || !isMounted) return;
+        const {data:active,error}=await supabase.rpc("ab3_account_is_active");
+        if (isMounted && (active===false || error?.code==="42501")) {
+          authCheckIdRef.current+=1;setUser(null);setHasCheckedAuth(true);setAccessError(false);
+          void supabase.auth.signOut({scope:"local"}).catch(()=>{});router.replace("/login");
+        }
+      } catch { /* The database and server routes still enforce access. */ }
+      finally {checkingStatus=false;}
+    }
+    const statusInterval=window.setInterval(()=>void recheckStatus(),30_000);
+    const onFocus=()=>void recheckStatus();
+    window.addEventListener("focus",onFocus);
+    document.addEventListener("visibilitychange",onFocus);
 
     const {
       data: { subscription },
@@ -142,6 +180,9 @@ export default function ProtectedPage({ children }: ProtectedPageProps) {
       isMounted = false;
       authCheckIdRef.current += 1;
       subscription.unsubscribe();
+      window.clearInterval(statusInterval);
+      window.removeEventListener("focus",onFocus);
+      document.removeEventListener("visibilitychange",onFocus);
     };
   }, [pathname, router]);
 
@@ -150,7 +191,7 @@ export default function ProtectedPage({ children }: ProtectedPageProps) {
       <main className="min-h-screen bg-slate-100 text-slate-900">
         <div className="mx-auto max-w-4xl px-8 py-10">
           <div className="rounded-xl bg-white p-6 shadow-sm">
-            Checking login...
+            {accessError ? <div>Unable to verify account access. <button type="button" className="underline" onClick={()=>window.location.reload()}>Retry</button></div> : "Checking login..."}
           </div>
         </div>
       </main>
