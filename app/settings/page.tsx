@@ -4,7 +4,7 @@ import Link from "next/link";
 import UserAnalytics from "@/components/UserAnalytics";
 import { getShareDenials, setSharePermission } from "@/lib/activitySharing";
 import { listActivityJsonExportPermissions, setActivityJsonExportPermission } from "@/lib/activityJsonExport";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import AppHeader from "@/components/AppHeader";
 import ProtectedPage from "@/components/ProtectedPage";
 import RoleBadge from "@/components/RoleBadge";
@@ -59,24 +59,11 @@ export default function SettingsPage() {
   const [userProfiles, setUserProfiles] = useState<UserProfile[]>([]);
   const [shareDeniedUsers, setShareDeniedUsers] = useState<string[]>([]);
   const [sharePermissionsLoaded, setSharePermissionsLoaded] = useState(false);
-  const [updatingSharePermission, setUpdatingSharePermission] = useState<string|null>(null);
   const [jsonExportUsers, setJsonExportUsers] = useState<string[]>([]);
   const [jsonPermissionsLoaded, setJsonPermissionsLoaded] = useState(false);
-  const [updatingJsonPermission, setUpdatingJsonPermission] = useState<string | null>(null);
   const [isLoadingUsers, setIsLoadingUsers] = useState(false);
   const [lastLogins, setLastLogins] = useState<Record<string, string | null>>({});
   const [lastLoginUnavailable, setLastLoginUnavailable] = useState(false);
-  const [isUpdatingPermissionUserId, setIsUpdatingPermissionUserId] = useState<string | undefined>(undefined);
-  const [isUpdatingRoleUserId, setIsUpdatingRoleUserId] = useState<
-    string | undefined
-  >(undefined);
-  const [editingUserNames, setEditingUserNames] = useState<Record<string, string>>(
-    {}
-  );
-  const [isUpdatingNameUserId, setIsUpdatingNameUserId] = useState<
-    string | undefined
-  >(undefined);
-
   const [newUserName, setNewUserName] = useState("");
   const [newUserEmail, setNewUserEmail] = useState("");
   const [newUserPassword, setNewUserPassword] = useState("");
@@ -88,7 +75,6 @@ export default function SettingsPage() {
   const [newClubName, setNewClubName] = useState("");
   const [newClubContact, setNewClubContact] = useState("");
   const [isCreatingClub, setIsCreatingClub] = useState(false);
-  const [isUpdatingClubUserId, setIsUpdatingClubUserId] = useState<string | undefined>(undefined);
   const [isCreatingUser, setIsCreatingUser] = useState(false);
 
   const [resetPasswordUserId, setResetPasswordUserId] = useState<
@@ -164,11 +150,6 @@ export default function SettingsPage() {
         setShareDeniedUsers((await getShareDenials()).denied);
         setSharePermissionsLoaded(true);
       } catch { setShareDeniedUsers([]); setUserManagementMessage("Sharing permissions unavailable. Confirm SQL migration 18 is installed."); }
-      const nextEditingNames: Record<string, string> = {};
-      profiles.forEach((userProfile) => {
-        nextEditingNames[userProfile.id] = userProfile.name || "";
-      });
-      setEditingUserNames(nextEditingNames);
       try {
         const token = await getAccessToken();
         if (!token) throw new Error("Missing session");
@@ -225,22 +206,6 @@ export default function SettingsPage() {
       setUserManagementMessage(error instanceof Error ? error.message : "Unable to add club.");
     } finally {
       setIsCreatingClub(false);
-    }
-  }
-
-  async function handleClubChange(userId: string, clubId: string) {
-    setIsUpdatingClubUserId(userId);
-    setUserManagementMessage("");
-    try {
-      const updatedProfile = await updateUserClub(userId, clubId || null);
-      setUserProfiles((current) => current.map((profile) =>
-        profile.id === userId ? updatedProfile : profile
-      ));
-      setUserManagementMessage("User club assignment updated.");
-    } catch (error) {
-      setUserManagementMessage(error instanceof Error ? error.message : "Unable to assign club.");
-    } finally {
-      setIsUpdatingClubUserId(undefined);
     }
   }
 
@@ -676,129 +641,6 @@ export default function SettingsPage() {
   }
 
 
-  function handleUserNameInputChange(userId: string, nextName: string) {
-    setEditingUserNames((currentNames) => ({
-      ...currentNames,
-      [userId]: nextName,
-    }));
-  }
-
-  async function handleSaveUserName(userProfile: UserProfile) {
-    setUserManagementMessage("");
-
-    const trimmedName = (editingUserNames[userProfile.id] || "").trim();
-
-    if (!trimmedName) {
-      setUserManagementMessage("Name is required.");
-      return;
-    }
-
-    if (trimmedName === (userProfile.name || "")) {
-      setUserManagementMessage("Name is already up to date.");
-      return;
-    }
-
-    setIsUpdatingNameUserId(userProfile.id);
-
-    try {
-      const updatedProfile = await updateUserName(userProfile.id, trimmedName);
-
-      setUserProfiles((currentProfiles) =>
-        currentProfiles.map((currentProfile) =>
-          currentProfile.id === userProfile.id ? updatedProfile : currentProfile
-        )
-      );
-
-      setEditingUserNames((currentNames) => ({
-        ...currentNames,
-        [updatedProfile.id]: updatedProfile.name || "",
-      }));
-
-      setUserManagementMessage(`${updatedProfile.email} name was updated.`);
-    } catch (error) {
-      console.error("Unable to update user name.", error);
-      setUserManagementMessage(
-        error instanceof Error
-          ? error.message
-          : "Unable to update this user name. Confirm your account is an admin."
-      );
-    } finally {
-      setIsUpdatingNameUserId(undefined);
-    }
-  }
-
-  async function handleRoleChange(userId: string, nextRole: UserRole) {
-    setUserManagementMessage("");
-
-    if (userId === currentUserId) {
-      setUserManagementMessage(
-        "You cannot change your own role here. This prevents accidentally removing your own admin access."
-      );
-      return;
-    }
-
-    setIsUpdatingRoleUserId(userId);
-
-    try {
-      const updatedProfile = await updateUserRole(userId, nextRole);
-
-      setUserProfiles((currentProfiles) =>
-        currentProfiles.map((userProfile) =>
-          userProfile.id === userId ? updatedProfile : userProfile
-        )
-      );
-
-      setUserManagementMessage(
-        `${updatedProfile.email} was updated to ${updatedProfile.role}.`
-      );
-    } catch (error) {
-      console.error("Unable to update role.", error);
-      setUserManagementMessage(
-        "Unable to update this user role. Confirm your account is an admin."
-      );
-    } finally {
-      setIsUpdatingRoleUserId(undefined);
-    }
-  }
-
-  async function handleSharePermissionChange(userId:string, allowed:boolean) {
-    if(!allowed && !window.confirm("Disable activity sharing and revoke this user's active links?"))return;
-    setUpdatingSharePermission(userId);
-    try { await setSharePermission(userId,allowed); setShareDeniedUsers(current=>allowed?current.filter(id=>id!==userId):[...new Set([...current,userId])]); setUserManagementMessage(allowed?"Activity sharing enabled.":"Activity sharing disabled; active links revoked."); }
-    catch(error){setUserManagementMessage(error instanceof Error?error.message:"Unable to update sharing permission.");}
-    finally{setUpdatingSharePermission(null);}
-  }
-
-  async function handleJsonExportPermissionChange(userId: string, allowed: boolean) {
-    if (updatingJsonPermission || !jsonPermissionsLoaded) return;
-    setUpdatingJsonPermission(userId);
-    setUserManagementMessage("");
-    try {
-      await setActivityJsonExportPermission(userId, allowed);
-      setJsonExportUsers(current => allowed ? [...new Set([...current, userId])] : current.filter(id => id !== userId));
-      setUserManagementMessage(`JSON export ${allowed ? "enabled" : "disabled"}.`);
-    } catch (error) {
-      setUserManagementMessage(error instanceof Error ? error.message : "Unable to update JSON export permission.");
-    } finally {
-      setUpdatingJsonPermission(null);
-    }
-  }
-
-  async function handleNoDetailsPermissionChange(userId: string, allowed: boolean) {
-    setIsUpdatingPermissionUserId(userId);
-    setUserManagementMessage("");
-    try {
-      const updated = await updateUserNoDetailsPermission(userId, allowed);
-      setUserProfiles((current) => current.map((user) => user.id === userId ? updated : user));
-      if (userId === currentUserId) setProfile(updated);
-      setUserManagementMessage(`No Activity Details search ${allowed ? "enabled" : "disabled"} for ${updated.email}.`);
-    } catch (error) {
-      setUserManagementMessage(error instanceof Error ? error.message : "Unable to update search permission.");
-    } finally {
-      setIsUpdatingPermissionUserId(undefined);
-    }
-  }
-
   function openResetPassword(userId: string) {
     setDeleteUserId(undefined);
     setResetPasswordUserId(userId);
@@ -941,6 +783,7 @@ export default function SettingsPage() {
 
       setDeleteUserId(undefined);
       setUserManagementMessage("User deleted.");
+      setSelectedUserId(null);setUserDraft(null);
     } catch (error) {
       console.error("Unable to delete user.", error);
       setUserManagementMessage("Unexpected error while deleting user.");
@@ -978,6 +821,43 @@ export default function SettingsPage() {
   const deleteUser = userProfiles.find(
     (userProfile) => userProfile.id === deleteUserId
   );
+
+  const [userQuery,setUserQuery]=useState("");
+  const [userRoleFilter,setUserRoleFilter]=useState("all");
+  const [userSort,setUserSort]=useState("name");
+  const [selectedUserId,setSelectedUserId]=useState<string | null>(null);
+  const [userDraft,setUserDraft]=useState<{name:string;role:UserRole;club:string;search:boolean;json:boolean;share:boolean} | null>(null);
+  const [isSavingProfile,setIsSavingProfile]=useState(false);
+  const profileDialog=useRef<HTMLDialogElement>(null);
+  const selectedUser=userProfiles.find(u=>u.id===selectedUserId);
+  function clubLabel(u:UserProfile){return u.club_id ? clubs.find(c=>c.id===u.club_id)?.name || "Unknown club" : "No Club";}
+  function loginLabel(id:string){return lastLoginUnavailable || !Object.prototype.hasOwnProperty.call(lastLogins,id) ? "Unavailable" : lastLogins[id]===null ? "Never logged in" : new Date(lastLogins[id]!).toLocaleString(undefined,{year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}
+  const visibleUsers=useMemo(()=>userProfiles.filter(u=>(userRoleFilter==="all" || u.role===userRoleFilter) && `${u.name} ${u.email} ${clubLabel(u)}`.toLowerCase().includes(userQuery.trim().toLowerCase())).sort((a,b)=>userSort==="login" ? (Date.parse(lastLogins[b.id] || "") || 0)-(Date.parse(lastLogins[a.id] || "") || 0) : userSort==="email" ? a.email.localeCompare(b.email) : (a.name || "").localeCompare(b.name || "") || a.email.localeCompare(b.email)),[userProfiles,userRoleFilter,userQuery,userSort,clubs,lastLogins]);
+  const draftDirty=Boolean(selectedUser && userDraft && (userDraft.name.trim()!==(selectedUser.name || "") || userDraft.role!==selectedUser.role || userDraft.club!==(selectedUser.club_id || "") || userDraft.search!==(selectedUser.can_search_without_activity_details===true) || (jsonPermissionsLoaded && userDraft.role!=="admin" && userDraft.json!==jsonExportUsers.includes(selectedUser.id)) || (sharePermissionsLoaded && userDraft.share!==!shareDeniedUsers.includes(selectedUser.id))));
+  const profileBusy=isSavingProfile || isResettingPassword || isDeletingUser;
+  useEffect(()=>{const dialog=profileDialog.current;if(selectedUserId && dialog && !dialog.open)dialog.showModal();else if(!selectedUserId && dialog?.open)dialog.close();},[selectedUserId]);
+  function openUserProfile(u:UserProfile){setUserManagementMessage("");setResetPasswordUserId(undefined);setDeleteUserId(undefined);setUserDraft({name:u.name || "",role:u.role,club:u.club_id || "",search:u.can_search_without_activity_details===true,json:jsonExportUsers.includes(u.id),share:!shareDeniedUsers.includes(u.id)});setSelectedUserId(u.id);}
+  function closeUserProfile(){if(profileBusy)return;if((draftDirty || (resetPasswordUserId && resetPasswordValue)) && !window.confirm("Discard unsaved profile changes?"))return;setSelectedUserId(null);setUserDraft(null);setResetPasswordUserId(undefined);setResetPasswordValue("");setDeleteUserId(undefined);}
+  async function saveUserProfile(){
+    if(!selectedUser || !userDraft || profileBusy)return;
+    const u=selectedUser,d=userDraft,id=u.id;
+    if(!d.name.trim()){setUserManagementMessage("Name is required.");return;}
+    if(id===currentUserId && d.role!==u.role){setUserManagementMessage("You cannot change your own role.");return;}
+    if(sharePermissionsLoaded && !d.share && !shareDeniedUsers.includes(id) && !window.confirm("Disable activity sharing and revoke this user's active links?"))return;
+    setIsSavingProfile(true);setUserManagementMessage("");
+    const apply=(updated:UserProfile)=>{setUserProfiles(prev=>prev.map(p=>p.id===id?updated:p));if(id===currentUserId)setProfile(updated);};
+    const completed:string[]=[];
+    try{
+      if(d.name.trim()!==(u.name || "")){apply(await updateUserName(id,d.name.trim()));completed.push("name");}
+      if(d.club!==(u.club_id || "")){apply(await updateUserClub(id,d.club || null));completed.push("club");}
+      if(d.role!==u.role){apply(await updateUserRole(id,d.role));completed.push("role");}
+      if(d.search!==(u.can_search_without_activity_details===true)){apply(await updateUserNoDetailsPermission(id,d.search));completed.push("search permission");}
+      if(jsonPermissionsLoaded && d.role!=="admin" && d.json!==jsonExportUsers.includes(id)){await setActivityJsonExportPermission(id,d.json);setJsonExportUsers(prev=>d.json?[...new Set([...prev,id])]:prev.filter(x=>x!==id));completed.push("JSON permission");}
+      if(sharePermissionsLoaded && d.share!==!shareDeniedUsers.includes(id)){await setSharePermission(id,d.share);setShareDeniedUsers(prev=>d.share?prev.filter(x=>x!==id):[...new Set([...prev,id])]);completed.push("sharing permission");}
+      setUserManagementMessage(`${u.email} profile saved.`);setSelectedUserId(null);setUserDraft(null);setResetPasswordUserId(undefined);setResetPasswordValue("");setDeleteUserId(undefined);
+    }catch(error){setUserManagementMessage(`${completed.length ? `Saved: ${completed.join(", ")}. Remaining changes were not saved. ` : "Unable to save profile. "}${error instanceof Error ? error.message : typeof error==="object" && error && "message" in error ? String(error.message) : "Please retry."}`);}
+    finally{setIsSavingProfile(false);}
+  }
 
   return (
     <ProtectedPage>
@@ -1225,308 +1105,27 @@ export default function SettingsPage() {
                     </div>
                   )}
 
-                  {deleteUser && (
-                    <div className="mt-5 rounded-lg border border-red-200 bg-red-50 p-4">
-                      <div className="flex flex-wrap items-start justify-between gap-4">
-                        <div>
-                          <h4 className="font-bold text-red-900">
-                            Delete User
-                          </h4>
-                          <p className="mt-1 text-sm text-red-800">
-                            Delete {deleteUser.name || deleteUser.email}? This removes their Auth
-                            account and profile row.
-                          </p>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => setDeleteUserId(undefined)}
-                          className="rounded-lg border border-red-300 bg-white px-3 py-2 text-sm font-semibold text-red-800"
-                        >
-                          Cancel
-                        </button>
-                      </div>
-
-                      <div className="mt-4 flex justify-end">
-                        <button
-                          type="button"
-                          onClick={handleConfirmDeleteUser}
-                          disabled={isDeletingUser}
-                          className="rounded-lg bg-red-700 px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
-                        >
-                          {isDeletingUser ? "Deleting..." : "Delete User"}
-                        </button>
-                      </div>
+                  <div className="mt-5 flex flex-wrap items-end gap-3">
+                    <label className="grid flex-1 gap-1 text-sm font-medium">Search users<input value={userQuery} onChange={e=>setUserQuery(e.target.value)} placeholder="Name, email or club" className="min-w-0 rounded-lg border border-slate-300 px-3 py-2" /></label>
+                    <label className="grid gap-1 text-sm font-medium">Role<select value={userRoleFilter} onChange={e=>setUserRoleFilter(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2"><option value="all">All roles</option><option value="admin">Admin</option><option value="user">User</option></select></label>
+                    <label className="grid gap-1 text-sm font-medium">Sort<select value={userSort} onChange={e=>setUserSort(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-2"><option value="name">Name</option><option value="email">Email</option><option value="login">Last login (newest)</option></select></label>
+                  </div>
+                  <p className="mt-3 text-xs text-slate-500">{visibleUsers.length} of {userProfiles.length} users · Click a row to manage the profile.</p>
+                  <div className="mt-2 max-h-[65vh] overflow-auto rounded-lg border border-slate-200">
+                    <div className="sticky top-0 z-10 hidden grid-cols-[minmax(0,1.2fr)_minmax(0,1.7fr)_70px_minmax(0,1fr)_90px_minmax(0,1fr)_16px] gap-3 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 lg:grid">
+                      <div>Name</div><div>Email</div><div>Role</div><div>Club</div><div>Password</div><div>Last Login</div><div />
                     </div>
-                  )}
-
-                  <div className="relative mt-5 overflow-visible rounded-lg border border-slate-200">
-                    <div className="hidden 2xl:grid 2xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1.65fr)_minmax(0,1.05fr)_minmax(0,1.15fr)_minmax(0,0.95fr)_minmax(0,0.55fr)_minmax(0,0.8fr)] gap-3 bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-700">
-                      <div>Name / Edit</div>
-                      <div>Email / Role</div>
-                      <div>Club</div>
-                      <div>Change Role</div>
-                      <div>Password</div>
-                      <div>Actions</div>
-                      <div>Last Login</div>
-                    </div>
-
-                    {isLoadingUsers ? (
-                      <div className="px-4 py-6 text-sm text-slate-500">
-                        Loading users...
-                      </div>
-                    ) : userProfiles.length === 0 ? (
-                      <div className="px-4 py-6 text-sm text-slate-500">
-                        No users found.
-                      </div>
-                    ) : (
-                      userProfiles.map((userProfile) => {
-                        const isCurrentUser = userProfile.id === currentUserId;
-                        const isUpdating =
-                          isUpdatingRoleUserId === userProfile.id;
-
-                        return (
-                          <div
-                            key={userProfile.id}
-                            className="relative grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1.65fr)_minmax(0,1.05fr)_minmax(0,1.15fr)_minmax(0,0.95fr)_minmax(0,0.55fr)_minmax(0,0.8fr)] items-center border-t border-slate-200 px-4 py-4 text-sm"
-                          >
-                            <div className="grid min-w-0 gap-2">
-                              <div className="flex min-w-0 flex-col items-start gap-2">
-                                <input
-                                  type="text"
-                                  value={
-                                    editingUserNames[userProfile.id] ??
-                                    userProfile.name ??
-                                    ""
-                                  }
-                                  onChange={(event) =>
-                                    handleUserNameInputChange(
-                                      userProfile.id,
-                                      event.target.value
-                                    )
-                                  }
-                                  disabled={
-                                    isUpdatingNameUserId === userProfile.id
-                                  }
-                                  className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 disabled:bg-slate-100"
-                                  placeholder="User name"
-                                />
-
-                                <button
-                                  type="button"
-                                  onClick={() => handleSaveUserName(userProfile)}
-                                  disabled={
-                                    isUpdatingNameUserId === userProfile.id ||
-                                    (editingUserNames[userProfile.id] || "").trim() ===
-                                      (userProfile.name || "")
-                                  }
-                                  className="rounded-md border border-blue-300 px-2.5 py-1.5 text-xs font-semibold text-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
-                                >
-                                  {isUpdatingNameUserId === userProfile.id
-                                    ? "Saving..."
-                                    : "Save"}
-                                </button>
-                              </div>
-
-                              {isCurrentUser && (
-                                <div className="text-xs font-semibold text-slate-500">
-                                  Current logged-in user
-                                </div>
-                              )}
-                            </div>
-
-                            <div className="grid min-w-0 gap-2 text-slate-700">
-                              <div className="min-w-0 [overflow-wrap:anywhere]">{userProfile.email}</div>
-                              <div><RoleBadge role={userProfile.role} /></div>
-                            </div>
-
-                            <div className="min-w-0">
-                              <select
-                                value={userProfile.club_id || ""}
-                                onChange={(event) => handleClubChange(userProfile.id, event.target.value)}
-                                disabled={isUpdatingClubUserId === userProfile.id}
-                                className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 disabled:bg-slate-100"
-                              >
-                                <option value="">No Club</option>
-                                {clubs.map((club) => (
-                                  <option key={club.id} value={club.id}>{club.name}</option>
-                                ))}
-                              </select>
-                            </div>
-
-                            <div className="min-w-0">
-                              <select
-                                value={userProfile.role}
-                                disabled={isCurrentUser || isUpdating}
-                                onChange={(event) =>
-                                  handleRoleChange(
-                                    userProfile.id,
-                                    event.target.value as UserRole
-                                  )
-                                }
-                                className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 disabled:bg-slate-100 disabled:text-slate-500"
-                              >
-                                <option value="user">user</option>
-                                <option value="admin">admin</option>
-                              </select>
-
-                              {isCurrentUser && (
-                                <div className="mt-1 text-xs text-slate-500">
-                                  Self-change disabled
-                                </div>
-                              )}
-                              <label className="mt-3 flex items-start gap-2 text-xs text-slate-700">
-                                <input
-                                  type="checkbox"
-                                  className="mt-0.5 h-4 w-4 shrink-0"
-                                  checked={userProfile.can_search_without_activity_details === true}
-                                  disabled={isUpdatingPermissionUserId === userProfile.id}
-                                  onChange={(event) => handleNoDetailsPermissionChange(userProfile.id, event.target.checked)}
-                                />
-                                <span>Can Search Activities Without Details</span>
-                              </label>
-                              <label className="mt-2 flex items-start gap-2 text-xs text-slate-700">
-                                <input
-                                  type="checkbox"
-                                  className="mt-0.5 h-4 w-4 shrink-0"
-                                  checked={userProfile.role === "admin" || jsonExportUsers.includes(userProfile.id)}
-                                  disabled={userProfile.role === "admin" || !jsonPermissionsLoaded || updatingJsonPermission !== null}
-                                  onChange={(event) => void handleJsonExportPermissionChange(userProfile.id, event.target.checked)}
-                                />
-                                <span>Can Export Activities as JSON{userProfile.role === "admin" ? " (Admin)" : ""}</span>
-                              </label>
-                              <label className="mt-2 flex items-start gap-2 text-xs text-slate-700">
-                                <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0" checked={sharePermissionsLoaded && !shareDeniedUsers.includes(userProfile.id)} disabled={!sharePermissionsLoaded || updatingSharePermission !== null} onChange={event=>void handleSharePermissionChange(userProfile.id,event.target.checked)}/>
-                                <span>Can Share Activities Publicly</span>
-                              </label>
-                            </div>
-
-                            <div className="relative grid min-w-0 justify-items-start gap-2">
-                              {userProfile.must_change_password ? (
-                                <span className="rounded-full bg-red-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-red-700">
-                                  Required
-                                </span>
-                              ) : (
-                                <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-emerald-700">
-                                  Complete
-                                </span>
-                              )}
-
-                              <button
-                                type="button"
-                                onClick={() => openResetPassword(userProfile.id)}
-                                disabled={isCurrentUser}
-                                className="rounded-md border border-amber-300 px-2.5 py-1.5 text-xs font-semibold text-amber-700 disabled:opacity-50"
-                              >
-                                Reset Password
-                              </button>
-
-                              {resetPasswordUserId === userProfile.id &&
-                                resetPasswordUser && (
-                                  <form
-                                    onSubmit={handleResetPassword}
-                                    className="absolute bottom-full right-0 z-50 mb-2 w-[min(72rem,calc(100vw-4rem))] rounded-2xl border border-amber-200 bg-amber-50 p-5 shadow-xl"
-                                  >
-                                    <div className="flex flex-wrap items-start justify-between gap-4">
-                                      <div>
-                                        <h4 className="font-bold text-amber-900">
-                                          Reset Password
-                                        </h4>
-                                        <p className="mt-1 text-sm text-amber-800">
-                                          Reset password for {resetPasswordUser.email}.
-                                        </p>
-                                      </div>
-
-                                      <button
-                                        type="button"
-                                        onClick={() =>
-                                          setResetPasswordUserId(undefined)
-                                        }
-                                        className="rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm font-semibold text-amber-800"
-                                      >
-                                        Cancel
-                                      </button>
-                                    </div>
-
-                                    <div className="mt-4 grid gap-4 md:grid-cols-[1fr_auto]">
-                                      <label className="grid gap-1">
-                                        <span className="text-sm font-semibold text-amber-900">
-                                          New Temporary Password
-                                        </span>
-                                        <input
-                                          type="text"
-                                          value={resetPasswordValue}
-                                          onChange={(event) =>
-                                            setResetPasswordValue(
-                                              event.target.value
-                                            )
-                                          }
-                                          disabled={isResettingPassword}
-                                          className="rounded-lg border border-amber-300 px-3 py-2 disabled:bg-slate-100"
-                                          placeholder="Minimum 6 characters"
-                                          autoFocus
-                                        />
-                                      </label>
-
-                                      <div className="flex items-end">
-                                        <button
-                                          type="submit"
-                                          disabled={isResettingPassword}
-                                          className="w-full rounded-lg bg-amber-700 px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
-                                        >
-                                          {isResettingPassword
-                                            ? "Resetting..."
-                                            : "Reset Password"}
-                                        </button>
-                                      </div>
-                                    </div>
-
-                                    <label className="mt-4 flex items-start gap-3 text-sm text-amber-900">
-                                      <input
-                                        type="checkbox"
-                                        checked={resetMustChangePassword}
-                                        onChange={(event) =>
-                                          setResetMustChangePassword(
-                                            event.target.checked
-                                          )
-                                        }
-                                        disabled={isResettingPassword}
-                                        className="mt-1"
-                                      />
-                                      <span>
-                                        Require this user to reset password on
-                                        next login
-                                      </span>
-                                    </label>
-                                  </form>
-                                )}
-                            </div>
-
-                            <div className="flex min-w-0 flex-wrap gap-2">
-                              <button
-                                type="button"
-                                onClick={() => openDeleteUser(userProfile.id)}
-                                disabled={isCurrentUser}
-                                className="rounded-md border border-red-300 px-2.5 py-1.5 text-xs font-semibold text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
-                              >
-                                Delete
-                              </button>
-                            </div>
-
-                            <div className="min-w-0 break-words text-slate-600">
-                              {lastLoginUnavailable || !Object.prototype.hasOwnProperty.call(lastLogins, userProfile.id)
-                                ? "Unavailable"
-                                : lastLogins[userProfile.id] === null
-                                  ? "Never logged in"
-                                  : new Date(lastLogins[userProfile.id]!).toLocaleString(undefined, {
-                                      year: "numeric", month: "short", day: "numeric",
-                                      hour: "numeric", minute: "2-digit",
-                                    })}
-                            </div>
-                          </div>
-                        );
-                      })
-                    )}
+                    {isLoadingUsers ? <p className="p-4 text-sm text-slate-500">Loading users...</p> : visibleUsers.length===0 ? <p className="p-4 text-sm text-slate-500">No users found.</p> : visibleUsers.map(user => (
+                      <button key={user.id} type="button" onClick={()=>openUserProfile(user)} className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-t border-slate-200 px-3 py-3 text-left text-sm hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.7fr)_70px_minmax(0,1fr)_90px_minmax(0,1fr)_16px]" aria-label={`Manage ${user.name || user.email}`}>
+                        <span className="min-w-0 break-words font-semibold">{user.name || "Unnamed user"}{user.id===currentUserId && <span className="block text-[10px] font-normal text-slate-500">Current user</span>}</span>
+                        <span className="col-start-1 row-start-2 min-w-0 text-xs text-slate-600 [overflow-wrap:anywhere] lg:col-auto lg:row-auto">{user.email}</span>
+                        <span className="col-start-2 row-start-1 lg:col-auto lg:row-auto"><RoleBadge role={user.role}/></span>
+                        <span className="min-w-0 break-words text-xs">{clubLabel(user)}</span>
+                        <span className={`text-xs font-semibold ${user.must_change_password ? "text-red-700" : "text-emerald-700"}`}>{user.must_change_password ? "Required" : "Complete"}</span>
+                        <span className="min-w-0 break-words text-xs text-slate-600">{loginLabel(user.id)}</span>
+                        <span className="justify-self-end text-lg text-slate-500" aria-hidden="true">›</span>
+                      </button>
+                    ))}
                   </div>
                 </>
               )}
@@ -1896,6 +1495,148 @@ export default function SettingsPage() {
             </section>
           </div>}
         </section>
+        <dialog ref={profileDialog} aria-labelledby="user-profile-title" onCancel={e=>{e.preventDefault();closeUserProfile();}} className="m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-xl border border-slate-200 p-0 text-slate-900 shadow-2xl backdrop:bg-slate-900/50">
+          {selectedUser && userDraft && <div className="flex max-h-[92dvh] flex-col">
+            <header className="flex shrink-0 items-center justify-between gap-3 bg-[#0d2140] px-5 py-3 text-white"><h2 id="user-profile-title" className="font-bold">User Profile</h2><button type="button" onClick={closeUserProfile} disabled={profileBusy} aria-label="Close user profile" className="rounded px-2 text-xl disabled:opacity-50">×</button></header>
+            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5">
+              <div><h3 className="break-words text-lg font-bold">{selectedUser.name || selectedUser.email}</h3><p className="break-all text-sm text-slate-600">{selectedUser.email}</p><p className="mt-1 text-xs text-slate-500">Last login: {loginLabel(selectedUser.id)}{selectedUser.id===currentUserId ? " · Current user" : ""}</p></div>
+              {userManagementMessage && <p role="status" className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800">{userManagementMessage}</p>}
+              <fieldset disabled={profileBusy || Boolean(resetPasswordUserId || deleteUserId)} className="space-y-4 disabled:opacity-70">
+                <section className="space-y-3 border-t pt-3"><h4 className="font-bold text-[#0d2140]">Account Information</h4>
+                  <label className="grid gap-1 text-sm font-medium">Full Name<input value={userDraft.name} onChange={e=>setUserDraft({...userDraft,name:e.target.value})} className="rounded-lg border border-slate-300 px-3 py-2"/></label>
+                  <div className="grid gap-3 sm:grid-cols-2"><label className="grid gap-1 text-sm font-medium">Role<select value={userDraft.role} disabled={selectedUser.id===currentUserId} onChange={e=>setUserDraft({...userDraft,role:e.target.value as UserRole})} className="rounded-lg border border-slate-300 px-3 py-2 disabled:bg-slate-100"><option value="user">user</option><option value="admin">admin</option></select>{selectedUser.id===currentUserId && <span className="text-xs text-slate-500">Self-change disabled</span>}</label>
+                  <label className="grid gap-1 text-sm font-medium">Club<select value={userDraft.club} onChange={e=>setUserDraft({...userDraft,club:e.target.value})} className="min-w-0 rounded-lg border border-slate-300 px-3 py-2"><option value="">No Club</option>{userDraft.club && !clubs.some(c=>c.id===userDraft.club) && <option value={userDraft.club}>Unknown club</option>}{clubs.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label></div>
+                </section>
+                <section className="space-y-3 border-t pt-3"><h4 className="font-bold text-[#0d2140]">User Permissions</h4>
+                  <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={userDraft.search} onChange={e=>setUserDraft({...userDraft,search:e.target.checked})} className="mt-1 h-4 w-4"/><span>Can Search Activities Without Details</span></label>
+                  <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={userDraft.role==="admin" || userDraft.json} disabled={userDraft.role==="admin" || !jsonPermissionsLoaded} onChange={e=>setUserDraft({...userDraft,json:e.target.checked})} className="mt-1 h-4 w-4"/><span>Can Export Activities as JSON{userDraft.role==="admin" ? " (Admin)" : ""}{!jsonPermissionsLoaded && <span className="block text-xs text-slate-500">Permission unavailable</span>}</span></label>
+                  <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={sharePermissionsLoaded && userDraft.share} disabled={!sharePermissionsLoaded} onChange={e=>setUserDraft({...userDraft,share:e.target.checked})} className="mt-1 h-4 w-4"/><span>Can Share Activities Publicly{!sharePermissionsLoaded && <span className="block text-xs text-slate-500">Permission unavailable</span>}</span></label>
+                </section>
+              </fieldset>
+              <section className="border-t pt-3"><h4 className="font-bold text-[#0d2140]">Password Management</h4><div className="mt-2 flex items-center justify-between gap-3"><span className={`text-sm font-semibold ${selectedUser.must_change_password ? "text-red-700":"text-emerald-700"}`}>{selectedUser.must_change_password ? "Required":"Complete"}</span><button type="button" disabled={profileBusy || selectedUser.id===currentUserId || draftDirty || Boolean(deleteUserId)} onClick={()=>openResetPassword(selectedUser.id)} className="rounded-lg border border-amber-300 px-3 py-2 text-sm font-semibold text-amber-700 disabled:opacity-50">Reset Password</button></div>
+              {resetPasswordUserId === selectedUser.id &&
+                                resetPasswordUser && (
+                                  <form
+                                    onSubmit={handleResetPassword}
+                                    className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-4"
+                                  >
+                                    <div className="flex flex-wrap items-start justify-between gap-4">
+                                      <div>
+                                        <h4 className="font-bold text-amber-900">
+                                          Reset Password
+                                        </h4>
+                                        <p className="mt-1 text-sm text-amber-800">
+                                          Reset password for {resetPasswordUser.email}.
+                                        </p>
+                                      </div>
+
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setResetPasswordUserId(undefined)
+                                        }
+                                        disabled={isResettingPassword}
+                                        className="rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm font-semibold text-amber-800"
+                                      >
+                                        Cancel
+                                      </button>
+                                    </div>
+
+                                    <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_auto]">
+                                      <label className="grid gap-1">
+                                        <span className="text-sm font-semibold text-amber-900">
+                                          New Temporary Password
+                                        </span>
+                                        <input
+                                          type="text"
+                                          value={resetPasswordValue}
+                                          onChange={(event) =>
+                                            setResetPasswordValue(
+                                              event.target.value
+                                            )
+                                          }
+                                          disabled={isResettingPassword}
+                                          className="rounded-lg border border-amber-300 px-3 py-2 disabled:bg-slate-100"
+                                          placeholder="Minimum 6 characters"
+                                          autoFocus
+                                        />
+                                      </label>
+
+                                      <div className="flex items-end">
+                                        <button
+                                          type="submit"
+                                          disabled={isResettingPassword}
+                                          className="w-full rounded-lg bg-amber-700 px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+                                        >
+                                          {isResettingPassword
+                                            ? "Resetting..."
+                                            : "Reset Password"}
+                                        </button>
+                                      </div>
+                                    </div>
+
+                                    <label className="mt-4 flex items-start gap-3 text-sm text-amber-900">
+                                      <input
+                                        type="checkbox"
+                                        checked={resetMustChangePassword}
+                                        onChange={(event) =>
+                                          setResetMustChangePassword(
+                                            event.target.checked
+                                          )
+                                        }
+                                        disabled={isResettingPassword}
+                                        className="mt-1"
+                                      />
+                                      <span>
+                                        Require this user to reset password on
+                                        next login
+                                      </span>
+                                    </label>
+                                  </form>
+                                )}
+              </section>
+              <section className="border-t pt-3"><div className="flex items-center justify-between gap-3"><div><h4 className="font-bold text-red-700">Delete User</h4><p className="text-xs text-slate-500">Permanently remove this account.</p></div><button type="button" disabled={profileBusy || selectedUser.id===currentUserId || draftDirty || Boolean(resetPasswordUserId)} onClick={()=>openDeleteUser(selectedUser.id)} className="rounded-lg border border-red-300 px-3 py-2 text-sm font-semibold text-red-700 disabled:opacity-50">Delete User</button></div>
+              {deleteUser && (
+                    <div className="mt-5 rounded-lg border border-red-200 bg-red-50 p-4">
+                      <div className="flex flex-wrap items-start justify-between gap-4">
+                        <div>
+                          <h4 className="font-bold text-red-900">
+                            Delete User
+                          </h4>
+                          <p className="mt-1 text-sm text-red-800">
+                            Delete {deleteUser.name || deleteUser.email}? This removes their Auth
+                            account and profile row.
+                          </p>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => setDeleteUserId(undefined)}
+                          disabled={isDeletingUser}
+                          className="rounded-lg border border-red-300 bg-white px-3 py-2 text-sm font-semibold text-red-800"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+
+                      <div className="mt-4 flex justify-end">
+                        <button
+                          type="button"
+                          onClick={handleConfirmDeleteUser}
+                          disabled={isDeletingUser}
+                          className="rounded-lg bg-red-700 px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                          {isDeletingUser ? "Deleting..." : "Delete User"}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+              </section>
+              {draftDirty && <p className="text-xs text-slate-500">Save or cancel profile changes before resetting a password or deleting a user.</p>}
+            </div>
+            <footer className="flex shrink-0 justify-end gap-2 border-t bg-slate-50 px-5 py-3"><button type="button" onClick={closeUserProfile} disabled={profileBusy} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold disabled:opacity-50">Cancel</button><button type="button" onClick={()=>void saveUserProfile()} disabled={profileBusy || !draftDirty || Boolean(resetPasswordUserId || deleteUserId)} className="rounded-lg bg-[#0d2140] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{isSavingProfile ? "Saving...":"Save Changes"}</button></footer>
+          </div>}
+        </dialog>
       </main>
     </ProtectedPage>
   );
