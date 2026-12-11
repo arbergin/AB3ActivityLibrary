@@ -433,6 +433,21 @@ export async function updateSupabaseActivityPreviewMetadata(
   return savedActivity;
 }
 
+// Update only the details field; do not rewrite the diagram, storage file or metadata.
+export async function updateSupabaseActivityDetails(activityId: string, details: string): Promise<Activity> {
+  if (!isUuid(activityId)) throw new Error("Invalid activity ID.");
+  const { data, error } = await supabase.from("activities")
+    .update({ activity_details: details || null, updated_at: new Date().toISOString() })
+    .eq("id", activityId)
+    .eq("is_curriculum_activity", false)
+    .select("*").single();
+  if (error) throw new Error(error.message || "Activity details could not be saved.");
+  const row = data as SupabaseActivityRow;
+  const saved = supabaseRowToActivity(row);
+  saved.previewDataUrl = getPublicActivityFileUrl(row.file_path || undefined, row.file_bucket || ACTIVITY_FILES_BUCKET);
+  return saved;
+}
+
 export async function updateSupabaseActivity(
   activity: Activity
 ): Promise<Activity> {

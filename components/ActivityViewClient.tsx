@@ -22,10 +22,12 @@ import {
   duplicateSupabaseActivity,
   getSupabaseActivityById,
   updateSupabaseActivityPreviewMetadata,
+  updateSupabaseActivityDetails,
 } from "@/lib/supabaseActivities";
 import type { Activity, ActivityCreatorFrame } from "@/types/activity";
 import { getActivityCreatorFrames } from "@/lib/activityCreatorFrames";
 import { canManageActivity } from "@/lib/activityPermissions";
+import ActivityDetailsEditor from "@/components/ActivityDetailsEditor";
 import ActivityDetailsMarkdown from "@/components/ActivityDetailsMarkdown";
 import {
   getCurrentUserProfile,
@@ -927,6 +929,11 @@ export default function ActivityViewClient({
   const [metadataDraft, setMetadataDraft] = useState<InlineMetadataDraft | null>(null);
   const [isSavingMetadata, setIsSavingMetadata] = useState(false);
   const [metadataMessage, setMetadataMessage] = useState("");
+  const [isEditingDetails, setIsEditingDetails] = useState(false);
+  const [detailsDraft, setDetailsDraft] = useState("");
+  const [isSavingDetails, setIsSavingDetails] = useState(false);
+  const [detailsMessage, setDetailsMessage] = useState("");
+  const hasUnsavedDetails = isEditingDetails && detailsDraft !== (activity?.activityDetails ?? "");
 
   useEffect(() => {
     if (activity) {
@@ -935,6 +942,9 @@ export default function ActivityViewClient({
       setMetadataDraft(null);
     }
     setMetadataMessage("");
+    setIsEditingDetails(false);
+    setDetailsDraft("");
+    setDetailsMessage("");
   }, [activity?.id]);
 
   const hasUnsavedMetadataChanges = useMemo(() => {
@@ -949,18 +959,18 @@ export default function ActivityViewClient({
   }, [activity, metadataDraft]);
 
   function confirmDiscardMetadataChanges() {
-    if (!hasUnsavedMetadataChanges) {
+    if (!hasUnsavedMetadataChanges && !hasUnsavedDetails && !isSavingDetails && !isSavingMetadata) {
       return true;
     }
 
     return window.confirm(
-      "You have unsaved metadata changes. Leave without saving?"
+      "You have unsaved activity changes. Leave without saving?"
     );
   }
 
   useEffect(() => {
     function handleBeforeUnload(event: BeforeUnloadEvent) {
-      if (!hasUnsavedMetadataChanges) {
+      if (!hasUnsavedMetadataChanges && !hasUnsavedDetails && !isSavingDetails && !isSavingMetadata) {
         return;
       }
 
@@ -969,7 +979,7 @@ export default function ActivityViewClient({
     }
 
     function handleLinkClick(event: MouseEvent) {
-      if (!hasUnsavedMetadataChanges) {
+      if (!hasUnsavedMetadataChanges && !hasUnsavedDetails && !isSavingDetails && !isSavingMetadata) {
         return;
       }
 
@@ -1004,7 +1014,7 @@ export default function ActivityViewClient({
       window.removeEventListener("beforeunload", handleBeforeUnload);
       document.removeEventListener("click", handleLinkClick, true);
     };
-  }, [hasUnsavedMetadataChanges]);
+  }, [hasUnsavedMetadataChanges, hasUnsavedDetails, isSavingDetails, isSavingMetadata]);
 
   async function recordActivityOpen(activityIdToRecord: string) {
     const { data } = await supabase.auth.getSession();
@@ -1125,6 +1135,7 @@ export default function ActivityViewClient({
       activitySource !== "supabase" ||
       !metadataDraft ||
       isSavingMetadata ||
+      isSavingDetails ||
       !canManageCurrentActivity
     ) {
       return;
@@ -1175,6 +1186,36 @@ export default function ActivityViewClient({
   }
 
 
+  async function handleSaveDetails() {
+    if (!activity || activitySource !== "supabase" || !canManageCurrentActivity || !isEditingDetails || isSavingDetails || isSavingMetadata) return;
+    if (!hasUnsavedDetails) {
+      setIsEditingDetails(false);
+      return;
+    }
+    setIsSavingDetails(true);
+    setDetailsMessage("");
+    try {
+      const updated = await updateSupabaseActivityDetails(activity.id, detailsDraft);
+      setActivity(updated);
+      setIsEditingDetails(false);
+      setDetailsMessage("Details saved.");
+      router.refresh();
+    } catch (error) {
+      console.error("Unable to save activity details.", error);
+      setDetailsMessage(error instanceof Error ? error.message : "Activity details could not be saved. Please try again.");
+    } finally {
+      setIsSavingDetails(false);
+    }
+  }
+
+  function cancelDetailsEditing() {
+    if (isSavingDetails) return;
+    if (hasUnsavedDetails && !window.confirm("Discard unsaved activity details?")) return;
+    setIsEditingDetails(false);
+    setDetailsDraft("");
+    setDetailsMessage("");
+  }
+
   async function handleCreateCopy() {
     if (!confirmDiscardMetadataChanges()) {
       return;
@@ -1202,6 +1243,7 @@ export default function ActivityViewClient({
 
 
   function handleDeleteClick() {
+    if (!confirmDiscardMetadataChanges()) return;
     setDownloadMessage("");
     setActionMessage("");
 
@@ -1309,7 +1351,7 @@ export default function ActivityViewClient({
             <div className="flex flex-wrap gap-3">
               <button
                 type="button"
-                onClick={() => router.push("/search")}
+                onClick={() => { if (confirmDiscardMetadataChanges()) router.push("/search"); }}
                 className="rounded-lg border border-slate-300 bg-white px-4 py-2 font-semibold text-slate-700"
               >
                 Close
@@ -1492,13 +1534,13 @@ export default function ActivityViewClient({
                     canEdit={canManageCurrentActivity && activitySource === "supabase"}
                     draft={metadataDraft}
                     onDraftChange={setMetadataDraft}
-                    disabled={isSavingMetadata}
+                    disabled={isSavingMetadata || isSavingDetails}
                   />
                 )}
 
                 {canManageCurrentActivity && activitySource === "supabase" && (
                   <div className="-mt-3 flex flex-wrap items-center justify-end gap-2">
-                    <button type="button" onClick={handleSaveMetadata} disabled={isSavingMetadata || !metadataDraft} className="rounded border border-[#0d2140] bg-[#0d2140] px-4 py-1 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60">
+                    <button type="button" onClick={handleSaveMetadata} disabled={isSavingMetadata || isSavingDetails || !metadataDraft} className="rounded border border-[#0d2140] bg-[#0d2140] px-4 py-1 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60">
                       {isSavingMetadata ? "Saving..." : "Save"}
                     </button>
                   </div>
@@ -1506,13 +1548,29 @@ export default function ActivityViewClient({
                 {metadataMessage && <div role="status" className={`-mt-3 text-xs ${metadataMessage === "Metadata saved." ? "text-blue-700" : "text-red-700"}`}>{metadataMessage}</div>}
 
                 <div>
-                  <div className="font-semibold text-slate-700">
-                    Activity Details
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-semibold text-slate-700">Activity Details</div>
+                    {canManageCurrentActivity && activitySource === "supabase" && (
+                      isEditingDetails ? (
+                        <div className="flex items-center gap-1.5">
+                          <button type="button" onClick={cancelDetailsEditing} disabled={isSavingDetails} className="h-7 rounded border border-slate-300 bg-white px-2 text-xs font-semibold text-slate-700 disabled:opacity-60">Cancel</button>
+                          <button type="button" onClick={handleSaveDetails} disabled={isSavingDetails || isSavingMetadata} className="h-7 rounded bg-[#0d2140] px-3 text-xs font-semibold text-white disabled:opacity-60">{isSavingDetails ? "Saving..." : "Save Details"}</button>
+                        </div>
+                      ) : (
+                        <button type="button" title="Edit activity details" aria-label="Edit activity details" disabled={isSavingMetadata} onClick={() => { setDetailsDraft(activity.activityDetails ?? ""); setDetailsMessage(""); setIsEditingDetails(true); }} className="inline-flex h-7 w-7 items-center justify-center rounded border border-slate-300 bg-white text-[#0d2140] hover:bg-slate-100 disabled:opacity-60">
+                          <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5"/></svg>
+                        </button>
+                      )
+                    )}
                   </div>
-                  <ActivityDetailsMarkdown
-                    value={activity.activityDetails}
-                    className="mt-1 text-slate-600"
-                  />
+                  {detailsMessage && <div role="status" className={`mt-1 text-xs ${detailsMessage === "Details saved." ? "text-blue-700" : "text-red-700"}`}>{detailsMessage}</div>}
+                  {isEditingDetails && canManageCurrentActivity && activitySource === "supabase" ? (
+                    <div className="mt-2">
+                      <ActivityDetailsEditor value={detailsDraft} onChange={setDetailsDraft} disabled={isSavingDetails} expanded placeholder="Describe setup, rules, coaching points, progressions, or constraints." />
+                    </div>
+                  ) : (
+                    <ActivityDetailsMarkdown value={activity.activityDetails} className="mt-1 text-slate-600" />
+                  )}
                 </div>
 
                 <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
@@ -1550,7 +1608,7 @@ export default function ActivityViewClient({
                     <button
                       type="button"
                       onClick={handleSaveMetadata}
-                      disabled={isSavingMetadata || !metadataDraft}
+                      disabled={isSavingMetadata || isSavingDetails || !metadataDraft}
                       className="rounded-lg bg-[#0d2140] px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {isSavingMetadata ? "Saving..." : "Save"}

@@ -11,7 +11,7 @@ type ActivityDetailsEditorProps = {
   placeholder?: string;
 };
 
-type FormatCommand = "bold" | "italic" | "underline" | "insertUnorderedList";
+type FormatCommand = "bold" | "italic" | "underline" | "insertUnorderedList" | "insertOrderedList" | "undo" | "redo";
 
 function escapeHtml(value: string) {
   return value
@@ -41,12 +41,14 @@ function markdownToHtml(value: string) {
   const lines = normalized.split("\n");
   const output: string[] = [];
   let bulletItems: string[] = [];
+  let listType: "ul" | "ol" = "ul";
+  let listStart = 1;
 
   function flushBullets() {
     if (bulletItems.length === 0) return;
 
     output.push(
-      `<ul>${bulletItems.map((item) => `<li>${renderInlineMarkdown(item)}</li>`).join("")}</ul>`
+      `<${listType}${listType === "ol" ? ` start="${listStart}"` : ""}>${bulletItems.map((item) => `<li>${renderInlineMarkdown(item)}</li>`).join("")}</${listType}>`
     );
     bulletItems = [];
   }
@@ -54,8 +56,13 @@ function markdownToHtml(value: string) {
   lines.forEach((line) => {
     const bulletMatch = line.match(/^\s*[-*]\s+(.+)$/);
 
-    if (bulletMatch) {
-      bulletItems.push(bulletMatch[1]);
+    const numbered = line.match(/^\s*(\d+)\.\s+(.+)$/);
+    if (bulletMatch || numbered) {
+      const nextType = numbered ? "ol" : "ul";
+      const number = numbered ? Number(numbered[1]) : 1;
+      if (listType !== nextType || (numbered && bulletItems.length && number !== listStart + bulletItems.length)) flushBullets();
+      if (!bulletItems.length) { listType = nextType; listStart = number; }
+      bulletItems.push(numbered ? numbered[2] : bulletMatch![1]);
       return;
     }
 
@@ -137,10 +144,12 @@ function serializeBlockNodes(nodes: Node[], inherited: InlineStyle = NO_STYLE): 
 
     if (tag === "ul" || tag === "ol") {
       flushInline();
+      let number = tag === "ol" ? (node as HTMLOListElement).start : 1;
       for (const item of Array.from(node.children)) {
         if (!(item instanceof HTMLElement)) continue;
         const itemText = serializeInlineNode(item, style).replace(/\n/g, " ").trim();
-        if (itemText) lines.push(`- ${itemText}`);
+        if (itemText) lines.push(`${tag === "ol" ? `${number}.` : "-"} ${itemText}`);
+        number++;
       }
       continue;
     }
@@ -270,6 +279,9 @@ export default function ActivityDetailsEditor({
         >
           • List
         </button>
+        {([['insertOrderedList', '1. List', 'Numbered list'], ['undo', '↶', 'Undo'], ['redo', '↷', 'Redo']] as const).map(([command, label, title]) => (
+          <button key={command} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => applyFormat(command)} disabled={disabled} title={title} aria-label={title} className="flex h-8 min-w-8 items-center justify-center rounded border border-slate-300 bg-white px-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-50">{label}</button>
+        ))}
       </div>
 
       <div className="relative">
@@ -284,7 +296,6 @@ export default function ActivityDetailsEditor({
           contentEditable={!disabled}
           suppressContentEditableWarning
           onInput={emitMarkdown}
-          onBlur={emitMarkdown}
           onMouseDown={(event) => event.stopPropagation()}
           onClick={(event) => event.stopPropagation()}
           onKeyDown={(event) => event.stopPropagation()}
