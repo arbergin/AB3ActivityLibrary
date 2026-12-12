@@ -1,10 +1,10 @@
 import type {Activity} from '@/types/activity';
-import {getCurriculumAssociations,developmentSlug} from '@/lib/curriculumDatabase';
+import {getCurriculumAssociations,developmentSlug,type CurriculumAssociation} from '@/lib/curriculumDatabase';
 import {supabase} from '@/lib/supabaseClient';
 import {supabaseRowToActivity,type SupabaseActivityRow} from '@/types/supabaseActivity';
 import {getPublicActivityFileUrl} from '@/lib/supabaseActivities';
 
-// Phrase matching is deliberately soccer-specific; selected development level is not a filter yet.
+// Phrase matching is deliberately soccer-specific; development level is selected using curriculum associations.
 export type Challenge = {example:string; pattern:RegExp; focus:string[]; point:string; question:string};
 const challenge=(example:string,pattern:RegExp,focus:string,point:string,question:string):Challenge=>({example,pattern,focus:focus.split('|'),point,question});
 export const challenges:Challenge[]=[
@@ -46,15 +46,26 @@ const stop=new Set('a an the my our we they team teams player players are is do 
 const tokens=(s:string)=>[...new Set(norm(s).split(' ').filter(w=>w.length>2&&!stop.has(w)))];
 const contains=(text:string,phrase:string)=>` ${norm(text)} `.includes(` ${norm(phrase)} `);
 export function identifyChallenges(text:string){const clean=text.toLowerCase().replace(/[’']/g,'');return challenges.filter(c=>clean.includes(c.example.toLowerCase().replace(/[’']/g,''))||c.pattern.test(clean));}
-export async function loadCoachingCandidates(age:string):Promise<Candidate[]>{
- const links=(await getCurriculumAssociations()).filter(c=>c.curriculum===developmentSlug&&c.ageGroup===age&&c.proficiency==='Intermediate');
+export const coachingLevels=['Beginner','Intermediate','Advanced'] as const;
+export const coachingAges=['U8','U9','U10','U11','U12','U13'] as const;
+export type CoachingSource={age:string;level:string};
+export const coachingSourceKey=(age:string,level:string)=>`${age}|${level}`;
+export function coachingSourceOrder(age:string,level:string):CoachingSource[]{
+ if(!coachingAges.some(a=>a===age)||!coachingLevels.some(l=>l===level))return [];
+ const target=Number(age.slice(1));
+ const ordered=[...coachingAges].sort((a,b)=>Math.abs(Number(a.slice(1))-target)-Math.abs(Number(b.slice(1))-target)||Number(a.slice(1))-Number(b.slice(1)));
+ const same=level==='Beginner'?['Beginner','Intermediate','Advanced']:level==='Advanced'?['Advanced','Intermediate','Beginner']:['Intermediate','Beginner','Advanced'];
+ return ordered.flatMap(a=>(a===age?same:Number(a.slice(1))<target?['Advanced','Intermediate','Beginner']:['Beginner','Intermediate','Advanced']).map(l=>({age:a,level:l})));
+}
+export async function loadCoachingCandidates(age:string,level:string='Intermediate',associations?:CurriculumAssociation[]):Promise<Candidate[]>{
+ const links=(associations??await getCurriculumAssociations()).filter(c=>c.curriculum===developmentSlug&&c.ageGroup===age&&c.proficiency===level);
  const map=new Map<string,Set<string>>(); for(const l of links){if(!map.has(l.activityId))map.set(l.activityId,new Set());map.get(l.activityId)!.add(l.competency);}
  const ids=[...map.keys()];const out:Candidate[]=[];
  for(let i=0;i<ids.length;i+=25){const {data,error}=await supabase.from('activities').select('*').in('id',ids.slice(i,i+25)).eq('hidden',false).eq('is_curriculum_activity',true);if(error)throw error;for(const row of (data||[]) as SupabaseActivityRow[]){if(!row.curriculum_template_key?.startsWith(`${developmentSlug}/`))continue;out.push({activity:{...supabaseRowToActivity(row),previewDataUrl:getPublicActivityFileUrl(row.file_path||undefined,row.file_bucket)},competencies:[...(map.get(row.id)||[])]});}}
  return out;
 }
 export const coachingSessionKey=(items:Recommendation[])=>JSON.stringify(items.slice(0,3).map(r=>r.activity.id));
-export function rankCoachingCandidates(text:string,candidates:Candidate[],excludedSessions:ReadonlySet<string>=new Set()){
+export function rankCoachingCandidates(text:string,candidates:Candidate[],excludedSessions:ReadonlySet<string>=new Set(),seenActivities:ReadonlySet<string>=new Set()){
  const issues=identifyChallenges(text);const focus=[...new Set(issues.flatMap(c=>c.focus))];const words=tokens(text);
  const ranked:Recommendation[]=candidates.flatMap(c=>{
   const matched=c.competencies.filter(k=>focus.some(f=>norm(k)===norm(f)));
@@ -71,13 +82,15 @@ export function rankCoachingCandidates(text:string,candidates:Candidate[],exclud
  const top=ranked[0];if(!top)return {issues,focus,results:ranked,progression:false};
  // Choose a coherent trio, preferring the same recognized challenge and increasing size.
  const size=(r:Recommendation)=>Number(r.activity.numberOfPlayers)||0;
- const pool=ranked.filter(r=>size(r)>0&&r.score>=Math.max(3,top.score*.32)).slice(0,60);
+ const qualified=ranked.filter(r=>size(r)>0&&r.score>=Math.max(3,top.score*.32));
+ const pool=qualified;
  const game=(r:Recommendation)=>/\b(game|match|scrimmage|goals?|end zones?)\b/i.test(r.activity.activityName+' '+(r.activity.activityDetails||''))&&/\b(defend\w*|opponent\w*|teams?|possession)\b/i.test(r.activity.activityDetails||'');
+ const games=new Set(pool.filter(game).map(r=>r.activity.id));
  let best:Recommendation[]=[];let bestScore=-Infinity;let overallBestScore=-Infinity;
- for(const a of pool)for(const b of pool){if(size(a)>=size(b))continue;for(const c of pool){if(size(b)>=size(c)||!game(c))continue;const shared=a.matched.filter(k=>b.matched.includes(k)&&c.matched.includes(k));const sameIssue=issues.some(issue=>[a,b,c].every(r=>r.matched.some(k=>issue.focus.includes(k))));if(!shared.length&&!sameIssue)continue;const s=a.score+b.score+c.score+(game(a)?4:0)+shared.length*5+Math.min(size(c)-size(a),10);overallBestScore=Math.max(overallBestScore,s);if(s>bestScore&&!excludedSessions.has(coachingSessionKey([a,b,c]))){bestScore=s;best=[a,b,c];}}}
+ for(const a of pool)for(const b of pool){if(size(a)>=size(b))continue;for(const c of pool){if(size(b)>=size(c)||!games.has(c.activity.id))continue;const shared=a.matched.filter(k=>b.matched.includes(k)&&c.matched.includes(k));const sameIssue=issues.some(issue=>[a,b,c].every(r=>r.matched.some(k=>issue.focus.includes(k))));if(!shared.length&&!sameIssue)continue;const s=a.score+b.score+c.score+(games.has(a.activity.id)?4:0)+shared.length*5+Math.min(size(c)-size(a),10);overallBestScore=Math.max(overallBestScore,s);if(s>bestScore&&![a,b,c].some(r=>seenActivities.has(r.activity.id))&&!excludedSessions.has(coachingSessionKey([a,b,c]))){bestScore=s;best=[a,b,c];}}}
  // Alternatives must retain at least 85% of the original best trio score.
- if(excludedSessions.size&&bestScore<overallBestScore*.85)best=[];
- const ids=new Set(best.map(r=>r.activity.id));const results=best.length===3?[...best.map((r,i)=>({...r,stage:['Initial Play','Focused Practice','Final Play'][i]})),...ranked.filter(r=>!ids.has(r.activity.id))]:ranked;
+ if((excludedSessions.size||seenActivities.size)&&bestScore<overallBestScore*.85)best=[];
+ const ids=new Set(best.map(r=>r.activity.id));const results=best.length===3?[...best.map((r,i)=>({...r,stage:['Initial Play','Focused Practice','Final Play'][i]})),...ranked.filter(r=>!ids.has(r.activity.id)&&!seenActivities.has(r.activity.id))]:ranked.filter(r=>!seenActivities.has(r.activity.id));
  return {issues,focus,results,progression:best.length===3};
 }
 
