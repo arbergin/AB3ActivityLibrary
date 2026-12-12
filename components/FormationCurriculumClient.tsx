@@ -17,6 +17,31 @@ function listFromGuidance(guidance:string, label:string):string[] {
   const line=guidance.split("\n").find(x=>x.startsWith(label+": "));
   return line ? line.slice(label.length+2).split(";").map(x=>x.trim()).filter(Boolean) : [];
 }
+// Display formatting only: retain the original milestone for session copying and exports.
+function PracticeSummary({guidance}:{guidance:string}) {
+  const sections: {label:string; body:string}[] = [];
+  const labels = /^(90-minute session objective|Previously learned|Session timing|Success indicators|Development references|References|Game phase|Principles|Subprinciples|Warm-up|Cooldown|Cool-down)\s*(?::\s*(.*))?$/i;
+  for (const raw of guidance.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    // The original timing paragraph begins with Warm-up, but is not the warm-up guidance.
+    const timing = /^(?:Warm-up:\s*\d+\s*min\b|Session timing:)/i.test(line) && /Activity 1:/i.test(line);
+    const match = line.match(labels);
+    if (timing) {
+      sections.push({label:"Session timing",body:line.replace(/^Session timing:\s*/i,"")});
+    } else if (match) {
+      sections.push({label:match[1],body:match[2]||""});
+    } else if (sections.length) {
+      const last=sections[sections.length-1];
+      last.body += (last.body ? "\n" : "") + line;
+    } else {
+      sections.push({label:"",body:line});
+    }
+  }
+  return <div className="space-y-2 rounded-lg border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-800">
+    {sections.filter(s=>!/^(Development references|References|Warm-up|Cooldown|Cool-down)$/i.test(s.label)).map((s,i)=><p key={i} className="whitespace-pre-line">{s.label&&<><strong className="font-semibold">{s.label}:</strong>{" "}</>}{s.body}</p>)}
+  </div>;
+}
 function Practice({row}:{row:CurriculumCompetency}) {
   const [expanded,setExpanded]=useState(false);
   const [records,setRecords]=useState<Activity[]|null>(null);
@@ -62,7 +87,7 @@ function Practice({row}:{row:CurriculumCompetency}) {
     {copyError&&<p className="px-4 pb-3 text-sm text-red-700" role="alert">{copyError}</p>}
     {copied&&<p className="px-4 pb-3 text-sm text-emerald-800" role="status">Private session created. <Link className="font-semibold underline" href={`/sessions/${copied}`}>Open Session</Link></p>}
     <div id={`formation-practice-${row.id}`} hidden={!expanded}>{expanded&&<div className="space-y-4 border-t border-slate-200 bg-slate-50 p-4">
-      <div className="rounded-lg border border-slate-200 bg-white p-4 text-sm whitespace-pre-line leading-relaxed">{row.milestone}</div>
+      <PracticeSummary guidance={row.milestone}/>
       {loadError&&<div role="alert" className="text-sm text-red-700">{loadError} <button type="button" className="underline" onClick={()=>setRevision(x=>x+1)}>Retry</button></div>}
       <CurriculumActivityCards competency={row.competency_name} records={records||[]} loading={loading} error={!!loadError} showIntro={false} formationLayout/>
     </div>}</div>
