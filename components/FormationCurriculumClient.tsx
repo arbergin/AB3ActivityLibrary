@@ -1,5 +1,6 @@
 "use client";
 
+import FormationThemeGroups, {formatFormationWeek} from "./FormationThemeGroups";
 import Link from "next/link";
 import {useEffect, useRef, useState} from "react";
 import {CurriculumActivityCards} from "./CurriculumActivities";
@@ -76,14 +77,14 @@ export default function FormationCurriculumClient({slug}:{slug:string}) {
       <CurriculumPdfExport slug={slug} name={catalog.name} description={catalog.description} age="Not Applicable" level="Not Applicable" area={active} areas={weeks} categoryOnly ready={!!active&&!status} matrixFor={(_area,cs)=>({headers:["Practice"],rows:cs.map(c=>[c.competency_name])})}/></div></header>
       {!weeks.length&&<p>No practices have been published yet.</p>}
       <div className="space-y-3" aria-label="Training weeks">
-        {weeks.map(w=><section key={w} className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <FormationThemeGroups key={slug} weeks={weeks} renderWeek={w=><section key={w} className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
           <button type="button" className="flex w-full items-center gap-2 px-4 py-4 text-left text-lg font-bold text-[#0d2140] hover:bg-slate-50 focus-visible:outline focus-visible:outline-2" aria-expanded={!!expandedWeeks[w]} aria-controls={`formation-week-${w}`} onClick={()=>{setWeek(w);setExpandedWeeks(old=>({...old,[w]:!old[w]}));}}>
-            <span aria-hidden="true" className="text-sm">{expandedWeeks[w]?"▼":"▶"}</span><span>{w.replace(/^Week 0/i,"Week ")}</span>
+            <span aria-hidden="true" className="text-sm">{expandedWeeks[w]?"▼":"▶"}</span><span>{formatFormationWeek(w)}</span>
           </button>
           <div id={`formation-week-${w}`} hidden={!expandedWeeks[w]}>{expandedWeeks[w]&&<div className="space-y-3 border-t border-slate-200 bg-slate-50 p-3 sm:p-4">
             {rows.filter(r=>r.competency_area===w).sort((a,b)=>a.sort_order-b.sort_order||a.competency_name.localeCompare(b.competency_name,undefined,{numeric:true})).map(r=><Practice key={r.id} row={r}/>)}
           </div>}</div>
-        </section>)}
+        </section>}/>
       </div>
     </>}
   </div>;
