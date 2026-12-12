@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useEffect,useId,useRef,useState, type ReactNode} from "react";
 import AddToSessionButton from "@/components/AddToSessionButton";
 import ActivityDetailsMarkdown from "@/components/ActivityDetailsMarkdown";
 import {getCompetencyActivities} from "@/lib/curriculumDatabase";
@@ -21,7 +21,47 @@ export default function CurriculumActivities({ competency, competencyId }: {comp
   </div>;
 }
 
-export function CurriculumActivityCards({competency,records,loading=false,error=false,print=false,showIntro=true,numbered=true,profile}:{competency:string;records:Activity[];loading?:boolean;error?:boolean;print?:boolean;showIntro?:boolean;numbered?:boolean;profile?:UserProfile|null}) {
+// Opt-in layout for formation training cards. Measure the diagram, not the
+// entire left column, so the legend does not extend the collapsed text budget.
+function FormationActivityLayout({diagram,legend,details}:{diagram:ReactNode;legend:ReactNode;details?:string|null}) {
+  const diagramRef=useRef<HTMLDivElement>(null);
+  const textRef=useRef<HTMLDivElement>(null);
+  const [expanded,setExpanded]=useState(false);
+  const [height,setHeight]=useState<number|null>(null);
+  const [overflow,setOverflow]=useState(false);
+  const detailsId=useId();
+  useEffect(()=>{
+    const diagramNode=diagramRef.current, textNode=textRef.current;
+    if(!diagramNode||!textNode)return;
+    const measure=()=>{
+      const h=Math.ceil(diagramNode.getBoundingClientRect().height);
+      // A missing or still-loading image should not clip the description.
+      const limit=h>=100?h:null;
+      setHeight(limit);
+      setOverflow(limit!==null && textNode.getBoundingClientRect().height>limit+1);
+    };
+    measure();
+    const observer=new ResizeObserver(measure);
+    observer.observe(diagramNode);observer.observe(textNode);
+    return()=>observer.disconnect();
+  },[details]);
+  const clipped=!expanded&&overflow&&height!==null;
+  return <div className="ab3-pdf-activity-grid grid min-w-0 items-start gap-4 md:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] print:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
+    <div className="min-w-0 ab3-pdf-diagram">
+      <div ref={diagramRef} className="w-full print:mx-auto print:max-w-[260px]">{diagram}</div>
+      {legend}
+    </div>
+    <div className="min-w-0 text-sm leading-relaxed text-slate-700 ab3-pdf-instructions">
+      <div id={detailsId} className={`relative ${clipped?"overflow-hidden":""} print:!max-h-none print:!overflow-visible`} style={clipped?{maxHeight:height}:undefined}>
+        <div ref={textRef}><ActivityDetailsMarkdown value={details}/></div>
+        {clipped&&<div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white to-transparent print:hidden"/>}
+      </div>
+      {overflow&&<button type="button" aria-expanded={expanded} aria-controls={detailsId} onClick={()=>setExpanded(v=>!v)} className="mt-2 inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-[#0d2140] hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 print:hidden">{expanded?"See Less":"See More"}<span aria-hidden="true">{expanded?"▴":"▾"}</span></button>}
+    </div>
+  </div>;
+}
+
+export function CurriculumActivityCards({competency,records,loading=false,error=false,print=false,showIntro=true,numbered=true,profile,formationLayout=false}:{competency:string;records:Activity[];loading?:boolean;error?:boolean;print?:boolean;showIntro?:boolean;numbered?:boolean;profile?:UserProfile|null;formationLayout?:boolean}) {
   const router=useRouter();const [copying,setCopying]=useState<string|null>(null);const [copyError,setCopyError]=useState("");
   async function copy(record:Activity){if(copying)return;setCopying(record.id);setCopyError("");try{const copy=await duplicateSupabaseActivity(record.id,{privateCopy:true});router.push(`/activity/${copy.id}/edit`);}catch{setCopyError("Unable to create a copy. Open the activity to review available actions.");}finally{setCopying(null);}}
   return <div className="min-w-0 space-y-4 ab3-pdf-activities">
@@ -41,12 +81,14 @@ export function CurriculumActivityCards({competency,records,loading=false,error=
           {(record.isCurriculumActivity||profile===undefined)&&<p className="text-xs text-slate-500 sm:text-right">Opens a new editable copy. Nothing is saved until you save it.</p>}{profile!==undefined&&!record.isCurriculumActivity&&!canManageActivity(record,profile)&&<p className="text-xs text-slate-500 sm:text-right">Creates a private copy to edit; the original is unchanged.</p>}{copyError&&<p role="alert" className="text-xs text-red-700">{copyError}</p>}
         </div>}
       </div>
+      {formationLayout&&!print ? <FormationActivityLayout diagram={record.creatorState?<CreatorStateActivityPreview activity={record} compact/>:record.previewDataUrl?<img src={record.previewDataUrl} alt={record.activityName} className="h-auto w-full rounded object-contain"/>:<p className="text-sm text-slate-500">No diagram available.</p>} legend={<>{(record.isCurriculumActivity||profile===undefined)&&<p className="mt-2 text-xs text-slate-600">{record.curriculumTemplateKey?.startsWith("coaching-positional-play/") ? "Blue and black: teams · Green: neutral/third team · Pale markers: alternate positions · Yellow arrows/lines: actions or zones" : record.curriculumTemplateKey?.startsWith("coaching-transitions/") ? "Blue = source black · Red = source red · Yellow = source orange (neutral or waiting team) · Teal = goalkeeper markers · Light blue = source blue team · Yellow lines = zones or actions" : "Blue: team 1 · Red: team 2 · Yellow players: neutral (where used) · Yellow lines: zones or possible actions"}</p>}<p className="mt-1 text-sm font-semibold text-slate-700">{record.numberOfPlayers ? `${record.numberOfPlayers} players per field` : "Player count not specified"}</p></>} details={record.activityDetails}/> : (
       <div className="ab3-pdf-activity-grid grid min-w-0 gap-4 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
         <div className="min-w-0 ab3-pdf-diagram"><div className="mx-auto max-w-[260px]">{record.creatorState?<CreatorStateActivityPreview activity={record} compact/>:record.previewDataUrl?<img src={record.previewDataUrl} alt={record.activityName} className="h-auto w-full rounded object-contain"/>:<p className="text-sm text-slate-500">No diagram available.</p>}</div>{(record.isCurriculumActivity||profile===undefined)&&<p className="mt-2 text-xs text-slate-600">{record.curriculumTemplateKey?.startsWith("coaching-positional-play/") ? "Blue and black: teams · Green: neutral/third team · Pale markers: alternate positions · Yellow arrows/lines: actions or zones" : record.curriculumTemplateKey?.startsWith("coaching-transitions/") ? "Blue = source black · Red = source red · Yellow = source orange (neutral or waiting team) · Teal = goalkeeper markers · Light blue = source blue team · Yellow lines = zones or actions" : "Blue: team 1 · Red: team 2 · Yellow players: neutral (where used) · Yellow lines: zones or possible actions"}</p>}<p className="mt-1 text-sm font-semibold text-slate-700">{record.numberOfPlayers ? `${record.numberOfPlayers} players per field` : "Player count not specified"}</p></div>
         <div className="min-w-0 space-y-3 text-sm leading-relaxed text-slate-700 ab3-pdf-instructions">
           <ActivityDetailsMarkdown value={record.activityDetails}/>
         </div>
       </div>
+      )}
     </article>})}
   </div>;
 }

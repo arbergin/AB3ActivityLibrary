@@ -64,7 +64,7 @@ function Practice({row}:{row:CurriculumCompetency}) {
     <div id={`formation-practice-${row.id}`} hidden={!expanded}>{expanded&&<div className="space-y-4 border-t border-slate-200 bg-slate-50 p-4">
       <div className="rounded-lg border border-slate-200 bg-white p-4 text-sm whitespace-pre-line leading-relaxed">{row.milestone}</div>
       {loadError&&<div role="alert" className="text-sm text-red-700">{loadError} <button type="button" className="underline" onClick={()=>setRevision(x=>x+1)}>Retry</button></div>}
-      <CurriculumActivityCards competency={row.competency_name} records={records||[]} loading={loading} error={!!loadError} showIntro={false}/>
+      <CurriculumActivityCards competency={row.competency_name} records={records||[]} loading={loading} error={!!loadError} showIntro={false} formationLayout/>
     </div>}</div>
   </section>;
 }
