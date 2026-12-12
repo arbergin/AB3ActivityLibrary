@@ -10,9 +10,10 @@ export default function CategoryOnlyCurriculumClient({slug}:{slug:string}) {
  const [catalog,setCatalog]=useState<PublishedCurriculum|null>(null);
  const [categories,setCategories]=useState<CurriculumCompetency[]>([]);
  const [expanded,setExpanded]=useState<Record<string,boolean>>({});
+ const [expandedWeeks,setExpandedWeeks]=useState<Record<string,boolean>>({});
  const [message,setMessage]=useState('Loading curriculum…');
  useEffect(()=>{
-  let active=true;setCatalog(null);setCategories([]);setExpanded({});setMessage('Loading curriculum…');
+  let active=true;setCatalog(null);setCategories([]);setExpanded({});setExpandedWeeks({});setMessage('Loading curriculum…');
   Promise.all([getPublishedCurricula(),getCurriculumCompetencyIndex(slug)]).then(([catalogs,rows])=>{
    if(!active)return;
    const match=catalogs.find(c=>c.slug===slug);
@@ -22,6 +23,14 @@ export default function CategoryOnlyCurriculumClient({slug}:{slug:string}) {
   return()=>{active=false;};
  },[slug]);
  const areas=Array.from(new Set(categories.map(c=>c.competency_area)));
+ const isFormation=slug==="mastering-4-2-3-1";
+ const weeks=[...areas].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ const renderCategory=(c:CurriculumCompetency,nested=false)=><section key={c.id} className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+     <button type="button" className="flex w-full items-center gap-2 px-4 py-4 text-left text-base font-semibold text-[#0d2140] hover:bg-slate-50 focus-visible:outline focus-visible:outline-2" aria-expanded={!!expanded[c.id]} aria-controls={`category-${c.id}`} onClick={()=>setExpanded(old=>({...old,[c.id]:!old[c.id]}))}>
+      <span aria-hidden="true" className="text-sm">{expanded[c.id]?'▼':'▶'}</span><span>{nested?c.competency_name.replace(/^Week\s+\d+\s*[·:–—-]\s*/i,""):c.competency_name}</span>
+     </button>
+     <div id={`category-${c.id}`} hidden={!expanded[c.id]}>{expanded[c.id]&&<><CategoryGuidance text={c.milestone}/><CurriculumActivities competency={c.competency_name} competencyId={c.id}/></>}</div>
+    </section>;
  return <div className="min-w-0 space-y-4">
   <Link href="/curriculum" className="text-sm font-semibold text-[#0d2140] hover:underline">← Back to Curricula</Link>
   {message&&<p role="status">{message}</p>}
@@ -34,12 +43,12 @@ export default function CategoryOnlyCurriculumClient({slug}:{slug:string}) {
    </header>
    <div className="space-y-3">
     {!categories.length&&<p>No categories have been published yet.</p>}
-    {categories.map(c=><section key={c.id} className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-     <button type="button" className="flex w-full items-center gap-2 px-4 py-4 text-left text-base font-semibold text-[#0d2140] hover:bg-slate-50 focus-visible:outline focus-visible:outline-2" aria-expanded={!!expanded[c.id]} aria-controls={`category-${c.id}`} onClick={()=>setExpanded(old=>({...old,[c.id]:!old[c.id]}))}>
-      <span aria-hidden="true" className="text-sm">{expanded[c.id]?'▼':'▶'}</span><span>{c.competency_name}</span>
+    {isFormation?weeks.map(w=><section key={w} className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+     <button type="button" className="flex w-full items-center gap-2 px-4 py-4 text-left text-lg font-bold text-[#0d2140] hover:bg-slate-50 focus-visible:outline focus-visible:outline-2" aria-expanded={!!expandedWeeks[w]} aria-controls={`week-${w}`} onClick={()=>setExpandedWeeks(old=>({...old,[w]:!old[w]}))}>
+      <span aria-hidden="true" className="text-sm">{expandedWeeks[w]?'▼':'▶'}</span><span>{w.replace(/^Week 0/i,'Week ')}</span>
      </button>
-     <div id={`category-${c.id}`} hidden={!expanded[c.id]}>{expanded[c.id]&&<><CategoryGuidance text={c.milestone}/><CurriculumActivities competency={c.competency_name} competencyId={c.id}/></>}</div>
-    </section>)}
+     <div id={`week-${w}`} hidden={!expandedWeeks[w]}>{expandedWeeks[w]&&<div className="space-y-3 border-t border-slate-200 bg-slate-50 p-3 sm:p-4">{categories.filter(c=>c.competency_area===w).sort((a,b)=>a.sort_order-b.sort_order||a.competency_name.localeCompare(b.competency_name,undefined,{numeric:true})).map(c=>renderCategory(c,true))}</div>}</div>
+    </section>):categories.map(c=>renderCategory(c))}
    </div>
   </>}
  </div>;

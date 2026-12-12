@@ -4,9 +4,11 @@ import Link from 'next/link';
 import CurriculumActivities from './CurriculumActivities';
 import CurriculumPdfExport from './CurriculumPdfExport';
 import CategoryOnlyCurriculumClient from './CategoryOnlyCurriculumClient';
+import FormationCurriculumClient from './FormationCurriculumClient';
 import {isCategoryOnlyCurriculum} from '@/lib/curriculumLayout';
 import {getPublishedCurricula,getCurriculumCompetencyIndex,getCurriculumCompetencies,type PublishedCurriculum,type CurriculumCompetency} from '@/lib/curriculumDatabase';
 export default function GenericCurriculumClient({slug}:{slug:string}){
+ if(slug === "mastering-4-2-3-1") return <FormationCurriculumClient key={slug} slug={slug}/>;
  return <GenericCurriculumLayout key={slug} slug={slug}/>;
 }
 function GenericCurriculumLayout({slug}:{slug:string}){
