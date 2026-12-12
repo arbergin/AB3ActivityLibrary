@@ -50,17 +50,22 @@ function Practice({row}:{row:CurriculumCompetency}) {
   }
   return <section className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
     <div className="flex flex-wrap items-start justify-between gap-2 p-4">
-      <div className="min-w-0 flex-1"><h2 className="text-lg font-bold text-[#0d2140]">{row.competency_name.replace(/^Week\s+\d+\s*[·:–—-]\s*/i,"")}</h2><p className="mt-1 text-sm text-slate-600">90 minutes · 3 progressive activities</p></div>
-      <button className={secondary} type="button" aria-expanded={expanded} onClick={()=>setExpanded(x=>!x)}>{expanded?"Close Practice":"Open Practice"}</button>
+      <h2 className="min-w-0 flex-1 basis-[220px]">
+        <button type="button" className="flex w-full items-start gap-2 rounded-md text-left text-[#0d2140] hover:bg-slate-50 focus-visible:outline focus-visible:outline-2" aria-expanded={expanded} aria-controls={`formation-practice-${row.id}`} onClick={()=>setExpanded(x=>!x)}>
+          <span aria-hidden="true" className="mt-1 shrink-0 text-sm">{expanded?"▼":"▶"}</span>
+          <span className="min-w-0"><span className="block text-lg font-bold">{row.competency_name.replace(/^Week\s+\d+\s*[·:–—-]\s*/i,"")}</span><span className="mt-1 block text-sm font-normal text-slate-600">90 minutes · 3 progressive activities</span></span>
+        </button>
+      </h2>
+      <button className={secondary} type="button" aria-expanded={expanded} aria-controls={`formation-practice-${row.id}`} onClick={()=>setExpanded(x=>!x)}>{expanded?"Close Practice":"Open Practice"}</button>
       <button className={primary} type="button" disabled={busy} onClick={()=>void copySession()}>{busy?"Copying…":"Copy Session"}</button>
     </div>
     {copyError&&<p className="px-4 pb-3 text-sm text-red-700" role="alert">{copyError}</p>}
     {copied&&<p className="px-4 pb-3 text-sm text-emerald-800" role="status">Private session created. <Link className="font-semibold underline" href={`/sessions/${copied}`}>Open Session</Link></p>}
-    {expanded&&<div className="space-y-4 bg-slate-50 p-4">
+    <div id={`formation-practice-${row.id}`} hidden={!expanded}>{expanded&&<div className="space-y-4 border-t border-slate-200 bg-slate-50 p-4">
       <div className="rounded-lg border border-slate-200 bg-white p-4 text-sm whitespace-pre-line leading-relaxed">{row.milestone}</div>
       {loadError&&<div role="alert" className="text-sm text-red-700">{loadError} <button type="button" className="underline" onClick={()=>setRevision(x=>x+1)}>Retry</button></div>}
       <CurriculumActivityCards competency={row.competency_name} records={records||[]} loading={loading} error={!!loadError} showIntro={false}/>
-    </div>}
+    </div>}</div>
   </section>;
 }
 export default function FormationCurriculumClient({slug}:{slug:string}) {
